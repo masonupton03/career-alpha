@@ -175,5 +175,50 @@ def test_synthetic_demo_is_opt_in_labelled_and_separate(page, make_site):
     assert not any("/data/" in p for p in site.server.paths)
     assert page.locator("#content a[href^=http]").count() == 0
     assert not re.search("Alpha|2030", page.inner_text("#content"))
-    page.click("text=Return to real data")
+    page.click("text=Return to live data")
     page.wait_for_selector("body[data-ready='1']:not(.demo)")
+
+
+def test_live_report_offers_the_historical_demo(page, make_site):
+    visit(page, make_site(fixtures.baseline_only()).url + "market.html")
+    invite = page.locator(".demo-invite")
+    assert invite.is_visible()
+    text = invite.inner_text()
+    assert "still accumulating" in text and "invented data" in text and "4 of the six sections" in text
+    button = invite.get_by_role("link", name="Explore Historical Demo")
+    assert button.bounding_box()["y"] < page.locator("#new").bounding_box()["y"]
+    button.click()
+    page.wait_for_selector("body.demo[data-ready='1']")
+    assert page.locator(".demo-invite").count() == 0
+    assert page.title().startswith("Synthetic demo")
+    assert page.inner_text("#coverage-note").startswith("Synthetic history")
+    assert set(page.locator(".data-table summary").all_text_contents()) == {"View synthetic data table"}
+    for mark in ("#new .bars >> nth=1", "#employers .ranked-row >> nth=0", "#seven-day .split .segment >> nth=0",
+                 "#days-open .bars >> nth=0", "#locations .ranked-row >> nth=0", "#removed .bars >> nth=1"):
+        assert page.get_attribute(mark, "aria-label").startswith("Synthetic · "), mark
+    back = page.get_by_role("link", name="Return to live data")
+    page.locator("#locations").scroll_into_view_if_needed()
+    assert back.is_visible() and back.bounding_box()["y"] < 300      # the banner stays in view
+    back.click()
+    page.wait_for_selector("body[data-ready='1']:not(.demo)")
+    assert page.title() == "Market · FinanceRadar" and "Synthetic" not in page.inner_text("#employers")
+
+
+def test_demo_return_control_is_reachable_on_a_phone(make_page, fake_site):
+    page = visit(make_page(375, 812), fake_site.url + "market.html?demo=1")
+    assert page.get_by_role("link", name="Return to live data").is_visible()
+    assert page.locator(".watermark").count() == 6
+
+
+def test_first_run_postings_are_left_out_where_the_definitions_say(page, make_site):
+    """Same history plus extra first-run postings: sections 1, 4 and 5 must not move."""
+    base = fixtures.history()
+    # Removal dates avoid the missed day, which must stay without any record.
+    extra = base + [fixtures.row(900 + n, "alpha", 0, removed=day) for n, day in enumerate((2, 3, 4, 7, 8, 9))]
+    seen = []
+    for rows in (base, extra):
+        visit(page, make_site((oracle.write(rows), fixtures.status(rows))).url + "market.html")
+        seen.append((page.locator("#new .data-table tbody").text_content(), page.inner_text("#median-value"),
+                     page.inner_text("#seven-value"), page.locator("#removed .data-table tbody").text_content()))
+    assert seen[0][:3] == seen[1][:3]
+    assert seen[0][3] != seen[1][3]   # section 2 counts every removal
