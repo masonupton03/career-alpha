@@ -1,70 +1,61 @@
-# First real collection
+# Collection report, 2026-12-02
 
-One run on 2026-12-02 (UTC), started 2026-12-02T18:18:26Z, from a local machine. This is a single day of data: nothing is new or removed yet, and every posting has `first_run=true`.
+The current watch list, collected once from a local machine; run started 2026-12-02T21:01:03Z (UTC). It replaced an earlier collection of the same date, as any same-day rerun does. This is **one day** of data: nothing is new or removed, and every posting has `first_run=true`.
 
 ## Totals
 
 | Measure | Value |
 |---|---|
-| Sources succeeded | 19 of 19 |
-| HTTP requests | 19 (collection only; the link check made more) |
-| Runtime | 30.1 s |
-| Response JSON | 31.9 MB |
-| Compressed snapshots | 3.62 MB |
-| Postings | 3,018 |
-| In role | 135 (4.5%) |
+| Sources succeeded | 16 of 16 |
+| HTTP requests | 27 (collection only) |
+| Runtime | 35.9 s |
+| Response JSON | 9.9 MB |
+| Compressed snapshots | 0.83 MB |
+| Postings | 2,276 |
+| In role (rule version 2) | 110 (4.8%) |
 
 ## By employer
 
-| Employer | ATS | Postings | In role | Compressed | Links confirmed |
-|---|---|---|---|---|---|
-| Stripe | greenhouse | 763 | 10 | 896 KB | 2 of 2 |
-| Coinbase | greenhouse | 259 | 9 | 258 KB | 2 of 2 |
-| Jane Street | greenhouse | 220 | 1 | 134 KB | 2 of 2 |
-| Affirm | greenhouse | 216 | 5 | 231 KB | 2 of 2 |
-| Point72 | greenhouse | 203 | 24 | 218 KB | 2 of 2 |
-| Ramp | ashby | 181 | 1 | 291 KB | 2 of 2 |
-| Block | greenhouse | 180 | 4 | 283 KB | 2 of 2 |
-| Robinhood | greenhouse | 179 | 10 | 247 KB | 2 of 2 |
-| DRW | greenhouse | 147 | 3 | 163 KB | 2 of 2 |
-| IMC Trading | greenhouse | 146 | 8 | 151 KB | 2 of 2 |
-| Plaid | ashby | 142 | 7 | 194 KB | 2 of 2 |
-| Chime | greenhouse | 78 | 4 | 115 KB | 2 of 2 |
-| Upstart | greenhouse | 73 | 2 | 113 KB | 2 of 2 |
-| SoFi | greenhouse | 59 | 3 | 112 KB | 0 of 2 |
-| William Blair | greenhouse | 56 | 37 | 67 KB | 0 of 2 |
-| AQR | greenhouse | 44 | 5 | 47 KB | 2 of 2 |
-| Virtu Financial | greenhouse | 42 | 0 | 38 KB | 2 of 2 |
-| Wealthfront | lever | 18 | 0 | 36 KB | 2 of 2 |
-| General Atlantic | greenhouse | 12 | 2 | 19 KB | 2 of 2 |
+| Employer | ATS | Postings | In role | Requests | Compressed | Links confirmed |
+|---|---|---|---|---|---|---|
+| Stripe | greenhouse | 762 | 11 | 2 | 92 KB | 2 of 2 |
+| Coinbase | greenhouse | 258 | 11 | 2 | 36 KB | 2 of 2 |
+| Jane Street | greenhouse | 220 | 13 | 2 | 29 KB | 2 of 2 |
+| Affirm | greenhouse | 217 | 6 | 2 | 20 KB | 2 of 2 |
+| Block | greenhouse | 180 | 5 | 2 | 47 KB | 2 of 2 |
+| Ramp | ashby | 177 | 1 | 1 | 286 KB | 2 of 2 |
+| Plaid | ashby | 141 | 6 | 1 | 194 KB | 2 of 2 |
+| Upstart | greenhouse | 73 | 4 | 2 | 9 KB | 2 of 2 |
+| SoFi | greenhouse | 58 | 3 | 2 | 16 KB | 0 of 2 |
+| William Blair | greenhouse | 56 | 37 | 2 | 9 KB | 0 of 2 |
+| Virtu Financial | greenhouse | 42 | 6 | 2 | 4 KB | 2 of 2 |
+| Cross River | greenhouse | 35 | 6 | 2 | 4 KB | 0 of 2 |
+| Column | ashby | 23 | 0 | 1 | 34 KB | 2 of 2 |
+| Wealthfront | lever | 18 | 0 | 1 | 36 KB | 2 of 2 |
+| Gemini | greenhouse | 11 | 0 | 2 | 4 KB | 0 of 2 |
+| Modern Treasury | ashby | 5 | 1 | 1 | 9 KB | 2 of 2 |
 
 ## Storage
 
 | Period | Compressed raw snapshots |
 |---|---|
-| One run | 3.62 MB |
-| 30 days | about 108 MB |
-| 365 days | about 1.32 GB |
+| One run | 0.83 MB |
+| 30 days | about 25 MB |
+| 365 days | about 302 MB |
 
-These multiply one measured day by the number of days; real growth depends on how board sizes change. Git stores each new `.gz` file in full. `history.csv` was 726 KB; it is text, so Git can delta-compress its daily versions.
-
-The estimate covers only the enabled sources. Enabling the disabled ones would add much more; their snapshot sizes have not been measured.
-
-Nothing is deleted or truncated to save space. GitHub Pages limits a published site to 1 GB, so the website phase must deploy only the pages and derived data, not `data/raw`.
+These multiply one measured day. Collecting Greenhouse boards without descriptions is the main reason a run is much smaller than the full-description collection measured earlier. Most of what remains is the five Ashby and Lever boards, which cannot omit descriptions. Nothing is deleted or truncated to save space. The website deploys only its own files, `history.csv` and `status.json`.
 
 ## Application links
 
-Two links per source were requested on the same day (38 in total): **34 confirmed** (HTTP 200 and the job title in the page) and **4 reachable but unconfirmed**. Details are in [`link_check.json`](link_check.json).
+Two links per source: 24 confirmed (HTTP 200 with the job title in the page), 6 reachable but unconfirmed, 2 not requested.
 
-- SoFi: links redirect to `www.sofi.com/careers/job/?gh_jid=…`, which returned 200 without the title in its HTML.
-- William Blair: returned 200 without the title in its HTML.
-- Both need a manual check in a browser.
-- All other postings' links are unchecked. URLs for the disabled Oracle, Eightfold, Workday, Bank of America and Amazon sources are tested only against synthetic fixtures and have never been opened.
+- Cross River, SoFi and William Blair: the page loaded without the title in its HTML; check in a browser.
+- Gemini: the published link is under a path that `robots.txt` closes to automated agents; check in a browser.
+- All other postings' links are unchecked.
+
+Details are in [`link_check.json`](link_check.json); the run report is [`first_run_report.json`](first_run_report.json).
 
 ## History verification
 
 - `python -m financeradar verify` reports that `history.csv` and `status.json` match the raw files.
-- Two consecutive rebuilds produced the same SHA-256.
-- A rebuild in an empty directory holding only a copy of `data/raw` was byte-identical to `data/history.csv`.
-
-Machine-readable run report: [`first_run_report.json`](first_run_report.json).
+- Repeated rebuilds, and a rebuild from a copy holding only `data/raw`, were byte-identical.
