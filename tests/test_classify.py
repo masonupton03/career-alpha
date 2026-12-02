@@ -15,6 +15,9 @@ IN_ROLE = [
     "Corporate Finance Intern", "Fund Finance Associate", "Valuation Specialist",
     "Structured Finance Vice President", "Capital Markets Analyst", "Market Risk Officer",
     "Liquidity Risk Manager", "Assistant Vice President, Credit Risk", "Finance Manager, Sales",
+    "Research Associate - Global Financials", "Fundamental Researcher", "Sector Analyst",
+    "Associate, GTM Finance", "Analyst, PWM Private Capital", "Analyst, Private Credit Strategies",
+    "Staff Credit Policy Analyst", "Senior Model Risk Analyst",
 ]
 
 NOT_IN_ROLE = [
@@ -29,6 +32,9 @@ NOT_IN_ROLE = [
     "Systems Analyst, Finance", "Customer Support Specialist, Credit", "Accountant",
     "Business Analyst", "Data Analyst", "Financial Crimes Investigator", "Financial Services Sales Associate",
     "Credit Card Operations Specialist", "Quantitative Trader", "Refinance Loan Officer",
+    "Portfolio Management Engineering Associate", "Product Design Manager, Treasury",
+    "People Strategy, M&A Lead", "Sales Strategy and Operations, Mergers and Acquisitions",
+    "Quantitative Researcher", "Deep Learning Researcher", "Fund Reporting Analyst",
 ]
 
 
