@@ -199,11 +199,13 @@ def test_one_failure_does_not_stop_other_sources(tmp_path):
     assert report["succeeded"] == 1 and report["attempted"] == 2
 
 
-def test_platform_is_abandoned_after_repeated_refusals(tmp_path):
+def test_every_source_is_called_even_after_refusals_and_none_is_retried(tmp_path):
     sources = [greenhouse(n) for n in ("a", "b", "c")]
     report = run(tmp_path, "2026-01-01", sources,
-                 {f"https://api.test/{n}": Response(403) for n in "abc"})
-    assert result(report, "c")["requests"] == 0 and "skipped" in result(report, "c")["error"]
+                 {"https://api.test/a": Response(403), "https://api.test/b": Response(403),
+                  "https://api.test/c": board(1)})
+    assert [r["requests"] for r in report["sources"]] == [1, 1, 1]
+    assert [r["ok"] for r in report["sources"]] == [False, False, True]
 
 
 def test_same_day_rerun_replaces_and_removes_stale_files(tmp_path):

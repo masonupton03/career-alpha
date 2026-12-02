@@ -9,11 +9,7 @@ from pathlib import Path
 
 from . import SCHEMA_VERSION, snapshot
 from .adapters import ADAPTERS, SchemaError
-from .http import AccessRefused, Client, FetchError, stamp, utcnow
-
-# After this many refusals in a row on one platform, the rest of it is skipped.
-REFUSALS_BEFORE_SKIP = 2
-
+from .http import Client, FetchError, stamp, utcnow
 
 class CollectionError(Exception):
     pass
@@ -212,13 +208,10 @@ def collect_one(source, client, raw_dir, staging, run_date):
 
 
 def collect_group(sources, client_factory, log, *args):
-    client, refusals, results = client_factory(), 0, []
+    """Every source is called. A refusal ends that source only, and is never retried."""
+    client, results = client_factory(), []
     for source in sources:
-        if refusals >= REFUSALS_BEFORE_SKIP:
-            result = Result(source.id, False, error="skipped: platform refused earlier requests")
-        else:
-            result = collect_one(source, client, *args)
-            refusals = refusals + 1 if result.error.startswith(AccessRefused.__name__) else 0
+        result = collect_one(source, client, *args)
         log(f"{'ok  ' if result.ok else 'FAIL'} {source.id:16} {result.count:6} postings "
             f"{result.requests:4} requests {result.seconds:7.1f}s {result.error or result.note}")
         results.append(result)
