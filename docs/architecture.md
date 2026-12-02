@@ -104,7 +104,7 @@ Snapshots are staged in a hidden folder and swapped in when the run ends, so an 
 | `daily.yml` | `17 11 * * *` UTC and manual | `contents: write`, `issues: write`, `actions: write` |
 | `pages.yml` | pushes touching the site or data, and dispatch | build: `contents: read`; deploy: `pages: write`, `id-token: write` |
 
-Daily steps: tests → collect → verify → commit `data/` → rebase and re-verify → push → dispatch `tests.yml` and `pages.yml` → create or update the issue → upload run report.
+Daily steps: tests → collect → verify → commit `data/` → rebase and re-verify → push → dispatch `tests.yml` → create or update the issue → dispatch `pages.yml` → upload run report.
 
 The Pages artifact is assembled by `scripts/build_site.py` from `site/` plus `data/history.csv` and `data/status.json`, and nothing else.
 

@@ -40,3 +40,9 @@ def test_tests_run_on_every_push_with_read_access_only():
 def test_documentation_checks_cannot_block_collection():
     assert "python -m pytest --ignore=tests/test_docs.py" in workflow("daily.yml")
     assert "- run: python -m pytest\n" in workflow("tests.yml")
+
+
+def test_a_pages_problem_cannot_stop_the_daily_report():
+    text = workflow("daily.yml")
+    assert text.index("python -m careeralpha issue") < text.index("gh workflow run pages.yml")
+    assert "if: always() && steps.commit.outputs.pushed == 'true'" in text
