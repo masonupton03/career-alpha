@@ -35,3 +35,8 @@ def test_tests_run_on_every_push_with_read_access_only():
     text = workflow("tests.yml")
     assert "  push:\n" in text and "workflow_dispatch" in text
     assert "contents: read" in text and "write" not in text.split("permissions:")[1].split("jobs:")[0]
+
+
+def test_documentation_checks_cannot_block_collection():
+    assert "python -m pytest --ignore=tests/test_docs.py" in workflow("daily.yml")
+    assert "- run: python -m pytest\n" in workflow("tests.yml")
