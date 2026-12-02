@@ -52,6 +52,8 @@ Gzipped JSON containing: schema version, source, employer, ATS, request paramete
 
 History reads employer names and URL templates from the snapshot, not from today's configuration. It does depend on the adapter and classification **code**: changing a rule changes how old snapshots are interpreted on the next rebuild.
 
+Every enabled source is called on every run. A refusal (401, 403, an unwaitable 429 or a security check) ends that source for the run and is never retried.
+
 ## Completeness rules
 
 A snapshot is written only if:

@@ -197,27 +197,137 @@ Browser tests skip if Playwright is missing; set `CAREERALPHA_REQUIRE_BROWSER=1`
 
 ## Files
 
-| Path | Contents |
+### Repository
+
+| File | What it does |
 |---|---|
-| `careeralpha/` | Pipeline: configuration, HTTP, one adapter per ATS, collection, history, status, issues, classification |
-| `config/employers.toml` | Watch list, with the access level of each source |
-| `config/candidates.toml` | Employers recorded for later; not collected |
-| `data/raw/YYYY-MM-DD/<source>.json.gz` | Compressed original responses and request metadata |
-| `data/history.csv` | One row per posting, rebuilt from raw files |
-| `data/status.json` | Result of the latest run |
-| `site/*.html` | The three pages |
+| `.gitattributes` | Git treatment of the data files |
+| `.gitignore` | Files kept out of the repository |
+| `.github/workflows/tests.yml` | Runs pytest and data verification on every push; browser tests |
+| `.github/workflows/daily.yml` | Daily collection, commit and issue |
+| `.github/workflows/pages.yml` | Builds and deploys the website |
+| `README.md` | This document |
+| `pytest.ini` | pytest settings |
+| `requirements.txt` | Packages the pipeline needs |
+| `requirements-dev.txt` | Adds pytest |
+| `requirements-browser.txt` | Adds Playwright for browser tests |
+
+### Pipeline
+
+| File | What it does |
+|---|---|
+| `careeralpha/__init__.py` | Package marker and snapshot schema version |
+| `careeralpha/__main__.py` | Command line: `run`, `history`, `verify`, `issue` |
+| `careeralpha/config.py` | Loads and validates the watch list |
+| `careeralpha/http.py` | Paced requests with bounded retries; stops on refusal |
+| `careeralpha/collect.py` | Calls every source and saves complete responses |
+| `careeralpha/snapshot.py` | Raw file format and safe writes |
+| `careeralpha/classify.py` | The title rule |
+| `careeralpha/history.py` | Builds `history.csv` from the raw files |
+| `careeralpha/status.py` | Writes and verifies `status.json` |
+| `careeralpha/issues.py` | Opens, updates and closes the daily issue |
+| `careeralpha/adapters/__init__.py` | Registry of platform adapters |
+| `careeralpha/adapters/base.py` | Shared parsing and conversion to the common fields |
+| `careeralpha/adapters/greenhouse.py` | Greenhouse |
+| `careeralpha/adapters/ashby.py` | Ashby |
+| `careeralpha/adapters/lever.py` | Lever |
+| `careeralpha/adapters/oracle.py` | Oracle Recruiting (no enabled source) |
+| `careeralpha/adapters/eightfold.py` | Eightfold (no enabled source) |
+| `careeralpha/adapters/workday.py` | Workday (no enabled source) |
+| `careeralpha/adapters/amazon.py` | Amazon's job search (no enabled source) |
+| `careeralpha/adapters/bofa.py` | Bank of America's job search (no enabled source) |
+| `config/employers.toml` | Watch list and request settings |
+| `config/candidates.toml` | Employers noted for later; not collected |
+
+### Data
+
+| File | What it does |
+|---|---|
+| `data/raw/<date>/<source>.json.gz` | One file per source per successful day: the exact compressed responses and request details |
+| `data/history.csv` | One row per posting, built from the raw files |
+| `data/status.json` | The latest run |
+
+### Site
+
+| File | What it does |
+|---|---|
+| `site/index.html` | Today page |
+| `site/browse.html` | Browse page |
+| `site/market.html` | Market page |
+| `site/manifest.webmanifest` | Web app manifest |
+| `site/sw.js` | Service worker: network first, saved copy offline |
+| `site/assets/css/app.css` | Shared fonts, colors, layout and themes |
+| `site/assets/icons/icon.svg` | App mark and favicon |
+| `site/assets/icons/icon-192.png` | App icon, 192 px |
+| `site/assets/icons/icon-512.png` | App icon, 512 px |
+| `site/assets/icons/icon-maskable-512.png` | App icon with a safe margin for cropping |
+| `site/assets/icons/apple-touch-icon.png` | iOS home screen icon |
+| `site/assets/js/theme.js` | Applies the saved theme; migrates old preferences |
+| `site/assets/js/data.js` | Loads and validates the two data files |
+| `site/assets/js/csv.js` | Reads and writes CSV |
 | `site/assets/js/metrics.js` | Every statistic, as pure functions |
-| `site/assets/js/{today,browse,market}.js` | One script per page |
-| `site/assets/js/{data,csv,ui,charts,filters,theme}.js` | Loading and validation, CSV, page furniture, charts, filtering, theme |
-| `site/assets/js/demo-fixture.js` | Synthetic data for the demonstration only |
-| `site/sw.js`, `site/manifest.webmanifest`, `site/assets/icons/` | The installable app |
-| `scripts/build_site.py` | Assembles the Pages artifact and versions the service worker |
+| `site/assets/js/ui.js` | Shared page behavior and formatting |
+| `site/assets/js/charts.js` | Accessible bar charts |
+| `site/assets/js/filters.js` | Browse filtering and sorting |
+| `site/assets/js/today.js` | Today page |
+| `site/assets/js/browse.js` | Browse page |
+| `site/assets/js/market.js` | Market page |
+| `site/assets/js/demo-fixture.js` | Invented data for the labeled demonstration only |
+| `scripts/build_site.py` | Assembles the deployable site; local preview |
 | `scripts/check_links.py` | Samples application links |
-| `tests/` | pytest suites; `tests/browser/` drives Chromium |
-| `.github/workflows/` | `tests.yml`, `daily.yml`, `pages.yml` |
-| `tests/fixtures/` | Small synthetic ATS responses |
-| `pytest.ini`, `requirements*.txt` | Test settings; runtime, test and browser dependencies |
-| `docs/` | Audit, deployment checklist, architecture, classification, access review, reports, discovery evidence, later ideas |
+
+### Tests
+
+| File | What it does |
+|---|---|
+| `tests/helpers.py` | Synthetic sources and a fake network |
+| `tests/test_adapters.py` | Conversion of each source to the common columns |
+| `tests/test_classify.py` | The title rule |
+| `tests/test_history_status.py` | First-seen, last-seen, removed and reappeared; status |
+| `tests/test_collect.py` | Collection completeness, failures and reruns |
+| `tests/test_http.py` | Retries, pacing and refusals |
+| `tests/test_run_outcome.py` | Which runs succeed |
+| `tests/test_issues.py` | The daily issue |
+| `tests/test_site.py` | Contents of the deployable site |
+| `tests/test_workflows.py` | Workflow files |
+| `tests/test_docs.py` | This README |
+| `tests/fixtures/README.md` | Notes on the synthetic responses |
+| `tests/fixtures/greenhouse.json` | Synthetic Greenhouse response |
+| `tests/fixtures/ashby.json` | Synthetic Ashby response |
+| `tests/fixtures/lever.json` | Synthetic Lever response |
+| `tests/fixtures/oracle.json` | Synthetic Oracle response |
+| `tests/fixtures/eightfold.json` | Synthetic Eightfold response |
+| `tests/fixtures/workday.json` | Synthetic Workday response |
+| `tests/fixtures/amazon.json` | Synthetic Amazon response |
+| `tests/fixtures/bofa.json` | Synthetic Bank of America response |
+| `tests/browser/conftest.py` | Browser test setup |
+| `tests/browser/site_server.py` | Temporary web server for tests |
+| `tests/browser/fixtures.py` | Synthetic multi-day history |
+| `tests/browser/oracle.py` | Independent calculations of every figure |
+| `tests/browser/test_today.py` | Today page |
+| `tests/browser/test_browse.py` | Browse page |
+| `tests/browser/test_market.py` | Market page and demonstration |
+| `tests/browser/test_layout.py` | Mobile layout, themes, accessibility, errors |
+| `tests/browser/test_pwa.py` | Installation, offline use, subdirectory hosting |
+| `tests/browser/test_pipeline_to_site.py` | Raw responses through the pipeline to the page |
+| `tests/browser/test_production_data.py` | The committed data as shown on screen |
+| `tests/browser/test_brand.py` | Product name and migration |
+
+### Documentation
+
+| File | What it does |
+|---|---|
+| `docs/final_audit.md` | Requirement-by-requirement audit |
+| `docs/deployment_checklist.md` | Publication steps |
+| `docs/architecture.md` | Design and definitions |
+| `docs/classification.md` | The title rule in detail |
+| `docs/access_review.md` | Source access and permission review |
+| `docs/collection_report.md` | Measurements from the local collection |
+| `docs/source_discovery.md` | Early source discovery (historical) |
+| `docs/version2.md` | Later ideas |
+| `docs/discovery/verification_results.json` | Early discovery evidence (historical) |
+| `docs/first_run_report.json` | Report of the local collection |
+| `docs/link_check.json` | Application link sample |
 
 ## Deployment
 

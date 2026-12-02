@@ -27,32 +27,34 @@ Those website terms name the employer's website, while the feeds are on the plat
 
 ## Position in brief
 
-| Category | Which sources | What it means |
-|---|---|---|
-| Restriction confirmed to apply to the feed | **None** among the 16 enabled | |
-| Restriction in an employer's website terms; reach over the platform feed uncertain | Seven disabled employers: Point72, General Atlantic, DRW, IMC Trading, AQR, Robinhood, Chime | Kept disabled; no job data of theirs is stored |
-| No explicit licence to redistribute | **All 16 enabled** | Public access is documented; permission to republish is not given |
-| Employer terms not read | Coinbase, SoFi, Block, Wealthfront, Affirm, Ramp, Upstart | A restriction could exist and not be known |
-| Closest call | William Blair | Loosely worded social-media disclaimer |
+Two different things, not to be treated as one:
 
-Exposure differs by place: the website and `history.csv` carry titles, locations, departments, dates and links; the raw files in the repository also carry full descriptions for Plaid, Ramp, Column, Modern Treasury and Wealthfront.
+- **A restriction** is a term that forbids the use. **None was found that applies to any API the collector calls**, among what was read.
+- **No explicit licence** means nothing read grants republication. This is true of **all 16** sources. It is not a prohibition, and it is not permission.
+
+| Further concern | Sources |
+|---|---|
+| Employer's own terms not read, so a restriction could exist unnoticed | Coinbase, SoFi, Block, Wealthfront, Affirm, Ramp, Upstart |
+| Loosely worded social-media disclaimer | William Blair |
+| Raw files in a public repository carry full job descriptions | Plaid, Ramp, Column, Modern Treasury, Wealthfront |
+| Disabled because their website terms restrict copying (whether those reach the platform feed is uncertain) | Point72, General Atlantic, DRW, IMC Trading, AQR, Robinhood, Chime |
+
+The website and `history.csv` carry only titles, locations, departments, dates and links.
 
 ## If a public repository is not acceptable
 
-None of these is approved until the instructor says so.
+The assignment requires a public repository with Pages, and gives zero for the site if it does not work at the site URL. Neither option below satisfies that wording, and neither is approved until the instructor says so.
 
 | Option | Keeps | Gives up |
 |---|---|---|
-| **A. Private repository, instructor invited as collaborator, Pages on a paid plan such as GitHub Pro** | Daily runs, data commits, issues, tests on push, full history, live website and PWA | A public repository. The website itself is [publicly reachable](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), so metadata for all 16 employers is still published; raw files stay private. The badge shows only to people with access |
-| **B. Private repository on GitHub Free, instructor invited** | Daily runs, data commits, issues, tests, full history; nothing is published | Public repository and live website. The site would be shown by local preview and screenshots |
+| **A. Private repository, instructor invited, Pages on a paid plan such as GitHub Pro** | Daily runs, data commits, issues, tests, history, a live site | The public repository. The site is still [publicly reachable](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), showing metadata for all 16; raw files stay private |
+| **B. Private repository on GitHub Free, instructor invited** | Daily runs, data commits, issues, tests, history | The public repository and the live site (25 points under the written rule) |
 
-On GitHub Free, [Pages needs a public repository](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). Private repositories draw on an [included monthly Actions allowance](https://docs.github.com/en/billing/concepts/product-billing/github-actions), which a few minutes a day should stay within. Whether a student benefit provides Pro was not confirmed.
-
-Moving the raw files out of the repository is not offered: the assignment requires them there.
+[GitHub Free publishes Pages only from public repositories](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). Whether a student benefit provides Pro was not confirmed.
 
 Suggested message to the instructor:
 
-> My pipeline stores unmodified responses from documented public job-board APIs, five of them with full job descriptions. I found no terms that apply to those feeds and forbid reading them, but none that licenses republication, and I could not read seven employers' own terms. May I submit a public repository and GitHub Pages site as specified? If you would rather I did not, would a private repository with you as collaborator be acceptable, with the website public (metadata only) or shown locally?
+> My pipeline stores unmodified responses from documented public job-board APIs, five of them with full job descriptions. I found no term that applies to those APIs and forbids this, but none that expressly licenses republication, and I could not read seven employers' own terms. May I submit a public repository and GitHub Pages site as the assignment specifies? If you would rather I did not, what would you accept instead?
 
 ## What actually governs the feed
 

@@ -6,7 +6,7 @@
 
 - [ ] Decide the source-permission question ([access review](access_review.md)), ideally with the instructor's answer in writing
 - [ ] Get any leniency on the seven-day requirement in writing
-- [ ] Compare the full assignment document with the [audit](final_audit.md)
+- [x] Compare the full assignment document with the [audit](final_audit.md)
 - [ ] `git status` is clean
 - [ ] `CAREERALPHA_REQUIRE_BROWSER=1 python -m pytest` passes
 - [ ] `python -m careeralpha verify` passes
@@ -42,6 +42,21 @@ This is the public route. For a private repository, see [the alternatives](acces
 - [ ] `git pull` (the workflow has committed)
 - [ ] Update the README status table with verified GitHub run dates and the live link; commit and push
 - [ ] Submit to Blackboard yourself
+
+## Submission file
+
+One `.txt` or `.md` file with exactly four lines, submitted on Blackboard by the student. Keep it out of the repository, because it holds a student ID.
+
+```
+<your name>
+<your student ID>
+https://github.com/masonupton03/career-alpha
+https://masonupton03.github.io/career-alpha/
+```
+
+- [ ] Both addresses open in a private browser window
+- [ ] The last successful run is within 48 hours of the due date
+- [ ] No late submissions are accepted
 
 ## If something must be withdrawn
 
