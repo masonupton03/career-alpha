@@ -16,7 +16,7 @@ concurrency:
 jobs:
   collect:
     # Scheduled and manual runs both write to the default branch only.
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
