@@ -1,13 +1,13 @@
 # Submission audit
 
-2026-12-02, checked against the full assignment document ("Job Watcher Project", Financial Data Analytics). Nothing had been published when this was written. The assignment file itself is not stored here.
+2026-12-02, checked against the full assignment document ("Job Watcher Project", Financial Data Analytics). Updated after publication the same day. The assignment file itself is not stored here.
 
 ## Collection record
 
 | Measure | Count | Dates |
 |---|---|---|
-| Local collection dates (raw files in `data/raw/`) | 1 | 2026-12-02 |
-| Verified successful GitHub Actions run dates | **0** | none |
+| Dates with raw files in `data/raw/` | 1 | 2026-12-02 |
+| Verified successful GitHub Actions run dates | **1** | 2026-12-02 ([run](https://github.com/masonupton03/career-alpha/actions/runs/46991217935)) |
 
 ## Deficiencies found against the document, and corrected
 
@@ -32,14 +32,14 @@
 | Today, Browse (six features) and Market (six sections) | Met locally. Sections 1, 2, 4 and 5 have no values until more days exist |
 | Installable, network when online, last data offline; shared navigation and style | Met in Chromium on localhost |
 | pytest covering conversion, title rule, history logic | Met |
-| README: every file, every source with its system, title rule, history command, badge | Met; the badge shows once published |
+| README: every file, every source with its system, title rule, history command, badge | Met; badge published |
 | Own folder under the home folder, outside `~/fda-python` | Met |
-| Pipeline run daily by GitHub Actions on a schedule | **Not met**: written, never run |
-| Daily issue, previous one closed | **Not met**: never run on GitHub |
-| Tests run on every push | **Not met**: never run on GitHub |
-| Public repository, Pages enabled, live site | **Not met** |
-| Commit history includes the pipeline's daily commits | **Not met**: development commits only |
-| First successful run by the first-run date (on Blackboard) | **Unknown date**; no GitHub run exists |
+| Pipeline run daily by GitHub Actions on a schedule | Workflow active; one run, started by hand. No scheduled run yet |
+| Daily issue, previous one closed | Issue #1 opened. Closing a previous day's issue is not yet observed remotely |
+| Tests run on every push | Met: pytest and browser jobs passed on GitHub |
+| Public repository, Pages enabled, live site | Met: checked live, including redeployment after the data commit, offline use and installability checks |
+| Commit history includes the pipeline's daily commits | Met for 2026-12-02. Before publication the history was rewritten to remove data of withdrawn sources |
+| First successful run by the first-run date (on Blackboard) | **Unknown date**; the first GitHub run was 2026-12-02 |
 | Successful runs on at least seven different days by the due date | **Not met and no longer possible** |
 | Submission: one `.txt` or `.md` file with name, student ID, repository URL, live site URL | **To be prepared and submitted by the student** |
 
@@ -58,8 +58,8 @@
 
 Browser tests compare every Market section, every Today figure and every Browse card with standard-library calculations that share no code with the site or pipeline. A synthetic five-date run through the real pipeline is read back from the page against hand-worked values.
 
-## Not verifiable before publication
+## Not yet observed
 
-Any GitHub run or deployment; behavior on Ubuntu; whether every source answers requests from GitHub's servers; installation from the live HTTPS site.
+A scheduled (not hand-started) run; a second day's data and issue on GitHub; installation by hand on a phone.
 
 Publication concerns are in the [access review](access_review.md).

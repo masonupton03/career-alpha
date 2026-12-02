@@ -4,7 +4,7 @@
 
 [![tests](https://github.com/masonupton03/career-alpha/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/masonupton03/career-alpha/actions/workflows/tests.yml)
 
-*The badge and the site address (`https://masonupton03.github.io/career-alpha/`) start working only after the repository is published and the workflow has run.*
+**Live site: <https://masonupton03.github.io/career-alpha/>**
 
 Daily finance job market intelligence: a Python pipeline that records what a watch list of employers publishes, and an installable web app that reports what changed. A university Financial Data Analytics project, focused on finance analyst and closely related roles (financial analysis, credit and credit risk, investment analysis, treasury, FP&A, asset management, commercial and investment banking).
 
@@ -12,14 +12,13 @@ Daily finance job market intelligence: a Python pipeline that records what a wat
 
 | Part | State on 2026-12-02 |
 |---|---|
-| Pipeline | Built; run only on a local machine |
-| Website and PWA | Built and tested locally in Chromium |
-| **Local collection dates** | **1** (2026-12-02). This is `days_with_success` in `status.json` |
-| **Verified successful GitHub Actions run dates** | **0**. No workflow has ever run |
-| Public repository and GitHub Pages | **Not published**; see the [access review](docs/access_review.md) |
+| Public repository and GitHub Pages | Published; the live site was checked in Chromium |
+| Pipeline | Runs on GitHub Actions; scheduled daily at 11:17 UTC. The first run was started by hand; no scheduled run had occurred when this was written |
+| **Verified successful GitHub Actions run dates** | **1**: 2026-12-02 ([run](https://github.com/masonupton03/career-alpha/actions/runs/46991217935), 15 of 15 sources, [issue #1](https://github.com/masonupton03/career-alpha/issues/1)) |
+| Collection dates with stored data | 1 (2026-12-02), `days_with_success` in `status.json` |
 | Assignment target of seven successful run days | **Not met** |
 
-`days_with_success` counts distinct dates that hold raw files, wherever they were collected. It is not evidence of a GitHub Actions run. Remote runs are to be recorded here only after they are checked on GitHub.
+`days_with_success` counts distinct dates that hold raw files, wherever they were collected. Later remote runs are listed under [Actions](https://github.com/masonupton03/career-alpha/actions/workflows/daily.yml).
 
 The requirement-by-requirement position is in the [submission audit](docs/final_audit.md).
 

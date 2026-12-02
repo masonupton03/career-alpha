@@ -1,5 +1,7 @@
 # Deployment checklist
 
+**Published 2026-12-02.** Repository, Pages, tests, the first collection, data commit, issue and redeployment were verified. Still to do: confirm the 2026-12-03 scheduled run, then submit the file below.
+
 **Do not start without the owner's explicit approval.** Step 4 publishes the code, the commit history and the raw archive, and copies may persist even if it is later removed.
 
 ## Before
