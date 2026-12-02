@@ -1,4 +1,4 @@
-"""The Version 1 `in_role` rule: finance analyst and closely related careers.
+"""The `in_role` rule: finance analyst and closely related careers.
 
 A title is in role when it matches at least one INCLUDE pattern and no EXCLUDE
 pattern. Matching is case-insensitive, on whole words, against the title only.
@@ -8,7 +8,7 @@ See docs/classification.md.
 
 import re
 
-RULE_VERSION = "1"
+RULE_VERSION = "2"
 
 INCLUDE = {
     "financial analysis": (
@@ -28,6 +28,8 @@ INCLUDE = {
         r"(analyst|associate) credit",
         r"credit policy",
         r"private credit",
+        r"commercial (credit|lend(ing|er)|loan (officer|underwriter|analyst))",
+        r"asset quality",
     ),
     "investment analysis": (
         r"investments? (analyst|analysis|analytics|research|associate|strategist|strategy|intern)",
@@ -38,6 +40,8 @@ INCLUDE = {
         r"private equity (analyst|associate)",
         r"private capital",
     ),
+    "quantitative research and analytics": (r"quant(itative)? (analyst|analytics|research|researcher|strategist)",),
+    "investor relations": (r"investor relations",),
     "investment banking and M&A": (
         r"investment bank(er|ing)", r"mergers (and )?acquisitions", r"m ?and ?a", r"corporate development",
     ),
@@ -52,22 +56,40 @@ INCLUDE = {
         r"private wealth",
         r"pwm",
     ),
-    "commercial and corporate banking": (r"(commercial|corporate) bank(er|ing)",),
-    "treasury": (r"treasur(y|er)",),
+    "commercial and corporate banking": (
+        r"(commercial|corporate) bank(er|ing)",
+        r"(commercial|corporate) relationship manager",
+        r"relationship manager (commercial|corporate|middle market)",
+    ),
+    "treasury and liquidity": (
+        r"treasur(y|er)",
+        r"liquidity (management|manager|analyst)",
+        r"asset (and )?liability management",
+        r"alm (analyst|manager|associate)",
+        r"financial resources? management",
+        r"(prime )?financing (analyst|associate|specialist)",
+        r"prime financing",
+    ),
     "corporate, fund and structured finance": (
         r"(corporate|fund|structured|project) finance",
         r"structured (credit|products)",
         r"fund financing",
+        r"whole loan trading",
     ),
     "valuation": (r"valuations?",),
     "capital markets": (r"capital markets",),
-    "financial risk": (r"(financial|market|liquidity|counterparty|investment|treasury) risk",
-                       r"model risk", r"quantitative risk"),
+    "financial risk": (
+        r"(financial|market|liquidity|counterparty|investment|treasury|clearing) risk",
+        r"model risk", r"quantitative risk", r"chief risk officer",
+        r"(fx|foreign exchange) (trading and )?risk",
+    ),
 }
 
 EXCLUDE = {
     "engineering": (r"engineers?", r"developers?", r"(management )?engineering (manager|lead|director|intern|analyst|associate|vice president)",
                     r"management engineering", r"architect"),
+    "accounting": (r"account(ing|ant|ants)",),
+    "partnerships and business development": (r"strategic partnerships?", r"partner development"),
     "recruiting": (r"recruit(er|ers|ing|ment)", r"talent acquisition"),
     "legal, compliance and audit": (r"counsel", r"attorney", r"paralegal", r"lawyer", r"compliance", r"audit(or)?"),
     "administrative": (r"(administrative|executive) (assistant|business partner)", r"receptionist"),

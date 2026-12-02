@@ -1,4 +1,4 @@
-# The `in_role` rule (version 1)
+# The `in_role` rule (version 2)
 
 Source of truth: [`financeradar/classify.py`](../financeradar/classify.py). Examples: [`tests/test_classify.py`](../tests/test_classify.py).
 
@@ -12,32 +12,50 @@ Source of truth: [`financeradar/classify.py`](../financeradar/classify.py). Exam
 |---|---|
 | Financial analysis | financial analyst, finance manager, analyst finance, strategic finance, finance and strategy |
 | FP&A | FP&A, financial planning |
-| Credit | credit analyst, credit risk, credit policy, private credit, underwriter, underwriting |
+| Credit | credit analyst, credit risk, credit policy, private credit, commercial credit, commercial lending, asset quality, underwriter, underwriting |
 | Investment analysis | investment analyst, equity research, research analyst, research associate, fundamental researcher, sector analyst, private equity analyst, private capital |
 | Investment banking and M&A | investment banking, mergers and acquisitions, M&A, corporate development |
 | Portfolio and asset management | portfolio manager, portfolio analyst, asset management |
 | Private banking and wealth | private banker, private wealth, PWM, wealth management, financial planner |
-| Commercial and corporate banking | commercial banker, corporate banking |
-| Treasury | treasury, treasurer |
-| Corporate, fund and structured finance | corporate finance, fund finance, project finance, structured finance, structured credit |
+| Commercial and corporate banking | commercial banker, corporate banking, commercial relationship manager |
+| Quantitative research and analytics | quantitative analyst, quantitative researcher, quantitative strategist, quantitative analytics |
+| Investor relations | investor relations |
+| Treasury and liquidity | treasury, treasurer, liquidity management, asset liability management, financial resource management, financing specialist, prime financing |
+| Corporate, fund and structured finance | corporate finance, fund finance, project finance, structured finance, structured credit, whole loan trading |
 | Valuation | valuation |
 | Capital markets | capital markets |
-| Financial risk | financial, market, liquidity, counterparty, investment, treasury, model or quantitative risk |
+| Financial risk | financial, market, liquidity, counterparty, investment, treasury, clearing, model, quantitative or FX risk; chief risk officer |
 
 ## Exclude groups
 
-Engineering and architecture; recruiting; legal, compliance and audit; administrative; teller, personal banker and branch roles; sales roles; product, project and program management, marketing and design; human resources; customer support, systems analyst, IT asset and user research.
+Engineering and architecture; accounting; strategic partnerships and partner development; recruiting; legal, compliance and audit; administrative; teller, personal banker and branch roles; sales roles; product, project and program management, marketing and design; human resources; customer support, systems analyst, IT asset and user research.
+
+## Changes in version 2
+
+Reviewed against the titles in the 2026-12-02 collection from the current watch list. 27 postings were added and 2 removed.
+
+| Change | Example |
+|---|---|
+| Added quantitative research and analytics | "Quantitative Researcher", "Quantitative Analyst, Quantitative Strategies Group" |
+| Added treasury-like funding roles | "Financial Resource Management Specialist", "Prime Financing Trading Analyst" |
+| Added financial risk variants | "Chief Risk Officer, APAC", "Clearing Risk Analyst", "FX Trading & Risk Management" |
+| Added bank credit terms | "Commercial Credit Operations Manager", "Senior Manager, Asset Quality & Model Oversight" |
+| Added investor relations, ALM, commercial lending and relationship management | no current examples; covered by tests |
+| Removed accounting titles | "M&A/Integration Accounting Lead" |
+| Removed partnership titles | "Strategic Partnerships - Credit \| Capital Markets" |
 
 ## Judgment calls to confirm
 
-| Left out | Reason |
+| Choice | Reason |
 |---|---|
-| Quantitative researchers and traders | Research and trading careers distinct from finance analysis |
-| Accounting, AR, AP, financial reporting | Accounting track |
-| Generic "risk", risk operations, fraud, AML, KYC | Mostly operations or compliance |
-| Business, data and strategy analysts without a finance term | Too broad |
-| Investor relations, business development | Not in the target list |
+| Quantitative researchers are **in** | Investment research by another name. This adds many trading-firm roles; remove the group if you disagree |
+| Traders are **out** | Trading is not one of the target areas |
+| Accounting, AR, AP, financial reporting are **out** | Accounting track |
+| Generic "risk", enterprise risk, risk operations, fraud, AML, KYC are **out** | Mostly operations or compliance |
+| Business, data and strategy analysts without a finance term are **out** | Too broad |
+| Generic "relationship manager" is **out** | On these boards it is usually a partner or product role |
+| Investor relations is **in** by title | A title-only rule cannot read responsibilities |
 
-Known imperfections: a title-only rule admits a few borderline roles (for example "M&A/Integration Accounting Lead" or "Strategic Partnerships - Credit | Capital Markets") and misses finance roles with generic titles ("Senior Analyst"). "Research analyst" would also match non-financial research on a non-finance employer's board.
+Known imperfections: a title-only rule admits some borderline roles (for example "Credit Risk Operations Associate") and misses finance roles with generic titles ("Senior Analyst"). "Research analyst" or "investor relations" would also match unusual non-finance uses.
 
-Any future personalised score must be a separate field. `in_role` stays rule-based and reproducible.
+Personal scoring (seniority, pay, location, qualifications) belongs in a separate field. `in_role` stays rule-based and reproducible.

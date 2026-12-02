@@ -18,6 +18,14 @@ IN_ROLE = [
     "Research Associate - Global Financials", "Fundamental Researcher", "Sector Analyst",
     "Associate, GTM Finance", "Analyst, PWM Private Capital", "Analyst, Private Credit Strategies",
     "Staff Credit Policy Analyst", "Senior Model Risk Analyst",
+    "Quantitative Researcher", "Quantitative Analyst, Strategies Group", "Options Quantitative Strategist",
+    "Quantitative Analytics Manager, Model Governance", "Investor Relations Associate",
+    "Commercial Credit Operations Manager", "Commercial Lending Officer", "Senior Manager, Asset Quality",
+    "Relationship Manager, Middle Market", "Commercial Relationship Manager", "ALM Analyst",
+    "Asset & Liability Management Associate", "Liquidity Management Analyst",
+    "Financial Resource Management Specialist", "Financing Specialist", "Prime Financing Trading Analyst",
+    "Whole Loan Trading Manager", "Chief Risk Officer, APAC", "Clearing Risk Analyst",
+    "FX Trading & Risk Management",
 ]
 
 NOT_IN_ROLE = [
@@ -34,7 +42,12 @@ NOT_IN_ROLE = [
     "Credit Card Operations Specialist", "Quantitative Trader", "Refinance Loan Officer",
     "Portfolio Management Engineering Associate", "Product Design Manager, Treasury",
     "People Strategy, M&A Lead", "Sales Strategy and Operations, Mergers and Acquisitions",
-    "Quantitative Researcher", "Deep Learning Researcher", "Fund Reporting Analyst",
+    "Deep Learning Researcher", "Fund Reporting Analyst", "M&A Integration Accounting Lead",
+    "Treasury Accountant", "Strategic Partnerships - Credit | Capital Markets",
+    "Strategic Partnerships Lead, Credit", "Partner Development Representative | Private Equity",
+    "Relationship Manager, Cards", "Retail Loan Originator", "Loan Closer", "Options Trader",
+    "Campus Recruiter, Quantitative Research", "Quantitative UX Researcher",
+    "Quantitative Research Engineer", "Account Executive - Banking and Wealth",
 ]
 
 
