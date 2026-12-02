@@ -1,8 +1,8 @@
 import pytest
 
-from financeradar.adapters import ADAPTERS, SchemaError
-from financeradar.adapters.base import iso_date, relative_date
-from financeradar.config import ConfigError, load_config
+from careeralpha.adapters import ADAPTERS, SchemaError
+from careeralpha.adapters.base import iso_date, relative_date
+from careeralpha.config import ConfigError, load_config
 
 from helpers import BASE, fixture, greenhouse
 

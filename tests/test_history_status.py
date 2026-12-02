@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from financeradar import history, snapshot, status
-from financeradar.config import Config
+from careeralpha import history, snapshot, status
+from careeralpha.config import Config
 
 from helpers import Response, board, greenhouse, paged, run
 

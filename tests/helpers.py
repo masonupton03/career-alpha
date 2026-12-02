@@ -5,8 +5,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from financeradar.config import Config, build_source
-from financeradar.http import Client
+from careeralpha.config import Config, build_source
+from careeralpha.http import Client
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -105,7 +105,7 @@ def make_client(routes, day="2026-01-01", sleeps=None, session=None):
 
 
 def run(data_dir, day, sources, routes, time="12:00:00", **kwargs):
-    from financeradar import collect
+    from careeralpha import collect
 
     session = Session(routes)
     clock = clock_at(day, time)

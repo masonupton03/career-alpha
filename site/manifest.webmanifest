@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "FinanceRadar",
-  "short_name": "FinanceRadar",
-  "description": "Daily finance job market intelligence.",
+  "name": "CareerAlpha",
+  "short_name": "CareerAlpha",
+  "description": "Finance Career Intelligence. Discover opportunities. Analyze the market. Find your edge.",
   "lang": "en-US",
   "start_url": "./index.html",
   "scope": "./",

@@ -12,24 +12,24 @@ config/employers.toml
 
 | Module | Role |
 |---|---|
-| `financeradar/config.py` | Loads and validates employer configuration |
-| `financeradar/http.py` | Paced requests, bounded retries, stops on refusal |
-| `financeradar/adapters/` | One file per ATS: request, parse, normalize |
-| `financeradar/collect.py` | Pagination, completeness checks, publishing a day |
-| `financeradar/snapshot.py` | Raw file format, atomic writes |
-| `financeradar/classify.py` | The `in_role` rule |
-| `financeradar/history.py` | Replays raw files into `history.csv` |
-| `financeradar/status.py` | `status.json` and output verification |
-| `financeradar/issues.py` | Daily GitHub Issue |
+| `careeralpha/config.py` | Loads and validates employer configuration |
+| `careeralpha/http.py` | Paced requests, bounded retries, stops on refusal |
+| `careeralpha/adapters/` | One file per ATS: request, parse, normalize |
+| `careeralpha/collect.py` | Pagination, completeness checks, publishing a day |
+| `careeralpha/snapshot.py` | Raw file format, atomic writes |
+| `careeralpha/classify.py` | The `in_role` rule |
+| `careeralpha/history.py` | Replays raw files into `history.csv` |
+| `careeralpha/status.py` | `status.json` and output verification |
+| `careeralpha/issues.py` | Daily GitHub Issue |
 
 ## Commands
 
 ```bash
-python -m financeradar run                # collect, rebuild history, write status
-python -m financeradar run --only stripe  # replace one source's snapshot for today
-python -m financeradar history            # rebuild history.csv from raw files only
-python -m financeradar verify             # check committed outputs against raw files
-python -m financeradar issue --dry-run    # preview today's issue
+python -m careeralpha run                # collect, rebuild history, write status
+python -m careeralpha run --only stripe  # replace one source's snapshot for today
+python -m careeralpha history            # rebuild history.csv from raw files only
+python -m careeralpha verify             # check committed outputs against raw files
+python -m careeralpha issue --dry-run    # preview today's issue
 ```
 
 ## What counts as a failed run

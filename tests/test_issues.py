@@ -1,4 +1,4 @@
-from financeradar import issues
+from careeralpha import issues
 
 from helpers import Response
 

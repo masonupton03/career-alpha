@@ -1,4 +1,4 @@
-"""Command line: python -m financeradar <collect|history|status|run|verify|issue>."""
+"""Command line: python -m careeralpha <collect|history|status|run|verify|issue>."""
 
 import argparse
 import json
@@ -14,7 +14,7 @@ NOTHING_COLLECTED = 1
 
 
 def parser():
-    top = argparse.ArgumentParser(prog="financeradar", description=__doc__)
+    top = argparse.ArgumentParser(prog="careeralpha", description=__doc__)
     top.add_argument("--config", default=DEFAULT_CONFIG, type=Path)
     top.add_argument("--data-dir", default=ROOT / "data", type=Path)
     commands = top.add_subparsers(dest="command", required=True)

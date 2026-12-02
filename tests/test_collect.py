@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from financeradar import collect, history, snapshot
+from careeralpha import collect, history, snapshot
 
 from helpers import (Response, board, departments, greenhouse, make_client, page, paged, run,
                      with_changes)

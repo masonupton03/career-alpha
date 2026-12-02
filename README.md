@@ -1,8 +1,10 @@
-# FinanceRadar
+# CareerAlpha
 
-[![tests](https://github.com/masonupton03/finance-radar/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/masonupton03/finance-radar/actions/workflows/tests.yml)
+**Finance Career Intelligence**: Discover opportunities. Analyze the market. Find your edge.
 
-*The badge and the site address (`https://masonupton03.github.io/finance-radar/`) start working only after the repository is published and the workflow has run.*
+[![tests](https://github.com/masonupton03/career-alpha/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/masonupton03/career-alpha/actions/workflows/tests.yml)
+
+*The badge and the site address (`https://masonupton03.github.io/career-alpha/`) start working only after the repository is published and the workflow has run.*
 
 Daily finance job market intelligence: a Python pipeline that records what a watch list of employers publishes, and an installable web app that reports what changed. A university Financial Data Analytics project, focused on finance analyst and closely related roles (financial analysis, credit and credit risk, investment analysis, treasury, FP&A, asset management, commercial and investment banking).
 
@@ -137,7 +139,7 @@ At least 15 sources must stay enabled.
 
 Engineering and architecture; accounting; strategic partnerships and partner development; recruiting; legal, compliance and audit; administrative; teller, personal banker and branch roles; sales roles; product, project and program management, marketing and design; human resources; customer support, systems analyst, IT asset and user research.
 
-The code is [`financeradar/classify.py`](financeradar/classify.py); judgment calls and known misses are in [docs/classification.md](docs/classification.md).
+The code is [`careeralpha/classify.py`](careeralpha/classify.py); judgment calls and known misses are in [docs/classification.md](docs/classification.md).
 
 ## How the pipeline works
 
@@ -158,9 +160,9 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python -m financeradar run        # live collection (contacts the employers' job APIs)
-python -m financeradar verify     # check committed outputs against raw files
-python -m financeradar issue --dry-run
+python -m careeralpha run        # live collection (contacts the employers' job APIs)
+python -m careeralpha verify     # check committed outputs against raw files
+python -m careeralpha issue --dry-run
 
 python scripts/build_site.py --serve 8000    # preview at http://127.0.0.1:8000/
 python scripts/build_site.py --out _site     # build the deployable folder
@@ -173,8 +175,8 @@ Opening the HTML files directly from disk does not work; browsers block data loa
 `data/history.csv` is derived entirely from `data/raw/`. It reads no earlier CSV, status file, clock or network.
 
 ```bash
-python -m financeradar history    # rewrite data/history.csv from data/raw/
-python -m financeradar verify     # confirm the CSV and status.json match a fresh rebuild
+python -m careeralpha history    # rewrite data/history.csv from data/raw/
+python -m careeralpha verify     # confirm the CSV and status.json match a fresh rebuild
 git diff --exit-code data/        # unchanged raw files give a byte-identical CSV
 ```
 
@@ -191,13 +193,13 @@ python -m pytest                      # now includes the browser tests
 python -m pytest tests/browser        # browser tests only
 ```
 
-Browser tests skip if Playwright is missing; set `FINANCERADAR_REQUIRE_BROWSER=1` to make that a failure. They cover the Today figures, every Browse filter and sort, the shortlist, all six Market sections, insufficient-history states, mobile layout, themes, text contrast, offline use, the manifest and service worker, links, and hosting under a project subdirectory. Expected values come from [`tests/browser/oracle.py`](tests/browser/oracle.py), a separate standard-library implementation that shares no code with the pipeline or the website, applied to both the committed data and a synthetic multi-day history.
+Browser tests skip if Playwright is missing; set `CAREERALPHA_REQUIRE_BROWSER=1` to make that a failure. They cover the Today figures, every Browse filter and sort, the shortlist, all six Market sections, insufficient-history states, mobile layout, themes, text contrast, offline use, the manifest and service worker, links, and hosting under a project subdirectory. Expected values come from [`tests/browser/oracle.py`](tests/browser/oracle.py), a separate standard-library implementation that shares no code with the pipeline or the website, applied to both the committed data and a synthetic multi-day history.
 
 ## Files
 
 | Path | Contents |
 |---|---|
-| `financeradar/` | Pipeline: configuration, HTTP, one adapter per ATS, collection, history, status, issues, classification |
+| `careeralpha/` | Pipeline: configuration, HTTP, one adapter per ATS, collection, history, status, issues, classification |
 | `config/employers.toml` | Watch list, with the access level of each source |
 | `config/candidates.toml` | Employers recorded for later; not collected |
 | `data/raw/YYYY-MM-DD/<source>.json.gz` | Compressed original responses and request metadata |
@@ -259,6 +261,10 @@ To publish, once approved, follow the [deployment checklist](docs/deployment_che
 - [Collection report](docs/collection_report.md)
 - [Phase 1 source discovery](docs/source_discovery.md)
 - [Version 2 notes](docs/version2.md)
+
+## Name
+
+The project was developed under the working name FinanceRadar and renamed CareerAlpha on 2026-12-02. Earlier commits and the discovery records under `docs/` keep the old name. The local folder may still be `finance-radar`; the repository name is `career-alpha`.
 
 ## Disclaimer
 

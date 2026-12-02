@@ -8,15 +8,15 @@
 - [ ] Get any leniency on the seven-day requirement in writing
 - [ ] Compare the full assignment document with the [audit](final_audit.md)
 - [ ] `git status` is clean
-- [ ] `FINANCERADAR_REQUIRE_BROWSER=1 python -m pytest` passes
-- [ ] `python -m financeradar verify` passes
+- [ ] `CAREERALPHA_REQUIRE_BROWSER=1 python -m pytest` passes
+- [ ] `python -m careeralpha verify` passes
 - [ ] Commit identity is the GitHub noreply address: `git log --format='%ae %ce' | sort -u`
 - [ ] Note the UTC time. A run before 00:00 UTC replaces that date's local snapshot with a remote one; it does not add a day
 
 ## Publish
 
-1. [ ] `gh repo create finance-radar --public --source . --remote origin` (creates the empty repository; does not push)
-2. [ ] Try enabling Pages: `gh api -X POST repos/masonupton03/finance-radar/pages -f build_type=workflow`
+1. [ ] `gh repo create career-alpha --public --source . --remote origin` (creates the empty repository; does not push)
+2. [ ] Try enabling Pages: `gh api -X POST repos/masonupton03/career-alpha/pages -f build_type=workflow`
 3. [ ] If GitHub refuses on an empty repository, continue and repeat step 2 after step 4 (or use *Settings → Pages → Source: GitHub Actions*)
 4. [ ] `git push -u origin main`
 5. [ ] `gh workflow run pages.yml --ref main` once Pages is enabled
@@ -24,7 +24,7 @@
 ## Verify (record only what is seen to succeed)
 
 - [ ] `tests` run: both the `pytest` and `browser` jobs pass; README badge is green
-- [ ] `pages` run succeeds; all three pages load at `https://masonupton03.github.io/finance-radar/`
+- [ ] `pages` run succeeds; all three pages load at `https://masonupton03.github.io/career-alpha/`
 - [ ] `…/data/history.csv` loads; `…/data/raw/` returns 404
 - [ ] `gh workflow run daily.yml --ref main`, then `gh run watch`
 - [ ] The run succeeds; check `status.json` for sources with `ok: false`
@@ -43,4 +43,4 @@
 
 ## If something must be withdrawn
 
-`gh repo edit masonupton03/finance-radar --visibility private --accept-visibility-change-consequences`, then check that the site no longer loads.
+`gh repo edit masonupton03/career-alpha --visibility private --accept-visibility-change-consequences`, then check that the site no longer loads.

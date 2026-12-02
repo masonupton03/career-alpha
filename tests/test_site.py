@@ -1,14 +1,14 @@
 import pytest
 
 from build_site import build
-from financeradar import history
-from financeradar.config import ROOT
+from careeralpha import history
+from careeralpha.config import ROOT
 
 
 def project(tmp_path):
     for name, text in {"site/index.html": "x", "site/assets/app.js": "x", "site/.DS_Store": "x",
                        "data/history.csv": "h", "data/status.json": "{}",
-                       "data/raw/2026-01-01/a.json.gz": "raw", "financeradar/x.py": "x",
+                       "data/raw/2026-01-01/a.json.gz": "raw", "careeralpha/x.py": "x",
                        "tests/t.py": "x", "docs/d.md": "x"}.items():
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)

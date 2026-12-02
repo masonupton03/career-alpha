@@ -201,7 +201,7 @@ function invite() {
 async function loadDemo() {
   const { syntheticData } = await import("./demo-fixture.js");
   document.body.classList.add("demo");
-  document.title = "Synthetic demo · Market · FinanceRadar";
+  document.title = "Synthetic demo · Market · CareerAlpha";
   replace($("#demo-slot"), el("div", { class: "demo-banner", role: "note" },
     el("p", {}, el("strong", { text: "Demonstration with synthetic data. " }), "Every number and name below is invented to show how the report looks with several weeks of history. None of it describes the job market."),
     el("a", { class: "button", href: "market.html", text: "Return to live data" })));

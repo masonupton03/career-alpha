@@ -87,7 +87,7 @@ def test_navigation_reaches_every_page(page, fake_site):
     for name in ("Browse", "Market", "Today"):
         page.click(f"nav[aria-label=Primary] >> text={name}")
         page.wait_for_selector("body[data-ready='1']")
-        assert page.title() == f"{name} · FinanceRadar"
+        assert page.title() == f"{name} · CareerAlpha"
         assert page.inner_text("nav [aria-current=page]") == name
     page.click("a.jump >> text=Read the market report")
     page.wait_for_selector("body[data-page=market][data-ready='1']")

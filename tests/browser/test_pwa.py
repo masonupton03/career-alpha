@@ -4,7 +4,7 @@ import struct
 import fixtures
 import oracle
 from conftest import visit
-from financeradar.config import ROOT
+from careeralpha.config import ROOT
 
 READY = "navigator.serviceWorker.ready.then(() => true)"
 CONTROLLED = "() => navigator.serviceWorker.controller !== null"
@@ -28,7 +28,7 @@ def tolerate_network_errors(page):
 def test_manifest_and_icons():
     site = ROOT / "site"
     manifest = json.loads((site / "manifest.webmanifest").read_text())
-    assert manifest["name"] == "FinanceRadar" and manifest["display"] == "standalone"
+    assert manifest["name"] == "CareerAlpha" and manifest["display"] == "standalone"
     assert manifest["start_url"].startswith("./") and manifest["scope"] == "./"
     sizes = {}
     for icon in manifest["icons"]:
@@ -101,7 +101,7 @@ def test_a_new_release_replaces_old_caches_only(make_page, make_site):
     site = make_site()
     page = make_page(workers="allow")
     install(page, site.url + "index.html")
-    page.evaluate("Promise.all([caches.open('someone-elses-cache'), caches.open('financeradar-shell-old')])")
+    page.evaluate("Promise.all([caches.open('someone-elses-cache'), caches.open('careeralpha-shell-old')])")
     before = page.evaluate("caches.keys()")
     worker = site.out / "sw.js"
     version = worker.read_text().split('const VERSION = "')[1].split('"')[0]
@@ -110,14 +110,14 @@ def test_a_new_release_replaces_old_caches_only(make_page, make_site):
     page.evaluate("""async () => {
         for (let i = 0; i < 100; i++) {
             const k = await caches.keys();
-            if (k.includes('financeradar-shell-nextrelease') && !k.includes('financeradar-shell-old')) return;
+            if (k.includes('careeralpha-shell-nextrelease') && !k.includes('careeralpha-shell-old')) return;
             await new Promise((r) => setTimeout(r, 100));
         }
         throw new Error('the new release never replaced the old cache: ' + await caches.keys());
     }""")
     after = page.evaluate("caches.keys()")
-    assert f"financeradar-shell-{version}" in before and f"financeradar-shell-{version}" not in after
-    assert "someone-elses-cache" in after and "financeradar-data-v1" in after
+    assert f"careeralpha-shell-{version}" in before and f"careeralpha-shell-{version}" not in after
+    assert "someone-elses-cache" in after and "careeralpha-data-v1" in after
 
 
 def test_build_gives_the_worker_a_content_version(make_site):
@@ -131,7 +131,7 @@ def test_build_gives_the_worker_a_content_version(make_site):
 
 
 def test_works_under_a_project_subdirectory(make_page, make_site):
-    site = make_site(subdirectory="finance-radar")
+    site = make_site(subdirectory="career-alpha")
     page = make_page(workers="allow")
     install(page, site.url + "index.html")
     assert page.evaluate("navigator.serviceWorker.ready.then((r) => r.scope)") == site.url
@@ -140,7 +140,7 @@ def test_works_under_a_project_subdirectory(make_page, make_site):
         page.wait_for_selector(f"body[data-page={name.lower()}][data-ready='1']")
         assert page.url.startswith(site.url)
     visit(page, site.url)
-    assert all(p.startswith("/finance-radar/") for p in site.server.paths), site.server.paths
+    assert all(p.startswith("/career-alpha/") for p in site.server.paths), site.server.paths
     site.stop()
     visit(page, site.url + "market.html")
     assert page.get_attribute("body", "data-ready") == "1"

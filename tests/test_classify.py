@@ -1,6 +1,6 @@
 import pytest
 
-from financeradar.classify import in_role
+from careeralpha.classify import in_role
 
 IN_ROLE = [
     "Financial Analyst", "FINANCIAL ANALYST II", "Senior Analyst, Finance", "Finance Manager",

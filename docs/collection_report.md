@@ -57,5 +57,5 @@ Details are in [`link_check.json`](link_check.json); the run report is [`first_r
 
 ## History verification
 
-- `python -m financeradar verify` reports that `history.csv` and `status.json` match the raw files.
+- `python -m careeralpha verify` reports that `history.csv` and `status.json` match the raw files.
 - Repeated rebuilds, and a rebuild from a copy holding only `data/raw`, were byte-identical.

@@ -1,4 +1,4 @@
-# FinanceRadar employer configuration.
+# CareerAlpha employer configuration.
 #
 # Adding an employer on a supported ATS means adding one [[sources]] block.
 # Settings resolve in this order: [defaults] < [ats.<name>] < [[sources]].

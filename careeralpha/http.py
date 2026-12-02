@@ -7,7 +7,7 @@ from email.utils import parsedate_to_datetime
 
 import requests
 
-USER_AGENT = "FinanceRadar/0.2 (university project)"
+USER_AGENT = "CareerAlpha/0.2 (university project)"
 BACKOFF_BASE = 2.0
 CHALLENGE_MARKERS = ("Security Check", "cf-chl", "challenge-platform", "captcha")
 

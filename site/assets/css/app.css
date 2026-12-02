@@ -1,4 +1,4 @@
-/* FinanceRadar visual system: slate and navy surfaces, one emerald accent. */
+/* CareerAlpha visual system: slate and navy surfaces, one emerald accent. */
 :root {
   --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eef1f6; --border: #dde3ec; --border-strong: #8590a4;
   --text: #101a2e; --text-2: #46546b; --text-3: #5a6880;
@@ -44,9 +44,10 @@ a:hover { color: var(--accent-strong); }
 .brand:hover { color: var(--text); }
 .logo { width: 28px; height: 28px; }
 .logo-bg { fill: #0f1b33; stroke: #3d5584; stroke-width: 1; }
-.logo-ring { fill: none; stroke: #3d5584; stroke-width: 1.3; }
-.logo-sweep { stroke: #34c794; stroke-width: 2.2; stroke-linecap: round; }
-.logo-blip { fill: #34c794; }
+.logo-alpha { fill: none; stroke: #34c794; stroke-width: 2.8; stroke-linecap: round; }
+.brand-text { display: grid; line-height: 1.15; }
+.brand-sub { font-size: 0.66rem; font-weight: 500; color: var(--text-3); letter-spacing: 0.02em; white-space: nowrap; }
+.tagline { color: var(--accent); font-weight: 600; margin-top: 4px; }
 .nav { display: flex; gap: 4px; align-self: stretch; }
 .nav a { display: flex; align-items: center; padding: 0 14px; color: var(--text-2); text-decoration: none; font-weight: 550; border-bottom: 2px solid transparent; border-top: 2px solid transparent; }
 .nav a:hover { color: var(--text); }

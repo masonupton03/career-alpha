@@ -3,7 +3,7 @@ import os
 import pytest
 
 import fixtures
-from financeradar.config import ROOT
+from careeralpha.config import ROOT
 from site_server import Site
 
 # Printed by Playwright itself in the tests that switch service workers off.
@@ -12,7 +12,7 @@ BLOCKED_NOTICE = "Service Worker registration blocked by Playwright"
 
 @pytest.fixture(scope="session")
 def browser():
-    required = os.environ.get("FINANCERADAR_REQUIRE_BROWSER") == "1"
+    required = os.environ.get("CAREERALPHA_REQUIRE_BROWSER") == "1"
     try:
         from playwright import sync_api
     except ImportError:

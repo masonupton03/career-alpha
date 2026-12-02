@@ -1,10 +1,11 @@
-// FinanceRadar service worker. Everything is network-first: the saved copy is
+// CareerAlpha service worker. Everything is network-first: the saved copy is
 // used only when the network fails or is too slow, so data is never stale
 // while a connection works. scripts/build_site.py fills in the two values.
 const VERSION = "__VERSION__";
 const FILES = __FILES__;
 
-const PREFIX = "financeradar-";
+const PREFIX = "careeralpha-";
+const EARLIER_PREFIX = "financeradar-"; // the project's earlier name
 const SHELL = `${PREFIX}shell-${VERSION}`;
 const DATA = `${PREFIX}data-v1`;
 const DATA_FILES = ["data/history.csv", "data/status.json"];
@@ -28,7 +29,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     // Only this app's old caches: other sites can share the same origin.
     for (const name of await caches.keys()) {
-      if (name.startsWith(PREFIX) && name !== SHELL && name !== DATA) await caches.delete(name);
+      const ours = name.startsWith(PREFIX) || name.startsWith(EARLIER_PREFIX);
+      if (ours && name !== SHELL && name !== DATA) await caches.delete(name);
     }
     await self.clients.claim();
   })());
@@ -36,7 +38,7 @@ self.addEventListener("activate", (event) => {
 
 async function markSaved(response) {
   const headers = new Headers(response.headers);
-  headers.set("x-financeradar-saved", "1");
+  headers.set("x-careeralpha-saved", "1");
   return new Response(await response.blob(), { status: response.status, statusText: response.statusText, headers });
 }
 

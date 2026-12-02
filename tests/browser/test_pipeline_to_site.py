@@ -13,8 +13,8 @@ read back from the website. Expected values are worked out by hand below.
 import pytest
 
 from conftest import visit
-from financeradar import history, status
-from financeradar.config import Config
+from careeralpha import history, status
+from careeralpha.config import Config
 from helpers import Response, board, greenhouse, run
 
 ACME, OTHER = greenhouse("acme"), greenhouse("other")

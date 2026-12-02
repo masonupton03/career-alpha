@@ -52,7 +52,7 @@ export function toStatus(value) {
 async function get(url) {
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return { text: await response.text(), saved: response.headers.get("x-financeradar-saved") === "1" };
+  return { text: await response.text(), saved: response.headers.get("x-careeralpha-saved") === "1" };
 }
 
 /** Returns {rows, status, saved, warnings}. status is null if only it failed. */

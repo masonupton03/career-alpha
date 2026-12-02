@@ -1,6 +1,6 @@
 # The `in_role` rule (version 2)
 
-Source of truth: [`financeradar/classify.py`](../financeradar/classify.py). Examples: [`tests/test_classify.py`](../tests/test_classify.py).
+Source of truth: [`careeralpha/classify.py`](../careeralpha/classify.py). Examples: [`tests/test_classify.py`](../tests/test_classify.py).
 
 1. Take the posting **title** only. Lower-case it, turn `&` into `and`, and turn punctuation into spaces.
 2. It is in role if it matches **at least one include group** and **no exclude group**.

@@ -132,4 +132,4 @@ Phase 1 and Phase 2 sent requests to some sources before their terms had been re
 
 1. Read its terms yourself, or obtain written permission.
 2. In `config/employers.toml` set `enabled = true` and add `approval = "who, when, on what basis"`.
-3. Run `python -m financeradar run --only <id>` and check the result.
+3. Run `python -m careeralpha run --only <id>` and check the result.

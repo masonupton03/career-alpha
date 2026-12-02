@@ -201,7 +201,7 @@ def test_live_report_offers_the_historical_demo(page, make_site):
     assert back.is_visible() and back.bounding_box()["y"] < 300      # the banner stays in view
     back.click()
     page.wait_for_selector("body[data-ready='1']:not(.demo)")
-    assert page.title() == "Market · FinanceRadar" and "Synthetic" not in page.inner_text("#employers")
+    assert page.title() == "Market · CareerAlpha" and "Synthetic" not in page.inner_text("#employers")
 
 
 def test_demo_return_control_is_reachable_on_a_phone(make_page, fake_site):

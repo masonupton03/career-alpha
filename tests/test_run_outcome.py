@@ -5,8 +5,8 @@ import json
 import pytest
 import requests
 
-from financeradar import __main__ as cli
-from financeradar import snapshot
+from careeralpha import __main__ as cli
+from careeralpha import snapshot
 
 from helpers import BASE, Response, Session, board
 

@@ -5,7 +5,7 @@ import http.server
 import threading
 
 from build_site import build
-from financeradar.config import ROOT
+from careeralpha.config import ROOT
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

@@ -2,7 +2,7 @@
 
 import pytest
 
-from financeradar.config import ROOT
+from careeralpha.config import ROOT
 
 
 def workflow(name):

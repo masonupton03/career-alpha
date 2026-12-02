@@ -20,8 +20,8 @@ from urllib.parse import urlsplit
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from financeradar.history import load_csv  # noqa: E402
-from financeradar.http import USER_AGENT  # noqa: E402
+from careeralpha.history import load_csv  # noqa: E402
+from careeralpha.http import USER_AGENT  # noqa: E402
 
 DELAY = 2.0
 

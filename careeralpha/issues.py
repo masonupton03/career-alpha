@@ -12,7 +12,7 @@ DATE_TITLE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def marker(date, part=False):
-    return f"<!-- financeradar:{'part' if part else 'daily'}:{date} -->"
+    return f"<!-- careeralpha:{'part' if part else 'daily'}:{date} -->"
 
 
 def escape(text):
@@ -79,7 +79,7 @@ class GitHub:
         self.base = f"https://api.github.com/repos/{repository}"
         self.session = session or requests.Session()
         self.headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-                        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "FinanceRadar"}
+                        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "CareerAlpha"}
 
     def call(self, method, path, **kwargs):
         response = self.session.request(method, self.base + path, headers=self.headers, timeout=30, **kwargs)
@@ -98,7 +98,7 @@ class GitHub:
     def ensure_label(self):
         if not any(label["name"] == LABEL for label in self.pages("/labels")):
             self.call("POST", "/labels", json={"name": LABEL, "color": "0e8a16",
-                                               "description": "Automated FinanceRadar daily report"})
+                                               "description": "Automated CareerAlpha daily report"})
 
 
 def is_daily_issue(issue):

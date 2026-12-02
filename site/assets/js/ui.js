@@ -76,7 +76,7 @@ function setupTheme() {
   button.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("financeradar.theme", next); } catch { /* storage blocked */ }
+    try { localStorage.setItem("careeralpha.theme", next); } catch { /* storage blocked */ }
     label();
   });
   label();

@@ -11,7 +11,7 @@ import pytest
 
 import oracle
 from conftest import real_data, visit
-from financeradar.config import ROOT
+from careeralpha.config import ROOT
 
 
 @pytest.fixture(scope="module")

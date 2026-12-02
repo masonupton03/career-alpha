@@ -5,7 +5,7 @@ import { daysBetween, lastRunDate } from "./metrics.js";
 import { $, el, empty, jobLink, num, plural, replace, shortDate, start, tag } from "./ui.js";
 
 const PAGE_SIZE = 50;
-const STORE = "financeradar.shortlist.v1";
+const STORE = "careeralpha.shortlist.v1";
 const DEFAULTS = { scope: "role", q: "", employer: "", location: "", days: "", shortlist: false, sort: "first-new" };
 
 function loadShortlist() {
@@ -163,7 +163,7 @@ function render({ rows, status }) {
   $("#export").addEventListener("click", () => {
     const header = ["employer", "title", "location", "department", "posted_date", "first_seen", "days_open", "in_role", "url"];
     const csv = toCSV(header, visible.map((r) => [r.employer, r.title, r.location, r.department, r.posted_date, r.first_seen, r.days, r.in_role, r.url]));
-    const link = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: `financeradar-${lastRun}.csv` });
+    const link = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: `careeralpha-${lastRun}.csv` });
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   });

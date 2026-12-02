@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from financeradar.http import AccessRefused, FetchError, MalformedResponse
+from careeralpha.http import AccessRefused, FetchError, MalformedResponse
 
 from helpers import Response, greenhouse, make_client, with_changes
 

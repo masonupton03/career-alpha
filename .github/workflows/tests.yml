@@ -26,7 +26,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
       - name: Check committed data against raw snapshots
-        run: python -m financeradar verify
+        run: python -m careeralpha verify
 
   browser:
     runs-on: ubuntu-latest
@@ -45,4 +45,4 @@ jobs:
       - run: python -m pytest tests/browser
         env:
           # A missing browser must fail here instead of skipping.
-          FINANCERADAR_REQUIRE_BROWSER: "1"
+          CAREERALPHA_REQUIRE_BROWSER: "1"

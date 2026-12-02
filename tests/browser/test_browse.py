@@ -182,7 +182,7 @@ def test_shortlist_persists_and_filters(page, fake_site):
 
 def test_removed_shortlisted_postings_are_reported_not_listed(page, fake_site):
     visit(page, fake_site.url + "browse.html")
-    page.evaluate("localStorage.setItem('financeradar.shortlist.v1', JSON.stringify(['alpha:1']))")
+    page.evaluate("localStorage.setItem('careeralpha.shortlist.v1', JSON.stringify(['alpha:1']))")
     page.reload()
     page.wait_for_selector("body[data-ready='1']")
     assert "1 shortlisted posting has since been removed" in page.inner_text("#tracking-note")
@@ -190,7 +190,7 @@ def test_removed_shortlisted_postings_are_reported_not_listed(page, fake_site):
 
 
 def test_corrupt_or_blocked_storage_is_tolerated(page, fake_site):
-    page.add_init_script("localStorage.setItem('financeradar.shortlist.v1', 'not json')")
+    page.add_init_script("localStorage.setItem('careeralpha.shortlist.v1', 'not json')")
     visit(page, fake_site.url + "browse.html")
     assert page.inner_text("#shortlist-count") == "0"
     page.add_init_script("Storage.prototype.setItem = () => { throw new Error('blocked') }; Storage.prototype.getItem = () => null")
@@ -212,4 +212,4 @@ def test_csv_export_matches_the_filtered_list(page, fake_site):
     titles = {r["title"] for r in exported}
     assert fixtures.HOSTILE in titles                       # commas and quotes survive
     assert "'=SUM(A1) Treasury Analyst" in titles           # formulas are neutralised
-    assert download.value.suggested_filename == f"financeradar-{fixtures.when(fixtures.LAST)}.csv"
+    assert download.value.suggested_filename == f"careeralpha-{fixtures.when(fixtures.LAST)}.csv"

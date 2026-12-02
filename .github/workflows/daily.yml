@@ -39,10 +39,10 @@ jobs:
       # Individual source failures do not fail this step. It fails only when the
       # pipeline itself does, or when no source at all could be collected.
       - name: Collect, rebuild history, write status
-        run: python -m financeradar run --report "$RUNNER_TEMP/report.json"
+        run: python -m careeralpha run --report "$RUNNER_TEMP/report.json"
 
       - name: Verify outputs
-        run: python -m financeradar verify
+        run: python -m careeralpha verify
 
       - name: Commit data
         id: commit
@@ -57,7 +57,7 @@ jobs:
           git commit -m "data: collection for $(date -u +%F)"
           # A rebase conflict means someone else changed data/: fail rather than guess.
           git pull --rebase origin "$GITHUB_REF_NAME"
-          python -m financeradar verify
+          python -m careeralpha verify
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
@@ -76,7 +76,7 @@ jobs:
       - name: Create or update the daily issue
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -m financeradar issue --report "$RUNNER_TEMP/report.json"
+        run: python -m careeralpha issue --report "$RUNNER_TEMP/report.json"
 
       - name: Keep the run report
         if: always()
