@@ -15,6 +15,8 @@
 
 ## Publish
 
+This is the public route. For a private repository, see [the alternatives](access_review.md#if-a-public-repository-is-not-acceptable): create it with `--private`, invite the instructor under *Settings → Collaborators*, and skip the Pages steps unless the plan allows them. **Leave `pages.yml` enabled** even then; if Pages is unavailable its runs fail on their own, while a disabled workflow would make the daily run's last step fail.
+
 1. [ ] `gh repo create career-alpha --public --source . --remote origin` (creates the empty repository; does not push)
 2. [ ] Try enabling Pages: `gh api -X POST repos/masonupton03/career-alpha/pages -f build_type=workflow`
 3. [ ] If GitHub refuses on an empty repository, continue and repeat step 2 after step 4 (or use *Settings → Pages → Source: GitHub Actions*)

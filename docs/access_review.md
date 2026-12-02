@@ -25,6 +25,35 @@ Those website terms name the employer's website, while the feeds are on the plat
 | [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) | Public endpoint for published postings; no usage or redistribution terms | [Customer Terms](https://www.ashbyhq.com/terms) apply to customers; a further terms page linked from their hub was not read | `/robots.txt` returns 401 |
 | [Lever](https://github.com/lever/postings-api) | "all job postings in the `published` state are publicly viewable. These jobs may be scraped by third parties." No licence text | [Terms of Service](https://www.lever.co/legal/terms-of-service) are framed for customers | allows all, `Crawl-delay: 1` (we wait 1.5 s) |
 
+## Position in brief
+
+| Category | Which sources | What it means |
+|---|---|---|
+| Restriction confirmed to apply to the feed | **None** among the 16 enabled | |
+| Restriction in an employer's website terms; reach over the platform feed uncertain | Seven disabled employers: Point72, General Atlantic, DRW, IMC Trading, AQR, Robinhood, Chime | Kept disabled; no job data of theirs is stored |
+| No explicit licence to redistribute | **All 16 enabled** | Public access is documented; permission to republish is not given |
+| Employer terms not read | Coinbase, SoFi, Block, Wealthfront, Affirm, Ramp, Upstart | A restriction could exist and not be known |
+| Closest call | William Blair | Loosely worded social-media disclaimer |
+
+Exposure differs by place: the website and `history.csv` carry titles, locations, departments, dates and links; the raw files in the repository also carry full descriptions for Plaid, Ramp, Column, Modern Treasury and Wealthfront.
+
+## If a public repository is not acceptable
+
+None of these is approved until the instructor says so.
+
+| Option | Keeps | Gives up |
+|---|---|---|
+| **A. Private repository, instructor invited as collaborator, Pages on a paid plan such as GitHub Pro** | Daily runs, data commits, issues, tests on push, full history, live website and PWA | A public repository. The website itself is [publicly reachable](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), so metadata for all 16 employers is still published; raw files stay private. The badge shows only to people with access |
+| **B. Private repository on GitHub Free, instructor invited** | Daily runs, data commits, issues, tests, full history; nothing is published | Public repository and live website. The site would be shown by local preview and screenshots |
+
+On GitHub Free, [Pages needs a public repository](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). Private repositories draw on an [included monthly Actions allowance](https://docs.github.com/en/billing/concepts/product-billing/github-actions), which a few minutes a day should stay within. Whether a student benefit provides Pro was not confirmed.
+
+Moving the raw files out of the repository is not offered: the assignment requires them there.
+
+Suggested message to the instructor:
+
+> My pipeline stores unmodified responses from documented public job-board APIs, five of them with full job descriptions. I found no terms that apply to those feeds and forbid reading them, but none that licenses republication, and I could not read seven employers' own terms. May I submit a public repository and GitHub Pages site as specified? If you would rather I did not, would a private repository with you as collaborator be acceptable, with the website public (metadata only) or shown locally?
+
 ## What actually governs the feed
 
 A focused second look, to separate terms that reach the career feed from unrelated corporate website terms.

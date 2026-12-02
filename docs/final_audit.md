@@ -1,10 +1,14 @@
 # Submission audit
 
-2026-12-02. Nothing had been published when this was written.
+2026-12-02, updated after the rename. Nothing had been published when this was written.
 
 ## Scope
 
 The full assignment document is not in this repository. This audit covers the requirement list given at the start of the project, the definitions given later, the exact Market page excerpt, and two quoted sentences about successful runs. **Any requirement that appears only elsewhere in the assignment has not been checked.**
+
+The assignment PDF was requested on 2026-12-02; the message arrived with an unfilled path placeholder, so the comparison is still outstanding.
+
+After this audit the project was renamed CareerAlpha; the statuses below were re-checked by the full test suite after the rename.
 
 ## Status words
 
