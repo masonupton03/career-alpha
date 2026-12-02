@@ -71,6 +71,11 @@ main { flex: 1; padding-block: 28px 48px; outline: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface); color: var(--text); font: inherit; font-weight: 550; font-size: 0.9rem; cursor: pointer; text-decoration: none; transition: background-color 0.15s, border-color 0.15s; }
 .button:hover { background: var(--surface-2); color: var(--text); }
 .button:disabled { opacity: 0.45; cursor: default; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.demo-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 16px; border-left: 4px solid var(--accent); }
+.demo-invite > div { flex: 1 1 380px; }
+.demo-invite p { color: var(--text-2); font-size: 0.9rem; max-width: 74ch; margin-top: 4px; }
 .button.small { min-height: 32px; padding: 0 11px; font-size: 0.83rem; }
 .button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .toggle { display: inline-flex; flex-wrap: wrap; gap: 6px; }

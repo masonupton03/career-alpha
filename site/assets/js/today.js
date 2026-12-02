@@ -90,7 +90,7 @@ function render({ rows, status }) {
       baseline ? "measured from the second run" : `${num(summary.added.filter((r) => r.in_role).length)} finance-related`),
     kpi("removed", "Removed today", baseline ? "—" : num(summary.removed.length),
       baseline ? "measured from the second run" : `${num(summary.removed.filter((r) => r.in_role).length)} finance-related`),
-    kpi("days", "Collection dates", status ? num(status.days_with_success) : "—", status?.first_run_date ? `since ${shortDate(status.first_run_date)}` : "unavailable"),
+    kpi("days", "Collection dates", status ? num(status.days_with_success) : "—", status?.first_run_date ? `UTC dates with stored data, since ${shortDate(status.first_run_date)}` : "unavailable"),
     kpi("sources", "Sources succeeded", status ? `${sources.length - failed.length}/${sources.length}` : "—", status ? (failed.length ? "degraded coverage" : "full coverage") : "unavailable"));
 
   changeSection("new", summary.added, baseline);

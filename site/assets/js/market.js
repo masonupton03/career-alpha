@@ -41,7 +41,7 @@ function daily(id, { eyebrow, days, values, series, noun, verbNone, headline, de
   if (!measured.length) {
     fill(id, { eyebrow, heading: `${noun} cannot be counted yet`,
       explain: `${definition} The first collection is only a starting point, so at least one later collection is needed. ${gaps}`,
-      figure: insufficient(id, `Collections so far: ${days.length ? 1 : 0} baseline. This chart fills in from the next collection date.`) });
+      figure: insufficient(id, days.length > 1 ? "No date after the baseline can be shown to have had a collection." : "The history holds only the baseline date. This chart fills in from the next collection date.") });
     return;
   }
   const total = measured.reduce((s, v) => s + v.all, 0);
@@ -163,8 +163,9 @@ function render({ rows, status }) {
       el("p", { text: demo ? "Invented data for illustration" : `Last successful collection ${dateTime(status.run_time)}` }),
       demo ? null : el("p", { class: "meta", text: age(status.run_time) }));
   }
-  $("#coverage-note").textContent = `History from ${shortDate(firstRun)} to ${shortDate(lastRun)}: ${plural(rows.length, "posting")}, `
-    + `${status ? plural(status.days_with_success, "collection date") : "collection count unavailable"}. Postings already open at the first collection are “first-run” postings.`;
+  const firstRunRows = rows.filter((r) => r.first_run).length;
+  $("#coverage-note").textContent = `${demo ? "Synthetic history" : "History"} from ${shortDate(firstRun)} to ${shortDate(lastRun)} (UTC dates): `
+    + `${plural(rows.length, "posting")}, of which ${num(firstRunRows)} are “first-run” postings, already open when their source was first watched.`;
 
   daily("new", { eyebrow: "New postings per day", days: calendar, values: m.newPerDay(rows, calendar), noun: "New postings",
     verbNone: "No new postings appeared", series: [["other", "All postings"], ["role", "Finance-related"]], pick: (v) => [v.all, v.role],
@@ -180,16 +181,30 @@ function render({ rows, status }) {
   places(rows, "all", false);
 
   $("#content").hidden = false;
+  if (!demo) invite();
+
   // The sections are built after load, so apply a linked anchor now.
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+/** The way into the synthetic demonstration, shown only on the live report. */
+function invite() {
+  const waiting = document.querySelectorAll("[data-insufficient]").length;
+  replace($("#demo-slot"), el("aside", { class: "demo-invite card", "aria-labelledby": "invite-h" },
+    el("div", {},
+      el("h2", { id: "invite-h", text: waiting ? "The live history is still accumulating" : "How the report behaves with more history" }),
+      el("p", { text: (waiting ? `${num(waiting)} of the six sections cannot be calculated from the observations collected so far. ` : "")
+        + "The historical demonstration shows the same calculations and charts working on several weeks of invented data, generated in your browser. It is not market data and is never mixed with the live figures." })),
+    el("a", { class: "button primary", href: "market.html?demo=1", text: "Explore Historical Demo" })));
 }
 
 async function loadDemo() {
   const { syntheticData } = await import("./demo-fixture.js");
   document.body.classList.add("demo");
+  document.title = "Synthetic demo · Market · FinanceRadar";
   replace($("#demo-slot"), el("div", { class: "demo-banner", role: "note" },
     el("p", {}, el("strong", { text: "Demonstration with synthetic data. " }), "Every number and name below is invented to show how the report looks with several weeks of history. None of it describes the job market."),
-    el("a", { class: "button", href: "market.html", text: "Return to real data" })));
+    el("a", { class: "button", href: "market.html", text: "Return to live data" })));
   return syntheticData();
 }
 

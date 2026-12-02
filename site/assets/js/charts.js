@@ -2,6 +2,8 @@
 // focused for a tooltip, and every chart has a table of the same numbers.
 import { el, num } from "./ui.js";
 
+const isDemo = () => document.body.classList.contains("demo");
+
 let tip;
 function tooltip() {
   if (!tip) {
@@ -15,7 +17,8 @@ function tooltip() {
 }
 
 /** Make `mark` focusable and show `lines` in a tooltip on hover, focus or tap. */
-export function hint(mark, title, lines) {
+export function hint(mark, name, lines) {
+  const title = isDemo() ? `Synthetic · ${name}` : name;
   mark.tabIndex = 0;
   mark.setAttribute("role", "img");
   mark.setAttribute("aria-label", `${title}: ${lines.join(", ")}`);
@@ -40,9 +43,10 @@ export const legend = (items) => el("ul", { class: "legend" },
   ...items.map(([kind, label]) => el("li", {}, el("span", { class: `key ${kind}`, "aria-hidden": "true" }), label)));
 
 export function dataTable(caption, header, rows) {
-  return el("details", { class: "data-table" }, el("summary", { text: "View data table" }),
+  const prefix = isDemo() ? "Synthetic: " : "";
+  return el("details", { class: "data-table" }, el("summary", { text: isDemo() ? "View synthetic data table" : "View data table" }),
     el("div", { class: "table-wrap" }, el("table", { class: "table" },
-      el("caption", { class: "visually-hidden", text: caption }),
+      el("caption", { class: "visually-hidden", text: prefix + caption }),
       el("thead", {}, el("tr", {}, ...header.map((h, i) => el("th", { scope: "col", class: i ? "num" : "", text: h })))),
       el("tbody", {}, ...rows.map((r) => el("tr", {}, el("th", { scope: "row", text: r[0] }), ...r.slice(1).map((v) => el("td", { class: "num", text: v }))))))));
 }
