@@ -53,7 +53,7 @@ def test_a_degraded_run_succeeds_and_reports_the_failures(tmp_path, cli_run, fai
     routes = {url: Response(500) if n < failures else board(n) for n, url in enumerate((A, B, C))}
     assert cli_run(routes) == 0
     document = json.loads((tmp_path / "data" / "status.json").read_text())
-    assert document["coverage"]["degraded"] and len(document["coverage"]["failed"]) == failures
+    assert sum(not s["ok"] for s in document["sources"]) == failures
     assert document["days_with_success"] == 1
     assert cli_run(routes, "verify") == 0
 

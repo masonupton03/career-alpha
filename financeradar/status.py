@@ -6,14 +6,8 @@ from pathlib import Path
 
 from . import history, snapshot
 
-# The keys the assignment names, followed by an additional summary of degraded coverage.
+# Exactly the keys the assignment names. Degraded coverage is visible as sources with ok=false.
 KEYS = ("run_time", "first_run_date", "days_with_success", "open", "new_today", "removed_today", "sources")
-
-
-def coverage(sources):
-    failed = [s["name"] for s in sources if not s["ok"]]
-    return {"configured": len(sources), "succeeded": len(sources) - len(failed),
-            "failed": failed, "degraded": bool(failed)}
 
 
 def build_status(config, data_dir, rows, run_time):
@@ -33,7 +27,6 @@ def build_status(config, data_dir, rows, run_time):
         "new_today": sum(r["first_seen"] == today and r["first_run"] == "false" for r in rows),
         "removed_today": sum(r["removed_date"] == today for r in rows),
         "sources": sources,
-        "coverage": coverage(sources),
     }
 
 
@@ -60,9 +53,8 @@ def verify(data_dir):
     if csv_path.read_bytes() != expected:
         problems.append("history.csv does not match a rebuild from raw files")
     status = json.loads(status_path.read_text(encoding="utf-8"))
-    missing = [k for k in KEYS if k not in status]
-    if missing:
-        return problems + [f"status.json lacks keys: {missing}"]
+    if sorted(status) != sorted(KEYS):
+        return problems + [f"status.json keys are {sorted(status)}, expected {sorted(KEYS)}"]
     today = status["run_time"][:10]
     dates = snapshot.raw_dates(data_dir / "raw")
     checks = {
@@ -78,6 +70,6 @@ def verify(data_dir):
         ok = snapshot.snapshot_path(data_dir / "raw", today, entry["name"]).exists()
         if entry["ok"] != ok or entry["count"] != (seen_today[entry["name"]] if ok else 0):
             problems.append(f"status.json entry for {entry['name']} disagrees with raw files")
-    if status.get("coverage") != coverage(status["sources"]):
-        problems.append("status.json coverage disagrees with its sources")
+    if any(sorted(entry) != ["count", "name", "ok"] for entry in status["sources"]):
+        problems.append("status.json source entries must hold exactly name, ok and count")
     return problems

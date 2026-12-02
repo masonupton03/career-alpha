@@ -43,7 +43,7 @@ python -m financeradar history   # rebuild history.csv from raw files alone
 python -m financeradar verify    # check outputs against raw files
 ```
 
-A run succeeds when it finishes and its results are committed, even if some sources failed; `status.json` and the daily issue show the degraded coverage. It fails if no source at all could be collected, or if collection, history reconstruction, verification or the commit fails.
+A run succeeds when it finishes and its results are committed, even if some sources failed; `status.json` (`ok: false`) and the daily issue show the degraded coverage. It fails if no source at all could be collected, or if collection, history reconstruction, verification or the commit fails.
 
 ## Outputs
 
@@ -51,7 +51,7 @@ A run succeeds when it finishes and its results are committed, even if some sour
 |---|---|
 | `data/raw/YYYY-MM-DD/<source>.json.gz` | Compressed original responses and request metadata |
 | `data/history.csv` | One row per posting, rebuilt from raw files |
-| `data/status.json` | Result of the latest run, including a `coverage` summary |
+| `data/status.json` | Result of the latest run; failed sources have `ok: false` |
 
 `days_with_success` counts distinct dates that contain raw files. It is not a count of workflow runs.
 

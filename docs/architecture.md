@@ -38,9 +38,11 @@ The assignment: "A successful run is a run that finishes and commits, even when 
 
 | Situation | Result |
 |---|---|
-| Some sources fail | `run` exits 0; valid data is committed; `status.json` `coverage.degraded` is true and the issue lists the failures |
+| Some sources fail | `run` exits 0; valid data is committed; the failed sources have `ok: false` in `status.json` and the issue lists them |
 | No source succeeds | `run` exits 1 and leaves stored data unchanged |
 | Collector crash, unreadable raw file, failed history rebuild, verification mismatch, failed commit or push, failed issue update | the workflow fails |
+
+All sources failing is not covered by "even when some sources failed": nothing was collected, so the run is reported as failed instead of claiming a success. Stored snapshots, `history.csv` and `status.json` keep their last good state, including when the failure is a same-day rerun.
 
 The configuration must enable at least 15 employers (`min_configured_sources`); loading fails otherwise.
 
@@ -85,7 +87,6 @@ No manual approval is involved. A platform that consistently returned a valid bu
 | `posted_date` | Source date converted to UTC. Workday phrases are resolved against the capture time; "30+ days" stays empty |
 | `status.json` `sources[].name` | The source identifier (the `source` column) |
 | `status.json` `sources` | Enabled sources only; `ok` means today has a raw file |
-| `status.json` `coverage` | An addition to the required keys: `configured`, `succeeded`, `failed`, `degraded` |
 | `days_with_success` | Distinct dates containing at least one raw file |
 | `new_today` | `first_seen` is today and `first_run` is false |
 
