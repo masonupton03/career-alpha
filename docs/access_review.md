@@ -1,63 +1,101 @@
 # Access and terms review
 
-Reviewed 2026-12-02. This is an engineering review, not legal advice. Terms pages were read through an automated fetch tool; re-read the originals before relying on a quote.
+Reviewed 2026-12-02. This is an engineering review, not legal advice. Pages were read through an automated fetch tool; re-read the originals before relying on any statement.
+
+## Two different questions
+
+1. **Can the postings be requested?** For the 16 enabled employers, yes: the platform vendor documents an unauthenticated posting API.
+2. **May they be stored and republished in a public repository?** **Not established for any employer.** No vendor documentation or employer document read here grants that permission. A public API is not a licence.
 
 ## Policy applied
 
 | Level | Meaning | Default |
 |---|---|---|
-| `documented_api` | The ATS vendor publicly documents the unauthenticated posting API | enabled |
-| `unresolved` | No prohibition found, but terms were not read or do not settle it | disabled |
-| `restricted` | Terms that were read restrict automated access or redistribution | disabled |
+| `documented_api` | Vendor documents the unauthenticated posting API, and no applicable employer restriction was identified | enabled |
+| `unresolved` | No documented API to rely on, and terms were not read or do not settle it | disabled |
+| `restricted` | A document that was read, and that applies to any visitor of the employer's website, restricts robots, copying or redistribution | disabled |
 
-The loader refuses to enable an `unresolved` or `restricted` source unless its configuration carries an `approval` note.
+Those website terms name the employer's website, while the feeds are on the platform's host, so whether they reach the feed is uncertain. Until that is resolved, the source stays off. The loader refuses to enable a `restricted` or `unresolved` source without an `approval` note.
 
-## Documented posting APIs (19 sources, enabled)
+## Platform terms (apply to the API)
 
-| Vendor | Documentation says | robots.txt |
+| Vendor | API documentation | Vendor terms read | robots.txt |
+|---|---|---|---|
+| [Greenhouse](https://docs.greenhouse.io/job-board.html) | GET endpoints need no authentication; "Requests may be rate limited for security and traffic reasons." No caching or redistribution text found. Page partly truncated | [Master Subscription Agreement](https://www.greenhouse.com/master-subscription-agreement) is a customer contract (partly truncated); no terms for anonymous callers found | disallows only `/embed/` |
+| [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) | Public endpoint for published postings; no usage or redistribution terms | [Customer Terms](https://www.ashbyhq.com/terms) apply to customers; a further terms page linked from their hub was not read | `/robots.txt` returns 401 |
+| [Lever](https://github.com/lever/postings-api) | "all job postings in the `published` state are publicly viewable. These jobs may be scraped by third parties." No licence text | [Terms of Service](https://www.lever.co/legal/terms-of-service) are framed for customers | allows all, `Crawl-delay: 1` (we wait 1.5 s) |
+
+## Requesting less
+
+| Platform | Without descriptions? | What is requested |
 |---|---|---|
-| [Greenhouse](https://docs.greenhouse.io/job-board.html) | Only application submission needs authentication. "Requests may be rate limited for security and traffic reasons." Page partly truncated when read | `boards-api.greenhouse.io` disallows only `/embed/` |
-| [Lever](https://github.com/lever/postings-api) | "all job postings in the `published` state are publicly viewable. These jobs may be scraped by third parties." | `api.lever.co` allows all, `Crawl-delay: 1` (we use 1.5 s) |
-| [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) | Public endpoint returning all currently published postings | `api.ashbyhq.com/robots.txt` returns 401 |
+| Greenhouse | **Yes.** `content` is optional | `/jobs` plus `/departments`. `/jobs` returned `first_published` for all 762 postings in a test on Stripe, and `/departments` covered the same 762. `first_published` is not in the documented example for the list, so if it disappeared `posted_date` would become empty |
+| Ashby | No. The only documented parameter is `includeCompensation` | the full board, descriptions included |
+| Lever | No. No field selection is documented | the full board, descriptions included |
 
-**Still unresolved for these 19:**
+Raw files keep the exact responses to these requests. Greenhouse responses still include other fields the employer publishes (for example requisition identifiers and custom metadata). Raw files for the Ashby and Lever employers (Plaid, Ramp, Column, Modern Treasury, Wealthfront) contain full descriptions.
 
-- None of the three pages grants a licence to **republish** posting content, and none states a read rate limit.
-- Raw snapshots include full job descriptions, which are the employers' text. Committing them to a public repository is redistribution.
-- The individual employers' own website terms were **not** reviewed.
-- Ashby marks some postings `isListed: false` ("only available via direct link"). The first collection contained none. If one appears it will be stored, because the assignment requires keeping every returned posting.
+## Enabled employers (16)
 
-## Restricted (disabled)
+**No applicable restriction identified in what was read**
 
-| Source | What was read |
+| Employer | What was read | Caveat |
+|---|---|---|
+| Stripe | Legal index, [Services Agreement](https://stripe.com/legal/ssa), privacy page | No visitor terms listed. The agreement restricts copying the "Stripe Website", but governs business account holders. Partly truncated |
+| William Blair | [Disclosures](https://www.williamblair.com/Disclosures) | No website terms linked. A social media disclaimer bans bot copying and redistribution; its defined "Site" is social media pages, but later wording is loose. **Closest call on this list** |
+| Plaid | Part of the [legal hub](https://plaid.com/legal/) | No website terms found in the portion read; most of the page was not read verbatim |
+| Jane Street | [Disclosures and policies](https://www.janestreet.com/disclosures-and-policies/) | No website terms linked |
+| Virtu Financial | [Legal page](https://www.virtu.com/legal/) | No website terms; linked business-terms PDFs not read |
+| Cross River | Homepage footer, careers page | No terms of use linked; other legal pages not read |
+| Column | Homepage footer | Only privacy documents linked |
+| Modern Treasury | [Terms of Use](https://www.moderntreasury.com/legal/terms-of-use) | Governs the payments application, including a scraping ban on those services. About 70% read verbatim |
+| Gemini | [Legal Notice](https://www.gemini.com/legal/legal-notice) | Trademarks and disclosures only; site policy and account agreements not read |
+
+**Terms could not be read — unresolved**
+
+| Employer | State |
 |---|---|
-| Amazon | [Conditions of Use](https://atoz.amazon/conditions-of-use), reached from the amazon.jobs footer: no "collection or use of any job postings, descriptions, or benefits-related information" and no "data mining, robots, or similar data gathering and extraction tools". The text names the atoz.amazon services, so its reach over amazon.jobs is not certain |
-| BNY | [Terms of Use](https://www.bny.com/corporate/global/en/terms-of-use.html): forbids using "any robot, spider, intelligent agent, other automatic device … or automated systems". Covers bny.com; the job feed is on an Oracle host |
-| JPMorgan Chase | [Terms and conditions](https://www.jpmorganchase.com/legal/terms-and-conditions): content may not be copied, distributed, or "stored for subsequent use" without written consent. Covers jpmorganchase.com |
-| Truist | [Terms and conditions](https://www.truist.com/terms-and-conditions): "No part of this information may be redistributed, copied, or reproduced without the prior written consent". Covers that website |
+| Coinbase | Homepage returned 403; not retried |
+| SoFi | Homepage returned 403; not retried |
+| Block | [Legal page](https://block.xyz/legal) failed to parse |
+| Wealthfront | Footer not captured, so no terms located |
+| Affirm | [Terms page](https://www.affirm.com/terms) loaded without its text |
+| Ramp | [Terms page](https://ramp.com/legal/platform-agreement) loaded without its text |
+| Upstart | [Terms page](https://upstart.com/terms) loaded without its text |
 
-## Unresolved (disabled)
+These seven rest on the platform's documentation alone. Read them before publishing.
+
+## Disabled after the second review
+
+| Employer | Document | Restriction |
+|---|---|---|
+| Point72 | [Terms of Use](https://point72.com/terms-of-use/) | No robots, crawlers or scraping without written approval; no redistribution |
+| General Atlantic | [Terms and Conditions of Use](https://www.generalatlantic.com/legal-disclaimer/) | No robots to harvest for commercial purposes; no retransmission without consent |
+| DRW | [Terms of use](https://www.drw.com/terms-of-use) | No copying, distribution or database storage without written consent |
+| IMC Trading | [Disclaimer](https://www.imc.com/us/disclaimer-cookie-policy) | Information may not be distributed, published or reproduced to third parties |
+| AQR | [Terms of Use](https://www.aqr.com/Terms-of-Use) | No reproduction, distribution or publication without written consent |
+| Robinhood | [Terms & Conditions](https://cdn.robinhood.com/assets/robinhood/legal/Robinhood%20Terms%20and%20Conditions.pdf) | No copying, republishing or distribution without written consent |
+| Chime | [User Agreement](https://www.chime.com/policies/chime/user-agreement/) | Anyone using the websites may not copy, distribute or retransmit. Mostly a customer agreement; partly truncated |
+
+## Disabled in the first review
 
 | Source | State |
 |---|---|
-| Goldman Sachs | Terms page returned 403; not retried |
-| American Express | Terms page failed to load |
-| Morgan Stanley | Terms page timed out twice. robots.txt on the Eightfold host explicitly allows `/api/pcsx` |
-| Citi | Terms not found. robots.txt allows `/api/pcsx` |
-| PayPal | Terms text not retrieved. robots.txt allows `/api/pcsx` |
-| Bank of America | Website terms not found. robots.txt allows all |
-| Mastercard | Terms page returned 403; not retried |
-| State Street | Terms not found |
+| Amazon | Restricted: [Conditions of Use](https://atoz.amazon/conditions-of-use) forbid collecting job postings and using robots |
+| BNY | Restricted: [Terms of Use](https://www.bny.com/corporate/global/en/terms-of-use.html) forbid robots and automated systems |
+| JPMorgan Chase | Restricted: [terms](https://www.jpmorganchase.com/legal/terms-and-conditions) forbid copying, storing or distributing without consent |
+| Truist | Restricted: [terms](https://www.truist.com/terms-and-conditions) forbid redistribution without consent |
+| Goldman Sachs, Mastercard | Unresolved: terms page returned 403 |
+| American Express, Morgan Stanley | Unresolved: terms page failed or timed out |
+| Citi, PayPal, Bank of America, State Street | Unresolved: terms not found or not retrieved. robots.txt allows the feed for Citi, PayPal and Bank of America |
 
-The [Eightfold acceptable use policy](https://eightfold.ai/acceptable-use-policy/) has no scraping clause in the text read. [Workday's site terms](https://www.workday.com/en-us/legal/site-terms.html) forbid "data mining, robots or similar data gathering or extraction methods" on Workday's own sites; whether that reaches employer job boards on `myworkdayjobs.com` is unclear, and those boards also returned security challenges in Phase 1.
+The [Eightfold acceptable use policy](https://eightfold.ai/acceptable-use-policy/) has no scraping clause in the text read. [Workday's site terms](https://www.workday.com/en-us/legal/site-terms.html) forbid robots on Workday's own sites; their reach to `myworkdayjobs.com` is unclear.
 
-## Not integrated
+Other employers reviewed as possible replacements, and not enabled, are listed in [`config/candidates.toml`](../config/candidates.toml). Wise is not integrated because `api.smartrecruiters.com/robots.txt` disallows general agents.
 
-Wise (SmartRecruiters) was verified in Phase 1, but `api.smartrecruiters.com/robots.txt` disallows general agents. No adapter was built for it.
+## Earlier requests and removed data
 
-## Phase 1 note
-
-Phase 1 sent a small number of requests to sources now marked restricted, before their terms had been read. `docs/discovery/verification_results.json` still holds one sample title and link from each.
+Phase 1 and Phase 2 sent requests to some sources before their terms had been read. Sample job data for every source that is not enabled has been removed from the discovery results.
 
 ## To enable a disabled source
 

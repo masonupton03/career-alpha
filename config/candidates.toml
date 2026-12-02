@@ -1,5 +1,7 @@
 # Future expansion candidates. The pipeline never reads this file.
-# status: untested | blocked | partial | unverified_board
+# status: untested | blocked | partial | unverified_board | terms_restricted | terms_unread
+# Employers with working adapter settings that are switched off stay in
+# employers.toml (enabled = false) with the reason.
 
 [[candidates]]
 employer = "Walmart"
@@ -87,3 +89,73 @@ note = "Workday returned 429 in manual probe"
 [[candidates]]
 employer = "Greystar"
 status = "untested"
+
+[[candidates]]
+employer = "Mercury"
+status = "terms_restricted"
+note = "Website terms ban robots; whether visitors are bound is unclear. Greenhouse board seen"
+
+[[candidates]]
+employer = "Betterment"
+status = "terms_restricted"
+note = "Website terms ban robots and automated gathering"
+
+[[candidates]]
+employer = "Man Group"
+status = "terms_restricted"
+note = "Website terms ban crawlers and redistribution without permission. Greenhouse (EU) board seen"
+
+[[candidates]]
+employer = "Pagaya"
+status = "terms_restricted"
+note = "Website terms ban robots and data gathering. Greenhouse boards seen"
+
+[[candidates]]
+employer = "Oportun"
+status = "terms_restricted"
+note = "Website terms ban copying and publishing"
+
+[[candidates]]
+employer = "Lead Bank"
+status = "terms_restricted"
+note = "Website terms ban copying, storing or distributing"
+
+[[candidates]]
+employer = "Addepar"
+status = "terms_restricted"
+note = "Legal notice bans copying and distribution"
+
+[[candidates]]
+employer = "Hamilton Lane"
+status = "terms_restricted"
+note = "Website terms ban copying and storing. Uses Workday"
+
+[[candidates]]
+employer = "Carta"
+status = "terms_unread"
+note = "Homepage returned 403"
+
+[[candidates]]
+employer = "Toast"
+status = "terms_unread"
+note = "Homepage returned 403"
+
+[[candidates]]
+employer = "StepStone Group"
+status = "terms_unread"
+note = "Homepage returned no content"
+
+[[candidates]]
+employer = "Brex"
+status = "terms_unread"
+note = "Footer not captured"
+
+[[candidates]]
+employer = "Melio"
+status = "terms_unread"
+note = "Terms page loaded without its text"
+
+[[candidates]]
+employer = "Marqeta"
+status = "unverified_board"
+note = "No website terms found; guessed Greenhouse board returned 404"

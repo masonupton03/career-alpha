@@ -99,16 +99,6 @@ priority = 1
 params = { token = "stripe" }
 
 [[sources]]
-id = "robinhood"
-employer = "Robinhood"
-ats = "greenhouse"
-enabled = true
-access = "documented_api"
-category = "fintech"
-priority = 1
-params = { token = "robinhood" }
-
-[[sources]]
 id = "coinbase"
 employer = "Coinbase"
 ats = "greenhouse"
@@ -129,16 +119,6 @@ priority = 1
 params = { token = "block" }
 
 [[sources]]
-id = "point72"
-employer = "Point72"
-ats = "greenhouse"
-enabled = true
-access = "documented_api"
-category = "investment_management"
-priority = 1
-params = { token = "point72" }
-
-[[sources]]
 id = "williamblair"
 employer = "William Blair"
 ats = "greenhouse"
@@ -147,16 +127,6 @@ access = "documented_api"
 category = "investment_banking"
 priority = 1
 params = { token = "williamblair" }
-
-[[sources]]
-id = "aqr"
-employer = "AQR"
-ats = "greenhouse"
-enabled = true
-access = "documented_api"
-category = "investment_management"
-priority = 1
-params = { token = "aqr" }
 
 [[sources]]
 id = "sofi"
@@ -224,17 +194,6 @@ substitute = true
 params = { token = "ramp" }
 
 [[sources]]
-id = "generalatlantic"
-employer = "General Atlantic"
-ats = "greenhouse"
-enabled = true
-access = "documented_api"
-category = "private_equity"
-priority = 2
-substitute = true
-params = { token = "generalatlantic" }
-
-[[sources]]
 id = "upstart"
 employer = "Upstart"
 ats = "greenhouse"
@@ -244,17 +203,6 @@ category = "fintech"
 priority = 3
 substitute = true
 params = { token = "upstart" }
-
-[[sources]]
-id = "chime"
-employer = "Chime"
-ats = "greenhouse"
-enabled = true
-access = "documented_api"
-category = "fintech"
-priority = 3
-substitute = true
-params = { token = "chime" }
 
 [[sources]]
 id = "virtu"
@@ -267,29 +215,123 @@ priority = 3
 substitute = true
 params = { token = "virtu" }
 
+# Added after the second terms review (docs/access_review.md).
+
+[[sources]]
+id = "crossriver"
+employer = "Cross River"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "bank"
+priority = 2
+substitute = true
+params = { token = "crossriverbank" }
+
+[[sources]]
+id = "column"
+employer = "Column"
+ats = "ashby"
+enabled = true
+access = "documented_api"
+category = "bank"
+priority = 2
+substitute = true
+params = { token = "column" }
+
+[[sources]]
+id = "moderntreasury"
+employer = "Modern Treasury"
+ats = "ashby"
+enabled = true
+access = "documented_api"
+category = "treasury_technology"
+priority = 2
+substitute = true
+params = { token = "moderntreasury" }
+
+[[sources]]
+id = "gemini"
+employer = "Gemini"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 2
+substitute = true
+params = { token = "gemini" }
+
+# ------------------------------------- Disabled: terms restrict (see review)
+
+[[sources]]
+id = "robinhood"
+employer = "Robinhood"
+ats = "greenhouse"
+access = "restricted"
+disabled_reason = "Robinhood Terms and Conditions forbid copying, republishing or distributing site content without written consent"
+category = "fintech"
+priority = 1
+params = { token = "robinhood" }
+
+[[sources]]
+id = "point72"
+employer = "Point72"
+ats = "greenhouse"
+access = "restricted"
+disabled_reason = "point72.com Terms of Use forbid robots, scraping and redistribution without written approval"
+category = "investment_management"
+priority = 1
+params = { token = "point72" }
+
+[[sources]]
+id = "aqr"
+employer = "AQR"
+ats = "greenhouse"
+access = "restricted"
+disabled_reason = "aqr.com Terms of Use forbid reproducing, distributing or publishing site information without written consent"
+category = "investment_management"
+priority = 1
+params = { token = "aqr" }
+
+[[sources]]
+id = "generalatlantic"
+employer = "General Atlantic"
+ats = "greenhouse"
+access = "restricted"
+disabled_reason = "generalatlantic.com terms forbid robots harvesting for commercial purposes and retransmitting content without consent"
+category = "private_equity"
+priority = 2
+params = { token = "generalatlantic" }
+
+[[sources]]
+id = "chime"
+employer = "Chime"
+ats = "greenhouse"
+access = "restricted"
+disabled_reason = "Chime User Agreement, applying to anyone using its websites, forbids copying, distributing or retransmitting content"
+category = "fintech"
+priority = 3
+params = { token = "chime" }
+
 [[sources]]
 id = "drweng"
 employer = "DRW"
 ats = "greenhouse"
-enabled = true
-access = "documented_api"
+access = "restricted"
+disabled_reason = "drw.com terms forbid copying, distributing or storing site content without written consent"
 category = "trading"
 priority = 3
-substitute = true
 params = { token = "drweng" }
 
 [[sources]]
 id = "imc"
 employer = "IMC Trading"
 ats = "greenhouse"
-enabled = true
-access = "documented_api"
+access = "restricted"
+disabled_reason = "imc.com disclaimer forbids distributing, publishing or reproducing site information to third parties"
 category = "trading"
 priority = 3
-substitute = true
 params = { token = "imc" }
-
-# ------------------------------------- Disabled: terms restrict (see review)
 
 [[sources]]
 id = "jpmorgan"
