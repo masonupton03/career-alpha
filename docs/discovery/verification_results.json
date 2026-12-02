@@ -1,0 +1,2092 @@
+{
+  "user_agent": "FinanceRadar-discovery/0.1 (university project)",
+  "sources": [
+    {
+      "key": "jpmorgan",
+      "name": "JPMorgan Chase",
+      "ats": "oracle",
+      "tier": "core",
+      "search_term": "finance",
+      "robots": "no readable robots.txt (HTTP 403)",
+      "reported_total": 3786,
+      "page_size": 200,
+      "first_page_count": 200,
+      "field_coverage": {
+        "id": "200/200",
+        "title": "200/200",
+        "location": "200/200",
+        "department": "200/200",
+        "posted": "200/200",
+        "url": "200/200"
+      },
+      "pagination": {
+        "second_page_count": 200,
+        "second_page_total": 3786,
+        "page1_page2_overlap": 0,
+        "last_offset": 3600,
+        "last_page_count": 186
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=200,offset=0,sortBy=POSTING_DATES_DESC,keyword=finance",
+          "status": 200,
+          "bytes": 364692,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=200,offset=200,sortBy=POSTING_DATES_DESC,keyword=finance",
+          "status": 200,
+          "bytes": 352480,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=200,offset=3600,sortBy=POSTING_DATES_DESC,keyword=finance",
+          "status": 200,
+          "bytes": 340862,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:11:43+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "goldman",
+      "name": "Goldman Sachs",
+      "ats": "oracle",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 404)",
+      "reported_total": 952,
+      "page_size": 200,
+      "first_page_count": 200,
+      "field_coverage": {
+        "id": "200/200",
+        "title": "200/200",
+        "location": "200/200",
+        "department": "0/200",
+        "posted": "200/200",
+        "url": "200/200"
+      },
+      "pagination": {
+        "second_page_count": 200,
+        "second_page_total": 952,
+        "page1_page2_overlap": 0,
+        "last_offset": 800,
+        "last_page_count": 152
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://hdpc.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=LateralHiring,limit=200,offset=0,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 346101,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://hdpc.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=LateralHiring,limit=200,offset=200,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 359512,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://hdpc.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=LateralHiring,limit=200,offset=800,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 257313,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:11:56+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "bny",
+      "name": "BNY",
+      "ats": "oracle",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 404)",
+      "reported_total": 1198,
+      "page_size": 200,
+      "first_page_count": 200,
+      "field_coverage": {
+        "id": "200/200",
+        "title": "200/200",
+        "location": "200/200",
+        "department": "0/200",
+        "posted": "200/200",
+        "url": "200/200"
+      },
+      "pagination": {
+        "second_page_count": 200,
+        "second_page_total": 1198,
+        "page1_page2_overlap": 0,
+        "last_offset": 1000,
+        "last_page_count": 195
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://eofe.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=200,offset=0,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 300705,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://eofe.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=200,offset=200,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 298243,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://eofe.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=200,offset=1000,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 303684,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:12:10+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "amex",
+      "name": "American Express",
+      "ats": "oracle",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 404)",
+      "reported_total": 369,
+      "page_size": 200,
+      "first_page_count": 200,
+      "field_coverage": {
+        "id": "200/200",
+        "title": "200/200",
+        "location": "200/200",
+        "department": "0/200",
+        "posted": "200/200",
+        "url": "200/200"
+      },
+      "pagination": {
+        "second_page_count": 169,
+        "second_page_total": 369,
+        "page1_page2_overlap": 0,
+        "last_offset": 200,
+        "last_page_count": 169
+      },
+      "full_walk": {
+        "rows": 369,
+        "unique": 369,
+        "reported_total": 369,
+        "field_coverage": {
+          "id": "369/369",
+          "title": "369/369",
+          "location": "369/369",
+          "department": "0/369",
+          "posted": "369/369",
+          "url": "369/369"
+        }
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1,limit=200,offset=0,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 303760,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1,limit=200,offset=200,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 272246,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1,limit=200,offset=200,sortBy=POSTING_DATES_DESC",
+          "status": 200,
+          "bytes": 272246,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:12:26+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "morganstanley",
+      "name": "Morgan Stanley",
+      "ats": "eightfold",
+      "tier": "core",
+      "search_term": null,
+      "robots": "disallowed by parser (review)",
+      "reported_total": 1081,
+      "page_size": 10,
+      "first_page_count": 10,
+      "field_coverage": {
+        "id": "10/10",
+        "title": "10/10",
+        "location": "10/10",
+        "department": "10/10",
+        "posted": "10/10",
+        "url": "10/10"
+      },
+      "pagination": {
+        "second_page_count": 10,
+        "second_page_total": 1081,
+        "page1_page2_overlap": 0,
+        "last_offset": 1080,
+        "last_page_count": 1
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://morganstanley.eightfold.ai/api/pcsx/search?domain=morganstanley.com&query=&location=&start=0",
+          "status": 200,
+          "bytes": 16882,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://morganstanley.eightfold.ai/api/pcsx/search?domain=morganstanley.com&query=&location=&start=10",
+          "status": 200,
+          "bytes": 16980,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://morganstanley.eightfold.ai/api/pcsx/search?domain=morganstanley.com&query=&location=&start=1080",
+          "status": 200,
+          "bytes": 12560,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:12:33+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "citi",
+      "name": "Citi",
+      "ats": "eightfold",
+      "tier": "core",
+      "search_term": null,
+      "robots": "disallowed by parser (review)",
+      "reported_total": 2968,
+      "page_size": 10,
+      "first_page_count": 10,
+      "field_coverage": {
+        "id": "10/10",
+        "title": "10/10",
+        "location": "10/10",
+        "department": "10/10",
+        "posted": "10/10",
+        "url": "10/10"
+      },
+      "pagination": {
+        "second_page_count": 10,
+        "second_page_total": 2968,
+        "page1_page2_overlap": 0,
+        "last_offset": 2960,
+        "last_page_count": 8
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://citi.eightfold.ai/api/pcsx/search?domain=citi.com&query=&location=&start=0",
+          "status": 200,
+          "bytes": 22902,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://citi.eightfold.ai/api/pcsx/search?domain=citi.com&query=&location=&start=10",
+          "status": 200,
+          "bytes": 23144,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://citi.eightfold.ai/api/pcsx/search?domain=citi.com&query=&location=&start=2960",
+          "status": 200,
+          "bytes": 22549,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:12:40+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "bofa",
+      "name": "Bank of America",
+      "ats": "bofa",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 2082,
+      "page_size": 100,
+      "first_page_count": 100,
+      "field_coverage": {
+        "id": "100/100",
+        "title": "100/100",
+        "location": "100/100",
+        "department": "100/100",
+        "posted": "100/100",
+        "url": "100/100"
+      },
+      "pagination": {
+        "second_page_count": 100,
+        "second_page_total": 2082,
+        "page1_page2_overlap": 0,
+        "last_offset": 2000,
+        "last_page_count": 82
+      },
+      "full_walk": {
+        "rows": 2082,
+        "unique": 2082,
+        "reported_total": 2082,
+        "field_coverage": {
+          "id": "2082/2082",
+          "title": "2082/2082",
+          "location": "2082/2082",
+          "department": "2082/2082",
+          "posted": "2082/2082",
+          "url": "2082/2082"
+        }
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=0&rows=100&search=getAllJobs",
+          "status": 200,
+          "bytes": 230678,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=100&rows=200&search=getAllJobs",
+          "status": 200,
+          "bytes": 244329,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=2000&rows=2100&search=getAllJobs",
+          "status": 200,
+          "bytes": 179753,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=100&rows=200&search=getAllJobs",
+          "status": 200,
+          "bytes": 244329,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=200&rows=300&search=getAllJobs",
+          "status": 200,
+          "bytes": 239645,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=300&rows=400&search=getAllJobs",
+          "status": 200,
+          "bytes": 250845,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=400&rows=500&search=getAllJobs",
+          "status": 200,
+          "bytes": 240513,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=500&rows=600&search=getAllJobs",
+          "status": 200,
+          "bytes": 241854,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=600&rows=700&search=getAllJobs",
+          "status": 200,
+          "bytes": 250480,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=700&rows=800&search=getAllJobs",
+          "status": 200,
+          "bytes": 248015,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=800&rows=900&search=getAllJobs",
+          "status": 200,
+          "bytes": 247980,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=900&rows=1000&search=getAllJobs",
+          "status": 200,
+          "bytes": 237253,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1000&rows=1100&search=getAllJobs",
+          "status": 200,
+          "bytes": 251296,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1100&rows=1200&search=getAllJobs",
+          "status": 200,
+          "bytes": 247869,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1200&rows=1300&search=getAllJobs",
+          "status": 200,
+          "bytes": 236878,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1300&rows=1400&search=getAllJobs",
+          "status": 200,
+          "bytes": 243388,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1400&rows=1500&search=getAllJobs",
+          "status": 200,
+          "bytes": 243560,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1500&rows=1600&search=getAllJobs",
+          "status": 200,
+          "bytes": 243329,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1600&rows=1700&search=getAllJobs",
+          "status": 200,
+          "bytes": 244368,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1700&rows=1800&search=getAllJobs",
+          "status": 200,
+          "bytes": 254246,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1800&rows=1900&search=getAllJobs",
+          "status": 200,
+          "bytes": 293926,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=1900&rows=2000&search=getAllJobs",
+          "status": 200,
+          "bytes": 239527,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://careers.bankofamerica.com/services/jobssearchservlet?start=2000&rows=2100&search=getAllJobs",
+          "status": 200,
+          "bytes": 179753,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:13:22+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "amazon",
+      "name": "Amazon",
+      "ats": "amazon",
+      "tier": "core",
+      "search_term": "finance",
+      "robots": "allowed",
+      "reported_total": 2968,
+      "page_size": 100,
+      "first_page_count": 100,
+      "field_coverage": {
+        "id": "100/100",
+        "title": "100/100",
+        "location": "100/100",
+        "department": "100/100",
+        "posted": "100/100",
+        "url": "100/100"
+      },
+      "pagination": {
+        "second_page_count": 100,
+        "second_page_total": 2968,
+        "page1_page2_overlap": 0,
+        "last_offset": 2900,
+        "last_page_count": 68
+      },
+      "full_walk": {
+        "rows": 2968,
+        "unique": 2968,
+        "reported_total": 2968,
+        "field_coverage": {
+          "id": "2968/2968",
+          "title": "2968/2968",
+          "location": "2968/2968",
+          "department": "2968/2968",
+          "posted": "2968/2968",
+          "url": "2968/2968"
+        }
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=0&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 813060,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=100&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 876755,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2900&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 616671,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=100&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 876755,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=200&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 910554,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=300&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 901857,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=400&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 841218,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=500&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 897064,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=600&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 900492,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=700&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 963111,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=800&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 921960,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=900&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 912787,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1000&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 907325,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1100&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 971234,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1200&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 903801,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1300&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 934709,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1400&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 907863,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1500&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 877182,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1600&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 913881,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1700&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 909076,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1800&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 853413,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=1900&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 882715,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2000&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 945538,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2100&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 962367,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2200&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 1044469,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2300&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 907802,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2400&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 953327,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2500&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 954507,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2600&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 966828,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2700&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 938119,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2800&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 938062,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.amazon.jobs/en/search.json?offset=2900&result_limit=100&sort=recent&base_query=finance",
+          "status": 200,
+          "bytes": 616671,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:14:48+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "capitalone",
+      "name": "Capital One",
+      "ats": "workday",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 406)",
+      "reported_total": 2032,
+      "page_size": 20,
+      "first_page_count": 20,
+      "field_coverage": {
+        "id": "20/20",
+        "title": "20/20",
+        "location": "20/20",
+        "department": "0/20",
+        "posted": "20/20",
+        "url": "20/20"
+      },
+      "status": "failed",
+      "error": "Blocked: HTTP 429 (rate limit or security check); not retried",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/wday/cxs/capitalone/Capital_One/jobs",
+          "status": 200,
+          "bytes": 20405,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/wday/cxs/capitalone/Capital_One/jobs",
+          "status": 200,
+          "bytes": 20560,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 20,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/wday/cxs/capitalone/Capital_One/jobs",
+          "status": 429,
+          "bytes": 28736,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 2020,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:15:14+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "wellsfargo",
+      "name": "Wells Fargo",
+      "ats": "workday",
+      "tier": "core",
+      "search_term": null,
+      "status": "failed",
+      "error": "Blocked: HTTP 429 (rate limit or security check); not retried",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/jobs",
+          "status": 429,
+          "bytes": 28668,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:15:23+00:00"
+    },
+    {
+      "key": "pnc",
+      "name": "PNC",
+      "ats": "workday",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 406)",
+      "reported_total": 1675,
+      "page_size": 20,
+      "first_page_count": 20,
+      "field_coverage": {
+        "id": "20/20",
+        "title": "20/20",
+        "location": "20/20",
+        "department": "0/20",
+        "posted": "20/20",
+        "url": "20/20"
+      },
+      "status": "failed",
+      "error": "Blocked: HTTP 429 (rate limit or security check); not retried",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://pnc.wd5.myworkdayjobs.com/wday/cxs/pnc/External/jobs",
+          "status": 200,
+          "bytes": 16804,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://pnc.wd5.myworkdayjobs.com/wday/cxs/pnc/External/jobs",
+          "status": 429,
+          "bytes": 28653,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 20,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:15:42+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "mastercard",
+      "name": "Mastercard",
+      "ats": "workday",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 406)",
+      "reported_total": 525,
+      "page_size": 20,
+      "first_page_count": 20,
+      "field_coverage": {
+        "id": "20/20",
+        "title": "20/20",
+        "location": "19/20",
+        "department": "0/20",
+        "posted": "20/20",
+        "url": "20/20"
+      },
+      "pagination": {
+        "second_page_count": 20,
+        "second_page_total": 0,
+        "page1_page2_overlap": 0,
+        "last_offset": 520,
+        "last_page_count": 5
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
+          "status": 200,
+          "bytes": 18685,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
+          "status": 200,
+          "bytes": 4814,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 20,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
+          "status": 200,
+          "bytes": 1077,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 520,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:11+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "blackrock",
+      "name": "BlackRock",
+      "ats": "workday",
+      "tier": "core",
+      "search_term": null,
+      "status": "failed",
+      "error": "Blocked: HTTP 429 (rate limit or security check); not retried",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs",
+          "status": 429,
+          "bytes": 28741,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:19+00:00"
+    },
+    {
+      "key": "statestreet",
+      "name": "State Street",
+      "ats": "workday",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 406)",
+      "reported_total": 944,
+      "page_size": 20,
+      "first_page_count": 20,
+      "field_coverage": {
+        "id": "20/20",
+        "title": "20/20",
+        "location": "20/20",
+        "department": "0/20",
+        "posted": "20/20",
+        "url": "20/20"
+      },
+      "pagination": {
+        "second_page_count": 20,
+        "second_page_total": 0,
+        "page1_page2_overlap": 0,
+        "last_offset": 940,
+        "last_page_count": 4
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs",
+          "status": 200,
+          "bytes": 20843,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs",
+          "status": 200,
+          "bytes": 5184,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 20,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs",
+          "status": 200,
+          "bytes": 958,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 940,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:47+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "stripe",
+      "name": "Stripe",
+      "ats": "greenhouse",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 764,
+      "page_size": null,
+      "first_page_count": 764,
+      "field_coverage": {
+        "id": "764/764",
+        "title": "764/764",
+        "location": "764/764",
+        "department": "764/764",
+        "posted": "764/764",
+        "url": "764/764"
+      },
+      "sample": {
+        "id": 8172510,
+        "title": "Abuse Investigator",
+        "location": "Seattle, San Francisco, New York City",
+        "department": [
+          "8611 Security Analytics"
+        ],
+        "posted": "2026-09-09T10:50:29-04:00",
+        "url": "https://stripe.com/jobs/search?gh_jid=8172510"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "status": 200,
+          "bytes": 6005666,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:52+00:00"
+    },
+    {
+      "key": "robinhood",
+      "name": "Robinhood",
+      "ats": "greenhouse",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 178,
+      "page_size": null,
+      "first_page_count": 178,
+      "field_coverage": {
+        "id": "178/178",
+        "title": "178/178",
+        "location": "178/178",
+        "department": "178/178",
+        "posted": "178/178",
+        "url": "178/178"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=true",
+          "status": 200,
+          "bytes": 2318498,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:54+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "coinbase",
+      "name": "Coinbase",
+      "ats": "greenhouse",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 260,
+      "page_size": null,
+      "first_page_count": 260,
+      "field_coverage": {
+        "id": "260/260",
+        "title": "260/260",
+        "location": "260/260",
+        "department": "260/260",
+        "posted": "260/260",
+        "url": "260/260"
+      },
+      "sample": {
+        "id": 8175363,
+        "title": "Acceleration Programs Intern",
+        "location": "Hybrid - New York, NY",
+        "department": [
+          "Internships & Emerging Talent Positions"
+        ],
+        "posted": "2026-09-08T18:53:27-04:00",
+        "url": "https://www.coinbase.com/careers/positions/8175363?gh_jid=8175363"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/coinbase/jobs?content=true",
+          "status": 200,
+          "bytes": 2880244,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:56+00:00"
+    },
+    {
+      "key": "block",
+      "name": "Block",
+      "ats": "greenhouse",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 180,
+      "page_size": null,
+      "first_page_count": 180,
+      "field_coverage": {
+        "id": "180/180",
+        "title": "180/180",
+        "location": "180/180",
+        "department": "180/180",
+        "posted": "180/180",
+        "url": "180/180"
+      },
+      "sample": {
+        "id": 5410307008,
+        "title": "Account Executive Manager",
+        "location": "Tokyo, Japan",
+        "department": [
+          "20213 S&M - Sales - Square Outside"
+        ],
+        "posted": "2026-11-09T16:12:26-05:00",
+        "url": "http://block.xyz/careers/jobs/5410307008?gh_jid=5410307008"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/block/jobs?content=true",
+          "status": 200,
+          "bytes": 2783449,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:16:58+00:00"
+    },
+    {
+      "key": "point72",
+      "name": "Point72",
+      "ats": "greenhouse",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 203,
+      "page_size": null,
+      "first_page_count": 203,
+      "field_coverage": {
+        "id": "203/203",
+        "title": "203/203",
+        "location": "203/203",
+        "department": "202/203",
+        "posted": "203/203",
+        "url": "203/203"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/point72/jobs?content=true",
+          "status": 200,
+          "bytes": 1545361,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:17:00+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "williamblair",
+      "name": "William Blair",
+      "ats": "greenhouse",
+      "tier": "core",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 55,
+      "page_size": null,
+      "first_page_count": 55,
+      "field_coverage": {
+        "id": "55/55",
+        "title": "55/55",
+        "location": "55/55",
+        "department": "55/55",
+        "posted": "55/55",
+        "url": "55/55"
+      },
+      "sample": {
+        "id": 5181697007,
+        "title": "2027 Investment Banking Full-Time MBA Associate",
+        "location": "Atlanta, Georgia; Boston, Massachusetts; Charlotte, North Carolina; Chicago, Illinois, United States; Los Angeles, California; San Francisco, California",
+        "department": [
+          "400 Investment Banking"
+        ],
+        "posted": "2026-07-14T16:56:11-04:00",
+        "url": "https://www.williamblair.com/Careers/job-description?gh_jid=5181697007"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/williamblair/jobs?content=true",
+          "status": 200,
+          "bytes": 768735,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:17:02+00:00"
+    },
+    {
+      "key": "plaid",
+      "name": "Plaid",
+      "ats": "ashby",
+      "tier": "core",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 401)",
+      "reported_total": 142,
+      "page_size": null,
+      "first_page_count": 142,
+      "field_coverage": {
+        "id": "142/142",
+        "title": "142/142",
+        "location": "142/142",
+        "department": "142/142",
+        "posted": "142/142",
+        "url": "142/142"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+          "status": 200,
+          "bytes": 1974010,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:17:05+00:00"
+    },
+    {
+      "key": "wise",
+      "name": "Wise",
+      "ats": "smartrecruiters",
+      "tier": "core",
+      "search_term": null,
+      "robots": "disallowed by parser (review)",
+      "reported_total": 397,
+      "page_size": 100,
+      "first_page_count": 100,
+      "field_coverage": {
+        "id": "100/100",
+        "title": "100/100",
+        "location": "100/100",
+        "department": "0/100",
+        "posted": "100/100",
+        "url": "100/100"
+      },
+      "pagination": {
+        "second_page_count": 100,
+        "second_page_total": 397,
+        "page1_page2_overlap": 0,
+        "last_offset": 300,
+        "last_page_count": 97
+      },
+      "full_walk": {
+        "rows": 397,
+        "unique": 397,
+        "reported_total": 397,
+        "field_coverage": {
+          "id": "397/397",
+          "title": "397/397",
+          "location": "397/397",
+          "department": "0/397",
+          "posted": "397/397",
+          "url": "397/397"
+        }
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=0",
+          "status": 200,
+          "bytes": 297905,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=100",
+          "status": 200,
+          "bytes": 305153,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=300",
+          "status": 200,
+          "bytes": 292142,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=100",
+          "status": 200,
+          "bytes": 305153,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=200",
+          "status": 200,
+          "bytes": 302101,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=300",
+          "status": 200,
+          "bytes": 292142,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:17:18+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "microsoft",
+      "name": "Microsoft",
+      "ats": "eightfold",
+      "tier": "backup",
+      "search_term": null,
+      "status": "failed",
+      "error": "Blocked: HTTP 429 (rate limit or security check); not retried",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=&start=0",
+          "status": 429,
+          "bytes": 22,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:17:20+00:00"
+    },
+    {
+      "key": "paypal",
+      "name": "PayPal",
+      "ats": "eightfold",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "disallowed by parser (review)",
+      "reported_total": 392,
+      "page_size": 10,
+      "first_page_count": 10,
+      "field_coverage": {
+        "id": "10/10",
+        "title": "10/10",
+        "location": "10/10",
+        "department": "10/10",
+        "posted": "10/10",
+        "url": "10/10"
+      },
+      "pagination": {
+        "second_page_count": 10,
+        "second_page_total": 392,
+        "page1_page2_overlap": 0,
+        "last_offset": 390,
+        "last_page_count": 2
+      },
+      "full_walk": {
+        "rows": 392,
+        "unique": 392,
+        "reported_total": 392,
+        "field_coverage": {
+          "id": "392/392",
+          "title": "392/392",
+          "location": "392/392",
+          "department": "392/392",
+          "posted": "392/392",
+          "url": "392/392"
+        }
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=0",
+          "status": 200,
+          "bytes": 21247,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=10",
+          "status": 200,
+          "bytes": 21476,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=390",
+          "status": 200,
+          "bytes": 17525,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=10",
+          "status": 200,
+          "bytes": 21476,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=20",
+          "status": 200,
+          "bytes": 21396,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=30",
+          "status": 200,
+          "bytes": 21502,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=40",
+          "status": 200,
+          "bytes": 21130,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=50",
+          "status": 200,
+          "bytes": 21454,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=60",
+          "status": 200,
+          "bytes": 21129,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=70",
+          "status": 200,
+          "bytes": 21094,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=80",
+          "status": 200,
+          "bytes": 21556,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=90",
+          "status": 200,
+          "bytes": 21549,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=100",
+          "status": 200,
+          "bytes": 21321,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=110",
+          "status": 200,
+          "bytes": 22143,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=120",
+          "status": 200,
+          "bytes": 21244,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=130",
+          "status": 200,
+          "bytes": 21654,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=140",
+          "status": 200,
+          "bytes": 21326,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=150",
+          "status": 200,
+          "bytes": 21583,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=160",
+          "status": 200,
+          "bytes": 21389,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=170",
+          "status": 200,
+          "bytes": 21557,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=180",
+          "status": 200,
+          "bytes": 21746,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=190",
+          "status": 200,
+          "bytes": 21551,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=200",
+          "status": 200,
+          "bytes": 21973,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=210",
+          "status": 200,
+          "bytes": 21249,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=220",
+          "status": 200,
+          "bytes": 21914,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=230",
+          "status": 200,
+          "bytes": 22214,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=240",
+          "status": 200,
+          "bytes": 22218,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=250",
+          "status": 200,
+          "bytes": 22608,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=260",
+          "status": 200,
+          "bytes": 22540,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=270",
+          "status": 200,
+          "bytes": 22380,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=280",
+          "status": 200,
+          "bytes": 21457,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=290",
+          "status": 200,
+          "bytes": 24619,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=300",
+          "status": 200,
+          "bytes": 21828,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=310",
+          "status": 200,
+          "bytes": 21694,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=320",
+          "status": 200,
+          "bytes": 22010,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=330",
+          "status": 200,
+          "bytes": 21349,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=340",
+          "status": 200,
+          "bytes": 21589,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=350",
+          "status": 200,
+          "bytes": 22641,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=360",
+          "status": 200,
+          "bytes": 21095,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=370",
+          "status": 200,
+          "bytes": 21626,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=380",
+          "status": 200,
+          "bytes": 21858,
+          "body": null
+        },
+        {
+          "method": "GET",
+          "url": "https://paypal.eightfold.ai/api/pcsx/search?domain=paypal.com&query=&location=&start=390",
+          "status": 200,
+          "bytes": 17525,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:18:45+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "truist",
+      "name": "Truist",
+      "ats": "workday",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 406)",
+      "reported_total": 1235,
+      "page_size": 20,
+      "first_page_count": 20,
+      "field_coverage": {
+        "id": "20/20",
+        "title": "20/20",
+        "location": "20/20",
+        "department": "0/20",
+        "posted": "20/20",
+        "url": "20/20"
+      },
+      "pagination": {
+        "second_page_count": 20,
+        "second_page_total": 0,
+        "page1_page2_overlap": 0,
+        "last_offset": 1220,
+        "last_page_count": 15
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://truist.wd1.myworkdayjobs.com/wday/cxs/truist/Careers/jobs",
+          "status": 200,
+          "bytes": 60249,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://truist.wd1.myworkdayjobs.com/wday/cxs/truist/Careers/jobs",
+          "status": 200,
+          "bytes": 4298,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 20,
+            "searchText": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://truist.wd1.myworkdayjobs.com/wday/cxs/truist/Careers/jobs",
+          "status": 200,
+          "bytes": 3146,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 1220,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:13+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "usbank",
+      "name": "U.S. Bank",
+      "ats": "workday",
+      "tier": "backup",
+      "search_term": null,
+      "status": "failed",
+      "error": "Blocked: HTTP 429 (rate limit or security check); not retried",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://usbank.wd1.myworkdayjobs.com/wday/cxs/usbank/US_Bank_Careers/jobs",
+          "status": 429,
+          "bytes": 28709,
+          "body": {
+            "appliedFacets": {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": ""
+          }
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:22+00:00"
+    },
+    {
+      "key": "sofi",
+      "name": "SoFi",
+      "ats": "greenhouse",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 59,
+      "page_size": null,
+      "first_page_count": 59,
+      "field_coverage": {
+        "id": "59/59",
+        "title": "59/59",
+        "location": "59/59",
+        "department": "59/59",
+        "posted": "59/59",
+        "url": "59/59"
+      },
+      "sample": {
+        "id": 8221696003,
+        "title": "AML UAT Data Monitoring Specialist",
+        "location": "United States",
+        "department": [
+          "Compliance"
+        ],
+        "posted": "2026-12-01T15:51:44-05:00",
+        "url": "https://sofi.com/careers/job/8221696003?gh_jid=8221696003"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/sofi/jobs?content=true",
+          "status": 200,
+          "bytes": 908404,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:24+00:00"
+    },
+    {
+      "key": "affirm",
+      "name": "Affirm",
+      "ats": "greenhouse",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 215,
+      "page_size": null,
+      "first_page_count": 215,
+      "field_coverage": {
+        "id": "215/215",
+        "title": "215/215",
+        "location": "215/215",
+        "department": "215/215",
+        "posted": "215/215",
+        "url": "215/215"
+      },
+      "sample": {
+        "id": 8161169003,
+        "title": "Accounting Manager",
+        "location": "Remote US",
+        "department": [
+          "Accounting"
+        ],
+        "posted": "2026-11-09T16:12:05-05:00",
+        "url": "https://job-boards.greenhouse.io/affirm/jobs/8161169003"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/affirm/jobs?content=true",
+          "status": 200,
+          "bytes": 2423872,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:26+00:00"
+    },
+    {
+      "key": "janestreet",
+      "name": "Jane Street",
+      "ats": "greenhouse",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 220,
+      "page_size": null,
+      "first_page_count": 220,
+      "field_coverage": {
+        "id": "220/220",
+        "title": "220/220",
+        "location": "220/220",
+        "department": "220/220",
+        "posted": "220/220",
+        "url": "220/220"
+      },
+      "sample": {
+        "id": 8631912002,
+        "title": "Accounting Coordinator",
+        "location": "New York, New York, United States",
+        "department": [
+          "Accounting"
+        ],
+        "posted": "2026-08-19T17:15:50-04:00",
+        "url": "https://www.janestreet.com/join-jane-street/apply/8631912002?gh_jid=8631912002"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/janestreet/jobs?content=true",
+          "status": 200,
+          "bytes": 1230317,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:28+00:00"
+    },
+    {
+      "key": "aqr",
+      "name": "AQR",
+      "ats": "greenhouse",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 44,
+      "page_size": null,
+      "first_page_count": 44,
+      "field_coverage": {
+        "id": "44/44",
+        "title": "44/44",
+        "location": "44/44",
+        "department": "44/44",
+        "posted": "44/44",
+        "url": "44/44"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://boards-api.greenhouse.io/v1/boards/aqr/jobs?content=true",
+          "status": 200,
+          "bytes": 327262,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:30+00:00",
+      "sample_removed": "source is not enabled; sample job data is not retained"
+    },
+    {
+      "key": "ramp",
+      "name": "Ramp",
+      "ats": "ashby",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "no readable robots.txt (HTTP 401)",
+      "reported_total": 181,
+      "page_size": null,
+      "first_page_count": 181,
+      "field_coverage": {
+        "id": "181/181",
+        "title": "181/181",
+        "location": "181/181",
+        "department": "181/181",
+        "posted": "181/181",
+        "url": "181/181"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.ashbyhq.com/posting-api/job-board/ramp",
+          "status": 200,
+          "bytes": 3067505,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:31+00:00"
+    },
+    {
+      "key": "wealthfront",
+      "name": "Wealthfront",
+      "ats": "lever",
+      "tier": "backup",
+      "search_term": null,
+      "robots": "allowed",
+      "reported_total": 18,
+      "page_size": null,
+      "first_page_count": 18,
+      "field_coverage": {
+        "id": "18/18",
+        "title": "18/18",
+        "location": "18/18",
+        "department": "18/18",
+        "posted": "18/18",
+        "url": "18/18"
+      },
+      "status": "verified",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.lever.co/v0/postings/wealthfront?mode=json",
+          "status": 200,
+          "bytes": 396282,
+          "body": null
+        }
+      ],
+      "checked_at": "2026-12-02T17:19:35+00:00"
+    }
+  ]
+}
