@@ -1,0 +1,89 @@
+# Future expansion candidates. The pipeline never reads this file.
+# status: untested | blocked | partial | unverified_board
+
+[[candidates]]
+employer = "Walmart"
+status = "unverified_board"
+note = "Guessed Workday endpoint returned 422"
+
+[[candidates]]
+employer = "Walton Enterprises"
+status = "untested"
+
+[[candidates]]
+employer = "BOK Financial"
+status = "untested"
+
+[[candidates]]
+employer = "Arvest"
+status = "untested"
+
+[[candidates]]
+employer = "Stephens"
+status = "untested"
+
+[[candidates]]
+employer = "Lundstrum Investments"
+status = "untested"
+
+[[candidates]]
+employer = "Tyson Foods"
+status = "untested"
+
+[[candidates]]
+employer = "J.B. Hunt"
+status = "untested"
+
+[[candidates]]
+employer = "Jack Henry"
+status = "untested"
+
+[[candidates]]
+employer = "Capital One"
+status = "blocked"
+note = "Workday returned 429 during pagination on 2026-12-02"
+
+[[candidates]]
+employer = "Fidelity"
+status = "partial"
+note = "Main Workday site returned 429; the smaller 'targeted' site answered once"
+
+[[candidates]]
+employer = "Charles Schwab"
+status = "unverified_board"
+
+[[candidates]]
+employer = "BlackRock"
+status = "blocked"
+note = "Workday returned 429 in the scripted check"
+
+[[candidates]]
+employer = "PNC"
+status = "blocked"
+note = "Workday returned 429 during pagination"
+
+[[candidates]]
+employer = "OpenAI"
+status = "untested"
+
+[[candidates]]
+employer = "Anthropic"
+status = "untested"
+
+[[candidates]]
+employer = "Palantir"
+status = "untested"
+
+[[candidates]]
+employer = "NVIDIA"
+status = "partial"
+note = "Workday first page answered once; total of exactly 2000 may be a cap"
+
+[[candidates]]
+employer = "Raymond James"
+status = "blocked"
+note = "Workday returned 429 in manual probe"
+
+[[candidates]]
+employer = "Greystar"
+status = "untested"

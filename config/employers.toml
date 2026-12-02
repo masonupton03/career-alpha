@@ -1,0 +1,413 @@
+# FinanceRadar employer configuration.
+#
+# Adding an employer on a supported ATS means adding one [[sources]] block.
+# Settings resolve in this order: [defaults] < [ats.<name>] < [[sources]].
+#
+# access:
+#   documented_api  The ATS vendor publicly documents this unauthenticated posting API.
+#   unresolved      No prohibition found, but terms could not be read or do not settle it.
+#   restricted      Terms that were read restrict automated access or redistribution.
+# Only documented_api sources may be enabled without recording an approval in
+# `approval`. See docs/access_review.md.
+
+[defaults]
+pace_seconds = 1.5
+timeout_seconds = 40
+max_retries = 3            # for timeouts, connection errors, 5xx and 429 with Retry-After
+max_retry_after = 120      # a longer Retry-After ends the source for this run
+max_passes = 3             # complete walks allowed when pages shift mid-collection
+max_postings = 5000        # larger boards require a search term
+drop_guard_ratio = 0.5     # reject a result below this share of the previous count...
+drop_guard_floor = 20      # ...when the previous count was at least this
+zero_guard_floor = 5       # reject zero postings when the previous count was at least this
+enabled = false
+
+[pipeline]
+min_successful_sources = 15
+
+# ---------------------------------------------------------------- ATS defaults
+
+[ats.greenhouse]
+method = "GET"
+endpoint = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
+pagination = "none"
+url_template = "{url}"
+
+[ats.ashby]
+method = "GET"
+endpoint = "https://api.ashbyhq.com/posting-api/job-board/{token}"
+pagination = "none"
+url_template = "{url}"
+
+[ats.lever]
+method = "GET"
+endpoint = "https://api.lever.co/v0/postings/{token}?mode=json"
+pagination = "none"
+url_template = "{url}"
+
+[ats.oracle]
+method = "GET"
+endpoint = "https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},limit={limit},offset={offset},sortBy=POSTING_DATES_DESC{keyword}"
+pagination = "offset"
+page_size = 200
+url_template = "https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{source_id}"
+
+[ats.eightfold]
+method = "GET"
+endpoint = "https://{host}/api/pcsx/search?domain={domain}&query=&location=&start={offset}"
+pagination = "offset"
+page_size = 10
+url_template = "https://{host}{path}"
+
+[ats.workday]
+method = "POST"
+endpoint = "https://{tenant}.wd{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
+pagination = "offset"
+page_size = 20
+pace_seconds = 8
+url_template = "https://{tenant}.wd{wd}.myworkdayjobs.com/{site}{path}"
+
+[ats.bofa]
+method = "GET"
+# `rows` is the exclusive end index, not a page length.
+endpoint = "https://careers.bankofamerica.com/services/jobssearchservlet?start={offset}&rows={end}&search=getAllJobs"
+pagination = "offset"
+page_size = 5000
+url_template = "https://careers.bankofamerica.com{path}"
+
+[ats.amazon]
+method = "GET"
+endpoint = "https://www.amazon.jobs/en/search.json?offset={offset}&result_limit={limit}&sort=recent{keyword}"
+pagination = "offset"
+page_size = 100
+total_cap = 10000
+url_template = "https://www.amazon.jobs{path}"
+
+# ------------------------------------------------- Enabled: documented APIs
+
+[[sources]]
+id = "stripe"
+employer = "Stripe"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 1
+params = { token = "stripe" }
+
+[[sources]]
+id = "robinhood"
+employer = "Robinhood"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 1
+params = { token = "robinhood" }
+
+[[sources]]
+id = "coinbase"
+employer = "Coinbase"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 1
+params = { token = "coinbase" }
+
+[[sources]]
+id = "block"
+employer = "Block"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 1
+params = { token = "block" }
+
+[[sources]]
+id = "point72"
+employer = "Point72"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "investment_management"
+priority = 1
+params = { token = "point72" }
+
+[[sources]]
+id = "williamblair"
+employer = "William Blair"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "investment_banking"
+priority = 1
+params = { token = "williamblair" }
+
+[[sources]]
+id = "aqr"
+employer = "AQR"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "investment_management"
+priority = 1
+params = { token = "aqr" }
+
+[[sources]]
+id = "sofi"
+employer = "SoFi"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 1
+params = { token = "sofi" }
+
+[[sources]]
+id = "plaid"
+employer = "Plaid"
+ats = "ashby"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 2
+params = { token = "plaid" }
+
+[[sources]]
+id = "wealthfront"
+employer = "Wealthfront"
+ats = "lever"
+enabled = true
+access = "documented_api"
+category = "wealth_management"
+priority = 2
+params = { token = "wealthfront" }
+
+# Substitutes for approved sources that did not pass the access review.
+
+[[sources]]
+id = "affirm"
+employer = "Affirm"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 2
+substitute = true
+params = { token = "affirm" }
+
+[[sources]]
+id = "janestreet"
+employer = "Jane Street"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "trading"
+priority = 2
+substitute = true
+params = { token = "janestreet" }
+
+[[sources]]
+id = "ramp"
+employer = "Ramp"
+ats = "ashby"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 2
+substitute = true
+params = { token = "ramp" }
+
+[[sources]]
+id = "generalatlantic"
+employer = "General Atlantic"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "private_equity"
+priority = 2
+substitute = true
+params = { token = "generalatlantic" }
+
+[[sources]]
+id = "upstart"
+employer = "Upstart"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 3
+substitute = true
+params = { token = "upstart" }
+
+[[sources]]
+id = "chime"
+employer = "Chime"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 3
+substitute = true
+params = { token = "chime" }
+
+[[sources]]
+id = "virtu"
+employer = "Virtu Financial"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "trading"
+priority = 3
+substitute = true
+params = { token = "virtu" }
+
+[[sources]]
+id = "drweng"
+employer = "DRW"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "trading"
+priority = 3
+substitute = true
+params = { token = "drweng" }
+
+[[sources]]
+id = "imc"
+employer = "IMC Trading"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "trading"
+priority = 3
+substitute = true
+params = { token = "imc" }
+
+# ------------------------------------- Disabled: terms restrict (see review)
+
+[[sources]]
+id = "jpmorgan"
+employer = "JPMorgan Chase"
+ats = "oracle"
+access = "restricted"
+disabled_reason = "jpmorganchase.com terms forbid copying, storing or distributing content without written consent"
+category = "bank"
+priority = 1
+search_term = "finance"
+params = { host = "jpmc.fa.oraclecloud.com", site = "CX_1001" }
+
+[[sources]]
+id = "bny"
+employer = "BNY"
+ats = "oracle"
+access = "restricted"
+disabled_reason = "bny.com terms forbid using robots or automated systems on the site"
+category = "bank"
+priority = 2
+params = { host = "eofe.fa.us2.oraclecloud.com", site = "CX_1001" }
+
+[[sources]]
+id = "amazon"
+employer = "Amazon"
+ats = "amazon"
+access = "restricted"
+disabled_reason = "Conditions of Use linked from the amazon.jobs footer forbid collecting job postings and using robots"
+category = "corporate"
+priority = 2
+search_term = "finance"
+params = {}
+
+[[sources]]
+id = "truist"
+employer = "Truist"
+ats = "workday"
+access = "restricted"
+disabled_reason = "truist.com terms forbid redistributing or copying content without written consent; Workday also challenged requests"
+category = "bank"
+priority = 2
+params = { tenant = "truist", wd = "1", site = "Careers" }
+
+# ------------------------------------- Disabled: unresolved, needs approval
+
+[[sources]]
+id = "goldman"
+employer = "Goldman Sachs"
+ats = "oracle"
+access = "unresolved"
+disabled_reason = "terms page returned 403; not read"
+category = "investment_banking"
+priority = 1
+params = { host = "hdpc.fa.us2.oraclecloud.com", site = "LateralHiring" }
+
+[[sources]]
+id = "amex"
+employer = "American Express"
+ats = "oracle"
+access = "unresolved"
+disabled_reason = "terms page could not be fetched"
+category = "financial_services"
+priority = 2
+params = { host = "egug.fa.us2.oraclecloud.com", site = "CX_1" }
+
+[[sources]]
+id = "morganstanley"
+employer = "Morgan Stanley"
+ats = "eightfold"
+access = "unresolved"
+disabled_reason = "robots.txt allows /api/pcsx; employer terms page timed out"
+category = "investment_banking"
+priority = 1
+params = { host = "morganstanley.eightfold.ai", domain = "morganstanley.com" }
+
+[[sources]]
+id = "citi"
+employer = "Citi"
+ats = "eightfold"
+access = "unresolved"
+disabled_reason = "robots.txt allows /api/pcsx; employer terms not found"
+category = "bank"
+priority = 1
+params = { host = "citi.eightfold.ai", domain = "citi.com" }
+
+[[sources]]
+id = "paypal"
+employer = "PayPal"
+ats = "eightfold"
+access = "unresolved"
+disabled_reason = "robots.txt allows /api/pcsx; employer terms not read"
+category = "fintech"
+priority = 3
+params = { host = "paypal.eightfold.ai", domain = "paypal.com" }
+
+[[sources]]
+id = "bofa"
+employer = "Bank of America"
+ats = "bofa"
+access = "unresolved"
+disabled_reason = "robots.txt allows all; website terms not found"
+category = "bank"
+priority = 1
+params = {}
+
+[[sources]]
+id = "mastercard"
+employer = "Mastercard"
+ats = "workday"
+access = "unresolved"
+disabled_reason = "employer terms returned 403; Workday has challenged requests"
+category = "financial_services"
+priority = 2
+params = { tenant = "mastercard", wd = "1", site = "CorporateCareers" }
+
+[[sources]]
+id = "statestreet"
+employer = "State Street"
+ats = "workday"
+access = "unresolved"
+disabled_reason = "employer terms not found; Workday has challenged requests"
+category = "bank"
+priority = 2
+params = { tenant = "statestreet", wd = "1", site = "Global" }
