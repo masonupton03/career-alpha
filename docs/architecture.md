@@ -102,11 +102,19 @@ Snapshots are staged in a hidden folder and swapped in when the run ends, so an 
 |---|---|---|
 | `tests.yml` | push, pull request, manual/dispatch | `contents: read` |
 | `daily.yml` | `17 11 * * *` UTC and manual | `contents: write`, `issues: write`, `actions: write` |
-| `pages.yml` | manual only until the website exists | build: `contents: read`; deploy: `pages: write`, `id-token: write` |
+| `pages.yml` | pushes touching the site or data, and dispatch | build: `contents: read`; deploy: `pages: write`, `id-token: write` |
 
-Daily steps: tests → collect → verify → commit `data/` → rebase and re-verify → push → dispatch `tests.yml` → create or update the issue → upload run report.
+Daily steps: tests → collect → verify → commit `data/` → rebase and re-verify → push → dispatch `tests.yml` and `pages.yml` → create or update the issue → upload run report.
 
 The Pages artifact is assembled by `scripts/build_site.py` from `site/` plus `data/history.csv` and `data/status.json`, and nothing else.
+
+## Website
+
+Static ES modules, no framework or dependencies. `data.js` loads and validates the two data files; `metrics.js` holds every calculation as pure functions; one script per page renders it; `charts.js` draws bar charts in HTML. External text is only ever inserted as text, links must be `http` or `https`, and a content security policy allows only same-origin resources.
+
+The history records a quiet day only indirectly, so for a date with no trace in `history.csv` the Market page uses `days_with_success`: if it accounts for all such dates they are real zeros, if for none they are missed runs, and otherwise they are shown as "not known".
+
+`sw.js` is network-first for every file, falling back to the saved copy. `build_site.py` writes its file list and a version derived from the file contents; new data does not change the version.
 
 Large change lists: the issue body is split below GitHub's 65,536-character limit and continues in comments, so every new and removed posting keeps its link. Only an extremely long location string is shortened.
 

@@ -25,6 +25,24 @@ Those website terms name the employer's website, while the feeds are on the plat
 | [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) | Public endpoint for published postings; no usage or redistribution terms | [Customer Terms](https://www.ashbyhq.com/terms) apply to customers; a further terms page linked from their hub was not read | `/robots.txt` returns 401 |
 | [Lever](https://github.com/lever/postings-api) | "all job postings in the `published` state are publicly viewable. These jobs may be scraped by third parties." No licence text | [Terms of Service](https://www.lever.co/legal/terms-of-service) are framed for customers | allows all, `Crawl-delay: 1` (we wait 1.5 s) |
 
+## What actually governs the feed
+
+A focused second look, to separate terms that reach the career feed from unrelated corporate website terms.
+
+| Document | Does it bind an anonymous reader of the feed? |
+|---|---|
+| Greenhouse Job Board API documentation | It is the vendor's description of the feed: no authentication, possible rate limiting. It neither licenses nor forbids republication |
+| Ashby public posting API documentation | Same: describes public access, grants and forbids nothing about reuse |
+| Ashby Customer Terms (`/resources/terms`) | No. They bind Ashby's business customers; nothing in them addresses the public posting API or job boards |
+| Lever postings API documentation | States that published postings are publicly viewable and may be scraped by third parties. No licence text |
+| Vendor customer agreements (Greenhouse MSA, Lever terms) | No. Contracts with customers |
+| robots.txt on the feed hosts | `boards-api.greenhouse.io` disallows only `/embed/`; `api.ashbyhq.com` answers 401; `jobs.ashbyhq.com` disallows `/api/`, `/b/` and `/meeting/` on that host, which the collector does not use. `jobs.lever.co` (a different host from the API) allows crawling with `Crawl-delay: 1` and signals `search=yes, ai-train=no, use=reference` |
+| An employer's own website terms | Uncertain. They name the employer's website, not the platform host |
+
+`job-boards.greenhouse.io/coinbase` redirects to Coinbase's own careers site; it was not followed.
+
+**Conclusion:** nothing read prohibits anonymous reading of the documented feeds, and nothing read grants permission to republish. Publishing is therefore a judgment for the project owner, ideally confirmed with the instructor.
+
 ## Requesting less
 
 | Platform | Without descriptions? | What is requested |
