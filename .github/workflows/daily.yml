@@ -1,0 +1,90 @@
+name: daily-collection
+
+on:
+  schedule:
+    # 11:17 UTC every day (05:17 US Central standard time, 06:17 daylight time).
+    # Off the hour because GitHub delays scheduled runs at peak times.
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: daily-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    # Scheduled and manual runs both write to the default branch only.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write   # commit data
+      issues: write     # daily report
+      actions: write    # dispatch the tests workflow for the data commit
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+
+      - name: Collect, rebuild history, write status
+        id: collect
+        run: |
+          code=0
+          python -m financeradar run --report "$RUNNER_TEMP/report.json" || code=$?
+          # 3 means too few sources succeeded: keep the valid data, fail at the end.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Verify outputs
+        run: python -m financeradar verify
+
+      - name: Commit data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "data: collection for $(date -u +%F)"
+          # A rebase conflict means someone else changed data/: fail rather than guess.
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          python -m financeradar verify
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Test the data commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tests.yml --ref "$GITHUB_REF_NAME"
+
+      - name: Create or update the daily issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m financeradar issue --report "$RUNNER_TEMP/report.json"
+
+      - name: Keep the run report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: run-report
+          path: ${{ runner.temp }}/report.json
+          if-no-files-found: ignore
+
+      - name: Fail if too few sources succeeded
+        if: steps.collect.outputs.code == '3'
+        run: |
+          echo "::error::Fewer than the minimum number of sources succeeded"
+          exit 1

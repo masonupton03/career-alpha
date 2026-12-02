@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  # The daily workflow dispatches this for its data commits, because pushes made
+  # with GITHUB_TOKEN do not trigger `push`.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+      - name: Check committed data against raw snapshots
+        run: python -m financeradar verify
