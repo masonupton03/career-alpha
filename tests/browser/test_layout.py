@@ -108,3 +108,9 @@ def test_malformed_data_is_handled(page, make_site, name):
     page.reload()
     page.wait_for_selector("body[data-ready='error']")
     assert "lacks columns" in page.inner_text("#notices")
+
+
+def test_long_daily_charts_open_at_the_latest_date_on_a_phone(make_page, fake_site):
+    page = visit(make_page(375, 812), fake_site.url + "market.html?demo=1")
+    page.wait_for_function("""() => { const s = document.querySelector('#new .chart-scroll');
+        return s.scrollWidth > s.clientWidth && s.scrollLeft >= s.scrollWidth - s.clientWidth - 2; }""")

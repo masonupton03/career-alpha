@@ -90,6 +90,8 @@ export function columnChart(groups, series, caption) {
     })));
   const scroller = el("div", { class: "chart-scroll", role: "group", "aria-label": caption }, plot);
   plot.style.minWidth = `${groups.length * 22 + 48}px`;
+  // On narrow screens a long series scrolls; start at the most recent dates.
+  requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
   return el("div", { class: "chart" }, series.length > 1 ? legend(series) : null, scroller);
 }
 
