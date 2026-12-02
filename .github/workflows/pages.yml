@@ -1,7 +1,15 @@
 name: pages
 
-# Manual only until the website exists (Phase 4 adds the triggers).
 on:
+  push:
+    paths:
+      - "site/**"
+      - "data/history.csv"
+      - "data/status.json"
+      - "scripts/build_site.py"
+      - ".github/workflows/pages.yml"
+  # The daily workflow dispatches this for its data commits, because pushes made
+  # with GITHUB_TOKEN do not trigger `push`.
   workflow_dispatch:
 
 permissions: {}

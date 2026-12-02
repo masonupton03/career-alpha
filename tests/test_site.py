@@ -40,3 +40,9 @@ def test_pages_deploys_only_the_built_directory():
     text = (ROOT / ".github/workflows/pages.yml").read_text()
     assert "path: _site" in text and "scripts/build_site.py" in text
     assert "permissions: {}" in text and "contents: write" not in text
+
+
+def test_pages_is_redeployed_when_the_site_or_data_change():
+    pages = (ROOT / ".github/workflows/pages.yml").read_text()
+    assert '"site/**"' in pages and '"data/history.csv"' in pages
+    assert "gh workflow run pages.yml" in (ROOT / ".github/workflows/daily.yml").read_text()
