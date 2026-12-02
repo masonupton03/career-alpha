@@ -1,5 +1,7 @@
 # Source discovery report
 
+> Phase 1 snapshot. The later [access review](access_review.md) disabled several sources recommended here, and `scripts/verify_sources.py` has been replaced by the pipeline (it remains in Git history).
+
 Checked on 2026-12-02 from a local machine using `scripts/verify_sources.py`. Every request was unauthenticated, sent with the User-Agent `FinanceRadar-discovery/0.1 (university project)`, with a 1.5 s delay (8 s for Workday). Full request logs, samples and field counts are in [`discovery/verification_results.json`](discovery/verification_results.json).
 
 **"Verified"** means the source returned real postings in the scripted run and, where it paginates, page 2 had no IDs in common with page 1 and the last page returned data.
