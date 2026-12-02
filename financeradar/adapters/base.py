@@ -108,6 +108,9 @@ class Adapter:
     # Some APIs report the total only on the first page.
     total_on_first_page_only = False
 
+    def supplement_url(self, config, endpoint):
+        return endpoint.format(**{k: quote(str(v), safe=".-_") for k, v in config.params.items()})
+
     def request(self, config, offset):
         """Return (url, json_body_or_None). `config` is a Source."""
         values = {**{k: quote(str(v), safe=".-_") for k, v in config.params.items()},
@@ -121,6 +124,11 @@ class Adapter:
 
     def parse(self, data):
         raise NotImplementedError
+
+    def apply_supplements(self, postings, supplements):
+        """Fill fields from secondary responses. `supplements` maps name to parsed JSON."""
+        if supplements:
+            raise SchemaError(f"unexpected supplementary responses: {sorted(supplements)}")
 
     def fields(self, item, params, captured_at):
         """Return (source_id, extra_url_fields, Posting keyword arguments)."""

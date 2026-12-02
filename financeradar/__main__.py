@@ -10,7 +10,7 @@ from . import collect, history, issues, status
 from .config import DEFAULT_CONFIG, ROOT, load_config
 from .http import stamp, utcnow
 
-TOO_FEW_SOURCES = 3
+NOTHING_COLLECTED = 1
 
 
 def parser():
@@ -22,8 +22,6 @@ def parser():
         command = commands.add_parser(name, help="collect snapshots" if name == "collect"
                                       else "collect, rebuild history and write status")
         command.add_argument("--only", nargs="+", help="replace only these sources")
-        command.add_argument("--accept-drop", nargs="+", default=[],
-                             help="accept a sharp count drop for these sources after checking it")
         command.add_argument("--report", type=Path, help="write a JSON run report here")
     commands.add_parser("history", help="rebuild history.csv from raw files")
     command = commands.add_parser("status", help="rebuild history and write status.json")
@@ -41,18 +39,21 @@ def main(argv=None):
 
     if args.command in ("collect", "run"):
         config = load_config(args.config)
-        report = collect.collect(config, data_dir, only=args.only, accept_drop=args.accept_drop)
+        report = collect.collect(config, data_dir, only=args.only)
         if args.report:
             collect.write_report(report, args.report)
         print(f"{report['succeeded']}/{report['attempted']} sources, {report['requests']} requests, "
               f"{report['stored_bytes'] / 1e6:.2f} MB stored, {report['runtime_seconds']}s")
+        if not report["published"]:
+            print("no source succeeded; stored data was left unchanged", file=sys.stderr)
+            return NOTHING_COLLECTED
         if args.command == "run":
             rows = history.rebuild(data_dir)
             document = status.write_status(config, data_dir, rows, report["started_at"])
             print(f"{len(rows)} history rows, {document['open']} open")
-        if args.only is None and report["succeeded"] < config.min_successful_sources:
-            print(f"fewer than {config.min_successful_sources} sources succeeded", file=sys.stderr)
-            return TOO_FEW_SOURCES
+        if report["succeeded"] < report["attempted"]:
+            # Degraded coverage is reported, not treated as a failed run.
+            print(f"warning: {report['attempted'] - report['succeeded']} source(s) failed", file=sys.stderr)
     elif args.command == "history":
         print(f"{len(history.rebuild(data_dir))} rows")
     elif args.command == "status":
@@ -67,10 +68,10 @@ def main(argv=None):
     elif args.command == "issue":
         document = json.loads((data_dir / "status.json").read_text(encoding="utf-8"))
         rows = history.load_csv(data_dir / "history.csv")
-        failures = []
+        results = []
         if args.report and args.report.exists():
-            failures = [s for s in json.loads(args.report.read_text())["sources"] if not s["ok"]]
-        body, comments = issues.render(rows, document, failures)
+            results = json.loads(args.report.read_text(encoding="utf-8"))["sources"]
+        body, comments = issues.render(rows, document, results)
         if args.dry_run:
             print("\n".join([document["run_time"][:10], body, *comments]))
         else:

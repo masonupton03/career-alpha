@@ -133,7 +133,7 @@ def test_misfiled_snapshot_stops_the_rebuild(tmp_path):
 
 def produce(tmp_path, run_time, sources=(ACME, OTHER)):
     built = history.rebuild(tmp_path)
-    return status.write_status(Config(tuple(sources), 1), tmp_path, built, run_time)
+    return status.write_status(Config(tuple(sources)), tmp_path, built, run_time)
 
 
 def test_status_counts(tmp_path):
@@ -143,7 +143,9 @@ def test_status_counts(tmp_path):
 
     day(tmp_path, "2026-01-02", board(2, 3), board(9))
     second = produce(tmp_path, "2026-01-02T12:00:00Z")
-    assert tuple(second) == status.KEYS
+    assert tuple(second) == (*status.KEYS, "coverage")
+    assert status.KEYS == ("run_time", "first_run_date", "days_with_success", "open", "new_today",
+                           "removed_today", "sources")
     assert second["first_run_date"] == "2026-01-01"
     # 3 is new; 9 belongs to a source on its first run.
     assert (second["open"], second["new_today"], second["removed_today"]) == (3, 1, 1)
@@ -159,6 +161,7 @@ def test_reruns_do_not_add_days_and_failures_show(tmp_path):
     document = produce(tmp_path, "2026-01-01T20:00:00Z")
     assert document["days_with_success"] == 1
     assert document["sources"][1] == {"name": "other", "ok": False, "count": 0}
+    assert document["coverage"] == {"configured": 2, "succeeded": 1, "failed": ["other"], "degraded": True}
 
 
 def test_a_date_with_no_success_is_not_counted(tmp_path):
@@ -177,3 +180,12 @@ def test_verify_detects_edited_outputs(tmp_path):
     assert any("open" in p for p in status.verify(tmp_path))
     (tmp_path / "history.csv").write_text("x")
     assert any("history.csv" in p for p in status.verify(tmp_path))
+
+
+def test_verify_detects_hidden_degradation(tmp_path):
+    day(tmp_path, "2026-01-01", board(1), Response(500))
+    document = produce(tmp_path, "2026-01-01T12:00:00Z")
+    assert status.verify(tmp_path) == []
+    document["coverage"]["degraded"] = False
+    (tmp_path / "status.json").write_text(json.dumps(document))
+    assert any("coverage" in p for p in status.verify(tmp_path))

@@ -27,8 +27,20 @@ class DuplicatePagination(CollectionError):
     pass
 
 
-class SuspiciousResult(CollectionError):
+class UnconfirmedDecrease(CollectionError):
     pass
+
+
+@dataclass
+class Collection:
+    """One complete walk of a source."""
+    pages: list
+    supplements: list
+    postings: dict
+    passes: int
+
+    def stored(self):
+        return {"posting_count": len(self.postings), "pages": self.pages, "supplements": self.supplements}
 
 
 @dataclass
@@ -42,10 +54,11 @@ class Result:
     stored_bytes: int = 0
     seconds: float = 0.0
     error: str = ""
+    note: str = ""
 
 
 def collect_source(source, client):
-    """Fetch every page. Returns (pages, postings, passes) or raises."""
+    """Fetch every page and supplementary response. Returns a Collection or raises."""
     adapter = ADAPTERS[source.ats]
     pages, parsed = [], []
 
@@ -68,6 +81,14 @@ def collect_source(source, client):
     def merged():
         return snapshot.merge_pages(adapter, source.params, source.url_template, parsed)
 
+    def finish(number):
+        supplements, data = [], {}
+        for name, endpoint in (source.supplements or {}).items():
+            text, data[name], meta = client.fetch(source, adapter.supplement_url(source, endpoint))
+            supplements.append({"name": name, **meta, "body": text})
+        postings = snapshot.merge_pages(adapter, source.params, source.url_template, parsed, data)
+        return Collection(pages, supplements, postings, number)
+
     if source.pagination == "none":
         page, ids = get(0, 1)
         check_size(page.total if page.total is not None else len(ids))
@@ -75,7 +96,7 @@ def collect_source(source, client):
             raise DuplicatePagination("response repeats posting identifiers")
         if page.total is not None and page.total != len(ids):
             raise IncompleteCollection(f"response holds {len(ids)} postings but reports {page.total}")
-        return pages, merged(), 1
+        return finish(1)
 
     reason = ""
     for number in range(1, source.max_passes + 1):
@@ -101,11 +122,11 @@ def collect_source(source, client):
             found = len(merged())
             if number == 1:
                 if len(totals) == 1 and found == total:
-                    return pages, merged(), number
+                    return finish(number)
                 reason = f"totals seen {sorted(totals)}, unique postings {found}"
             # Later passes accumulate: anything skipped by a shifting page turns up again.
             elif found >= total:
-                return pages, merged(), number
+                return finish(number)
             else:
                 reason = f"unique postings {found} below reported total {total}"
     raise IncompleteCollection(f"incomplete after {source.max_passes} passes: {reason}")
@@ -120,35 +141,66 @@ def previous_count(raw_dir, source_id):
     return None
 
 
-def check_plausible(source, count, previous):
+def is_large_decrease(source, count, previous):
     if previous is None:
-        return
-    if count == 0 and previous >= source.zero_guard_floor:
-        raise SuspiciousResult(f"zero postings after {previous}; rejected")
-    if previous >= source.drop_guard_floor and count < previous * source.drop_guard_ratio:
-        raise SuspiciousResult(f"count fell from {previous} to {count}; rejected")
+        return False
+    if count == 0:
+        return previous >= source.empty_confirm_floor
+    return previous >= source.large_drop_floor and count < previous * source.large_drop_ratio
 
 
-def collect_one(source, client, raw_dir, staging, run_date, accept_drop):
+def agree(first, second):
+    """Two complete collections describe the same board, allowing for 2% churn."""
+    a, b = set(first.postings), set(second.postings)
+    return len(a ^ b) <= max(len(a), len(b)) // 50
+
+
+def collect_confirmed(source, client, previous):
+    """Collect a source, re-requesting it when the count has fallen sharply.
+
+    A large decrease is accepted once two consecutive complete collections
+    agree, or replaced by a later complete collection that no longer shows it.
+    Returns (collection, confirmation_record_or_None).
+    """
+    current, earlier = collect_source(source, client), []
+    while is_large_decrease(source, len(current.postings), previous):
+        if len(earlier) >= source.confirm_attempts:
+            counts = [len(c.postings) for c in [*earlier, current]]
+            raise UnconfirmedDecrease(f"count fell from {previous} and repeated requests disagree: {counts}")
+        client.sleep(source.confirm_delay_seconds)
+        following = collect_source(source, client)
+        earlier.append(current)
+        current, matched = following, agree(current, following)
+        if matched:
+            break
+    if not earlier:
+        return current, None
+    return current, {"previous_count": previous, "earlier": [c.stored() for c in earlier]}
+
+
+def collect_one(source, client, raw_dir, staging, run_date):
     started, requests_before = time.monotonic(), client.request_count
     result = Result(source.id, False)
     captured_at = stamp(client.clock())
     try:
         previous = previous_count(raw_dir, source.id)
-        pages, postings, passes = collect_source(source, client)
-        if source.id not in accept_drop:
-            check_plausible(source, len(postings), previous)
+        found, confirmation = collect_confirmed(source, client, previous)
         document = {
             "schema_version": SCHEMA_VERSION, "source": source.id, "employer": source.employer,
             "ats": source.ats, "params": source.params, "url_template": source.url_template,
             "search_term": source.search_term, "run_date": run_date, "captured_at": captured_at,
-            "finished_at": stamp(client.clock()), "complete": True, "passes": passes,
-            "posting_count": len(postings), "pages": pages,
+            "finished_at": stamp(client.clock()), "complete": True, "passes": found.passes,
+            **found.stored(),
         }
+        responses = [*found.pages, *found.supplements]
+        if confirmation:
+            document["confirmation"] = confirmation
+            result.note = (f"large decrease from {previous} to {len(found.postings)} "
+                           f"after {len(confirmation['earlier'])} confirmation request(s)")
         encoded = snapshot.encode(document)
         snapshot.atomic_write(staging / f"{source.id}{snapshot.SUFFIX}", encoded)
-        result.ok, result.count, result.passes = True, len(postings), passes
-        result.response_bytes = sum(len(p["body"].encode("utf-8")) for p in pages)
+        result.ok, result.count, result.passes = True, len(found.postings), found.passes
+        result.response_bytes = sum(len(p["body"].encode("utf-8")) for p in responses)
         result.stored_bytes = len(encoded)
     except (FetchError, SchemaError, CollectionError, snapshot.SnapshotError) as exc:
         result.error = f"{type(exc).__name__}: {exc}"
@@ -168,7 +220,7 @@ def collect_group(sources, client_factory, log, *args):
             result = collect_one(source, client, *args)
             refusals = refusals + 1 if result.error.startswith(AccessRefused.__name__) else 0
         log(f"{'ok  ' if result.ok else 'FAIL'} {source.id:16} {result.count:6} postings "
-            f"{result.requests:4} requests {result.seconds:7.1f}s {result.error}")
+            f"{result.requests:4} requests {result.seconds:7.1f}s {result.error or result.note}")
         results.append(result)
     return results
 
@@ -193,7 +245,7 @@ def publish(staging, day_dir, replaced_ids):
     shutil.rmtree(retired, ignore_errors=True)
 
 
-def collect(config, data_dir, only=None, accept_drop=(), client_factory=Client, clock=utcnow, log=print):
+def collect(config, data_dir, only=None, client_factory=Client, clock=utcnow, log=print):
     """Run one collection for the current UTC date and return a report."""
     started_at, started = clock(), time.monotonic()
     run_date = stamp(started_at)[:10]
@@ -216,11 +268,13 @@ def collect(config, data_dir, only=None, accept_drop=(), client_factory=Client, 
         groups.setdefault(source.ats, []).append(source)
     try:
         with ThreadPoolExecutor(max_workers=max(1, len(groups))) as pool:
-            futures = [pool.submit(collect_group, group, client_factory, log,
-                                   raw_dir, staging, run_date, set(accept_drop))
+            futures = [pool.submit(collect_group, group, client_factory, log, raw_dir, staging, run_date)
                        for group in groups.values()]
             by_id = {r.source: r for f in futures for r in f.result()}
-        publish(staging, raw_dir / run_date, None if only is None else set(only))
+        # A run in which nothing succeeded is a broken run: leave the stored day alone.
+        published = not sources or any(r.ok for r in by_id.values())
+        if published:
+            publish(staging, raw_dir / run_date, None if only is None else set(only))
     finally:
         shutil.rmtree(staging, ignore_errors=True)
 
@@ -231,7 +285,7 @@ def collect(config, data_dir, only=None, accept_drop=(), client_factory=Client, 
         "requests": sum(r.requests for r in results),
         "response_bytes": sum(r.response_bytes for r in results),
         "stored_bytes": sum(r.stored_bytes for r in results),
-        "succeeded": sum(r.ok for r in results), "attempted": len(results),
+        "succeeded": sum(r.ok for r in results), "attempted": len(results), "published": published,
         "sources": [asdict(r) for r in results],
     }
 

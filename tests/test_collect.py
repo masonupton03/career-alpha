@@ -3,9 +3,10 @@ import json
 
 import pytest
 
-from financeradar import collect, snapshot
+from financeradar import collect, history, snapshot
 
-from helpers import Response, board, greenhouse, page, paged, run
+from helpers import (Response, board, departments, greenhouse, make_client, page, paged, run,
+                     with_changes)
 
 ACME = greenhouse("acme")
 API = "https://api.test/acme"
@@ -113,13 +114,81 @@ def test_single_response_boards_are_validated(tmp_path, body):
     assert not report["sources"][0]["ok"]
 
 
-@pytest.mark.parametrize("before, after", [(40, 10), (6, 0)])
-def test_suspicious_drops_are_rejected_unless_accepted(tmp_path, before, after):
+def second_day(tmp_path, before, *answers):
+    """Collect `before` postings on day one, then answer day two with `answers` in turn."""
     run(tmp_path, "2026-01-01", [ACME], {API: board(*range(before))})
-    report = run(tmp_path, "2026-01-02", [ACME], {API: board(*range(after))})
-    assert report["sources"][0]["error"].startswith("SuspiciousResult")
-    report = run(tmp_path, "2026-01-02", [ACME], {API: board(*range(after))}, accept_drop=["acme"])
-    assert report["sources"][0]["ok"]
+    report = run(tmp_path, "2026-01-02", [ACME], {API: list(answers)})
+    return report["sources"][0]
+
+
+@pytest.mark.parametrize("before, after", [(40, 10), (6, 0), (1, 0)])
+def test_a_confirmed_large_decrease_is_accepted_without_approval(tmp_path, before, after):
+    smaller = board(*range(after))
+    outcome = second_day(tmp_path, before, smaller)
+    assert outcome["ok"] and outcome["count"] == after and outcome["requests"] == 2
+    assert f"from {before} to {after}" in outcome["note"]
+    data = stored(tmp_path, "2026-01-02", "acme")
+    assert data["confirmation"]["previous_count"] == before
+    assert json.loads(data["confirmation"]["earlier"][0]["pages"][0]["body"]) == smaller
+    removed = [r for r in history.build_rows(tmp_path / "raw") if r["status"] == "removed"]
+    assert len(removed) == before - after
+
+
+def test_a_decrease_that_does_not_repeat_is_replaced_by_the_later_collection(tmp_path):
+    outcome = second_day(tmp_path, 40, board(*range(3)), board(*range(40)))
+    assert outcome["ok"] and outcome["count"] == 40
+    assert all(r["status"] == "open" for r in history.build_rows(tmp_path / "raw"))
+
+
+def test_two_agreeing_collections_after_a_disagreement_are_accepted(tmp_path):
+    outcome = second_day(tmp_path, 40, board(*range(2)), board(*range(10)), board(*range(10)))
+    assert outcome["ok"] and outcome["count"] == 10 and outcome["requests"] == 3
+
+
+@pytest.mark.parametrize("answers, error", [
+    ([board(1), board(2, 3), board(4, 5, 6)], "UnconfirmedDecrease"),
+    ([board(1), Response(403)], "AccessRefused"),
+    ([board(1), Response(500)], "FetchError"),
+    ([board(1), {"jobs": [{"id": 1}], "meta": {"total": 40}}], "IncompleteCollection"),
+])
+def test_an_unconfirmed_decrease_fails_the_source_and_removes_nothing(tmp_path, answers, error):
+    outcome = second_day(tmp_path, 40, *answers)
+    assert not outcome["ok"] and outcome["error"].startswith(error), outcome["error"]
+    assert not snapshot.snapshot_path(tmp_path / "raw", "2026-01-02", "acme").exists()
+    assert all(r["status"] == "open" for r in history.build_rows(tmp_path / "raw"))
+
+
+@pytest.mark.parametrize("before, after", [(40, 20), (19, 2), (0, 0)])
+def test_ordinary_changes_need_no_confirmation(tmp_path, before, after):
+    outcome = second_day(tmp_path, before, board(*range(after)))
+    assert outcome["ok"] and outcome["requests"] == 1 and outcome["note"] == ""
+
+
+def test_confirmation_waits_between_requests(tmp_path):
+    source = with_changes(ACME, confirm_delay_seconds=30)
+    run(tmp_path, "2026-01-01", [source], {API: board(1)})
+    waits = []
+    client = make_client({API: board()}, day="2026-01-02", sleeps=waits)
+    collect.collect_confirmed(source, client, 1)
+    assert waits == [30]
+
+
+def test_department_listing_completes_greenhouse_postings(tmp_path):
+    source = greenhouse("acme", supplements={"departments": API + "/departments"})
+    routes = {API: board(1, 2), API + "/departments": departments(Finance=[1], Risk=[2])}
+    outcome = run(tmp_path, "2026-01-01", [source], routes)["sources"][0]
+    assert outcome["ok"] and outcome["requests"] == 2
+    data = stored(tmp_path, "2026-01-01", "acme")
+    assert json.loads(data["supplements"][0]["body"]) == routes[API + "/departments"]
+    assert [r["department"] for r in history.build_rows(tmp_path / "raw")] == ["Finance", "Risk"]
+
+
+@pytest.mark.parametrize("answer", [Response(500), {"jobs": []}, departments(), departments(Other=[99])])
+def test_a_bad_department_listing_fails_the_source(tmp_path, answer):
+    source = greenhouse("acme", supplements={"departments": API + "/departments"})
+    outcome = run(tmp_path, "2026-01-01", [source], {API: board(1, 2), API + "/departments": answer})
+    assert not outcome["sources"][0]["ok"]
+    assert snapshot.raw_dates(tmp_path / "raw") == []
 
 
 def test_one_failure_does_not_stop_other_sources(tmp_path):
@@ -147,10 +216,12 @@ def test_same_day_rerun_replaces_and_removes_stale_files(tmp_path):
     assert [p.name for p in snapshot.snapshot_files(tmp_path / "raw" / "2026-01-01")] == ["acme.json.gz"]
 
 
-def test_rerun_where_everything_fails_leaves_no_files_for_the_day(tmp_path):
+def test_a_run_where_everything_fails_changes_nothing(tmp_path):
     run(tmp_path, "2026-01-01", [ACME], {API: board(1)})
-    run(tmp_path, "2026-01-01", [ACME], {API: Response(500)})
-    assert snapshot.raw_dates(tmp_path / "raw") == []
+    path = snapshot.snapshot_path(tmp_path / "raw", "2026-01-01", "acme")
+    before = path.read_bytes()
+    report = run(tmp_path, "2026-01-01", [ACME], {API: Response(500)})
+    assert not report["published"] and path.read_bytes() == before
 
 
 def test_only_replaces_just_the_named_sources(tmp_path):

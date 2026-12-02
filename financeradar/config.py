@@ -33,9 +33,12 @@ class Source:
     max_retry_after: float
     max_passes: int
     max_postings: int
-    drop_guard_ratio: float
-    drop_guard_floor: int
-    zero_guard_floor: int
+    large_drop_ratio: float
+    large_drop_floor: int
+    empty_confirm_floor: int
+    confirm_attempts: int
+    confirm_delay_seconds: float
+    supplements: dict | None = None
     page_size: int | None = None
     total_cap: int | None = None
     search_term: str | None = None
@@ -49,7 +52,7 @@ class Source:
 @dataclass(frozen=True)
 class Config:
     sources: tuple
-    min_successful_sources: int
+    min_configured_sources: int = 0
 
     @property
     def enabled(self):
@@ -97,4 +100,8 @@ def load_config(path=DEFAULT_CONFIG):
     duplicates = sorted({i for i in ids if ids.count(i) > 1})
     if duplicates:
         raise ConfigError(f"duplicate source ids: {duplicates}")
-    return Config(sources, data.get("pipeline", {}).get("min_successful_sources", 15))
+    config = Config(sources, data.get("pipeline", {}).get("min_configured_sources", 0))
+    if len(config.enabled) < config.min_configured_sources:
+        raise ConfigError(f"{len(config.enabled)} sources enabled; at least "
+                          f"{config.min_configured_sources} are required")
+    return config

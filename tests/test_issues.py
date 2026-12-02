@@ -25,6 +25,7 @@ def test_lists_new_and_removed_with_links():
 def test_quiet_day_and_failures():
     body, _ = issues.render([], document(ok=False), [{"source": "acme", "error": "HTTP 500"}])
     assert body.count("None.") == 2 and "HTTP 500" in body and issues.marker("2026-01-02") in body
+    assert "Degraded coverage: 1 of 1 sources failed" in body
 
 
 def test_third_party_text_cannot_mention_or_link():
@@ -36,6 +37,7 @@ def test_long_reports_continue_in_comments():
     body, extra = issues.render([row(f"a:{i}", title="T" * 200) for i in range(600)], document())
     assert extra and all(len(part) <= issues.BODY_LIMIT for part in [body, *extra])
     assert sum(part.count("- **in role**") for part in [body, *extra]) == 600
+    assert f"continues in {len(extra)} comment(s)" in body
 
 
 class FakeGitHub:
@@ -104,3 +106,20 @@ def test_api_errors_are_raised():
     except RuntimeError:
         return
     raise AssertionError("error was swallowed")
+
+
+def test_very_large_change_lists_keep_every_link():
+    rows = [row(f"a:{i}", url=f"https://example.com/{i}", location="Place; " * 3000,
+                first_seen="2026-01-02" if i % 2 else "2026-01-01",
+                removed_date="" if i % 2 else "2026-01-02") for i in range(2000)]
+    body, extra = issues.render(rows, document())
+    parts = [body, *extra]
+    assert all(len(part) <= 65_536 for part in parts)
+    text = "\n".join(parts)
+    assert all(f"(https://example.com/{i})" in text for i in range(2000))
+    assert "full list in history.csv" in text
+
+
+def test_confirmed_decreases_are_noted():
+    body, _ = issues.render([], document(), [{"source": "acme", "error": "", "note": "large decrease from 40 to 3"}])
+    assert "## Confirmed large decreases" in body and "from 40 to 3" in body

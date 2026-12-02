@@ -35,14 +35,10 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
 
+      # Individual source failures do not fail this step. It fails only when the
+      # pipeline itself does, or when no source at all could be collected.
       - name: Collect, rebuild history, write status
-        id: collect
-        run: |
-          code=0
-          python -m financeradar run --report "$RUNNER_TEMP/report.json" || code=$?
-          # 3 means too few sources succeeded: keep the valid data, fail at the end.
-          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+        run: python -m financeradar run --report "$RUNNER_TEMP/report.json"
 
       - name: Verify outputs
         run: python -m financeradar verify
@@ -82,9 +78,3 @@ jobs:
           name: run-report
           path: ${{ runner.temp }}/report.json
           if-no-files-found: ignore
-
-      - name: Fail if too few sources succeeded
-        if: steps.collect.outputs.code == '3'
-        run: |
-          echo "::error::Fewer than the minimum number of sources succeeded"
-          exit 1

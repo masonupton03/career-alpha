@@ -6,6 +6,8 @@ import requests
 
 LABEL = "daily-report"
 BODY_LIMIT = 60_000  # GitHub rejects bodies over 65,536 characters
+LOCATION_LIMIT = 400
+FOOTER_ROOM = 200
 DATE_TITLE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -24,12 +26,15 @@ def line(row):
     if row["url"]:
         url = row["url"].replace(" ", "%20").replace("(", "%28").replace(")", "%29")
         title = f"[{title}]({url})"
-    details = " · ".join(escape(v) for v in (row["employer"], row["location"]) if v)
+    location = row["location"]
+    if len(location) > LOCATION_LIMIT:  # the full value stays in history.csv
+        location = location[:LOCATION_LIMIT] + "… (full list in history.csv)"
+    details = " · ".join(escape(v) for v in (row["employer"], location) if v)
     star = "**in role** · " if row["in_role"] == "true" else ""
     return f"- {star}{title} — {details}"
 
 
-def render(rows, status, failures=()):
+def render(rows, status, results=()):
     """Return (body, continuation_comments)."""
     date = status["run_time"][:10]
     new = [r for r in rows if r["first_seen"] == date and r["first_run"] == "false"]
@@ -44,21 +49,28 @@ def render(rows, status, failures=()):
     ]
     failed = [s["name"] for s in status["sources"] if not s["ok"]]
     if failed:
-        reasons = {f["source"]: f["error"] for f in failures}
-        lines += ["", "## Failed sources", "Their postings are left unchanged."]
+        reasons = {r["source"]: r["error"] for r in results if r.get("error")}
+        lines += ["", f"## Degraded coverage: {len(failed)} of {len(status['sources'])} sources failed",
+                  "Their postings are left unchanged; new and removed lists do not cover them."]
         lines += [f"- {name}: {escape(reasons.get(name, 'no snapshot for this date'))[:300]}" for name in failed]
+    notes = [r for r in results if r.get("note")]
+    if notes:
+        lines += ["", "## Confirmed large decreases"]
+        lines += [f"- {r['source']}: {escape(r['note'])}" for r in notes]
     for heading, group in (("New postings", new), ("Removed postings", removed)):
         lines += ["", f"## {heading} ({len(group)})"]
         lines += [line(r) for r in sorted(group, key=order)] or ["None."]
 
     chunks, current, size = [], [marker(date)], len(marker(date))
     for text in lines:
-        if size + len(text) + 1 > BODY_LIMIT:
+        if size + len(text) + 1 > BODY_LIMIT - FOOTER_ROOM:
             chunks.append("\n".join(current))
             current, size = [marker(date, part=True)], len(marker(date, part=True))
         current.append(text)
         size += len(text) + 1
     chunks.append("\n".join(current))
+    if len(chunks) > 1:
+        chunks[0] += f"\n\n**The list continues in {len(chunks) - 1} comment(s) below.**"
     return chunks[0], chunks[1:]
 
 

@@ -17,21 +17,24 @@ max_retries = 3            # for timeouts, connection errors, 5xx and 429 with R
 max_retry_after = 120      # a longer Retry-After ends the source for this run
 max_passes = 3             # complete walks allowed when pages shift mid-collection
 max_postings = 5000        # larger boards require a search term
-drop_guard_ratio = 0.5     # reject a result below this share of the previous count...
-drop_guard_floor = 20      # ...when the previous count was at least this
-zero_guard_floor = 5       # reject zero postings when the previous count was at least this
+large_drop_ratio = 0.5     # a result below this share of the previous count is re-requested...
+large_drop_floor = 20      # ...when the previous count was at least this
+empty_confirm_floor = 1    # an empty result is re-requested when the previous count was at least this
+confirm_attempts = 2       # extra complete collections allowed to confirm a large decrease
+confirm_delay_seconds = 30
 enabled = false
 
 [pipeline]
-min_successful_sources = 15
+min_configured_sources = 15   # watch-list size; individual failures never fail a run
 
 # ---------------------------------------------------------------- ATS defaults
 
 [ats.greenhouse]
 method = "GET"
-endpoint = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
+endpoint = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"   # no job descriptions
 pagination = "none"
 url_template = "{url}"
+supplements = { departments = "https://boards-api.greenhouse.io/v1/boards/{token}/departments" }
 
 [ats.ashby]
 method = "GET"

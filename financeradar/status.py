@@ -6,7 +6,14 @@ from pathlib import Path
 
 from . import history, snapshot
 
+# The keys the assignment names, followed by an additional summary of degraded coverage.
 KEYS = ("run_time", "first_run_date", "days_with_success", "open", "new_today", "removed_today", "sources")
+
+
+def coverage(sources):
+    failed = [s["name"] for s in sources if not s["ok"]]
+    return {"configured": len(sources), "succeeded": len(sources) - len(failed),
+            "failed": failed, "degraded": bool(failed)}
 
 
 def build_status(config, data_dir, rows, run_time):
@@ -26,6 +33,7 @@ def build_status(config, data_dir, rows, run_time):
         "new_today": sum(r["first_seen"] == today and r["first_run"] == "false" for r in rows),
         "removed_today": sum(r["removed_date"] == today for r in rows),
         "sources": sources,
+        "coverage": coverage(sources),
     }
 
 
@@ -70,4 +78,6 @@ def verify(data_dir):
         ok = snapshot.snapshot_path(data_dir / "raw", today, entry["name"]).exists()
         if entry["ok"] != ok or entry["count"] != (seen_today[entry["name"]] if ok else 0):
             problems.append(f"status.json entry for {entry['name']} disagrees with raw files")
+    if status.get("coverage") != coverage(status["sources"]):
+        problems.append("status.json coverage disagrees with its sources")
     return problems

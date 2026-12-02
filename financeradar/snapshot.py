@@ -60,7 +60,7 @@ def read(path):
     return data
 
 
-def merge_pages(adapter, params, url_template, pages):
+def merge_pages(adapter, params, url_template, pages, supplements=None):
     """Union of postings across pages, keyed by identifier; later pages win.
 
     `pages` yields (parsed_json, fetched_at).
@@ -70,6 +70,7 @@ def merge_pages(adapter, params, url_template, pages):
         for item in adapter.parse(data).items:
             posting = adapter.normalize(item, params, url_template, fetched_at)
             postings[posting.source_id] = posting
+    adapter.apply_supplements(postings, supplements or {})
     return postings
 
 
@@ -77,7 +78,8 @@ def postings_of(snapshot, label="snapshot"):
     try:
         adapter = ADAPTERS[snapshot["ats"]]
         pages = [(json.loads(p["body"]), p["fetched_at"]) for p in snapshot["pages"]]
-        postings = merge_pages(adapter, snapshot["params"], snapshot["url_template"], pages)
+        supplements = {s["name"]: json.loads(s["body"]) for s in snapshot.get("supplements", [])}
+        postings = merge_pages(adapter, snapshot["params"], snapshot["url_template"], pages, supplements)
         expected = snapshot["posting_count"]
     except (KeyError, TypeError, json.JSONDecodeError, SchemaError) as exc:
         raise SnapshotError(f"{label}: cannot interpret snapshot ({exc})") from exc

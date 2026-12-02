@@ -113,9 +113,33 @@ def test_dates_are_converted_to_utc(value, expected):
 
 def test_enabled_sources_meet_the_minimum_and_are_documented():
     enabled = CONFIG.enabled
-    assert len(enabled) >= CONFIG.min_successful_sources >= 15
+    assert len(enabled) >= CONFIG.min_configured_sources >= 15
+    assert all(s.access != "restricted" for s in enabled)
     assert len({s.employer for s in enabled}) == len(enabled)
     assert all(s.access == "documented_api" or s.approval for s in enabled)
+
+
+def test_enabled_sources_use_unauthenticated_json_posting_apis():
+    hosts = {"greenhouse": "https://boards-api.greenhouse.io/", "ashby": "https://api.ashbyhq.com/",
+             "lever": "https://api.lever.co/"}
+    for source in CONFIG.enabled:
+        urls = [source.endpoint, *(source.supplements or {}).values()]
+        assert all(u.startswith(hosts[source.ats]) for u in urls), source.id
+        assert source.method == "GET" and "@" not in "".join(urls)
+
+
+def test_greenhouse_is_collected_without_descriptions():
+    for source in (s for s in CONFIG.enabled if s.ats == "greenhouse"):
+        url, _ = ADAPTERS["greenhouse"].request(source, 0)
+        assert url.endswith("/jobs") and "content" not in url
+        assert set(source.supplements) == {"departments"}
+
+
+def test_too_few_configured_sources_is_a_configuration_error(tmp_path):
+    path = tmp_path / "e.toml"
+    path.write_text("[pipeline]\nmin_configured_sources = 15\n")
+    with pytest.raises(ConfigError, match="at least 15"):
+        load_config(path)
 
 
 def test_restricted_source_cannot_be_enabled_silently():

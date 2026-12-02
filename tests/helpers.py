@@ -11,8 +11,8 @@ from financeradar.http import Client
 FIXTURES = Path(__file__).parent / "fixtures"
 
 BASE = {"pace_seconds": 0, "timeout_seconds": 5, "max_retries": 2, "max_retry_after": 60,
-        "max_passes": 3, "max_postings": 5000, "drop_guard_ratio": 0.5, "drop_guard_floor": 20,
-        "zero_guard_floor": 5}
+        "max_passes": 3, "max_postings": 5000, "large_drop_ratio": 0.5, "large_drop_floor": 20,
+        "empty_confirm_floor": 1, "confirm_attempts": 2, "confirm_delay_seconds": 0}
 
 
 def fixture(name):
@@ -49,6 +49,12 @@ def board(*jobs):
                       "location": {"name": "Tulsa, OK"}, "departments": [],
                       "first_published": "2026-01-01T00:00:00Z"})
     return {"jobs": items, "meta": {"total": len(items)}}
+
+
+def departments(**groups):
+    """A Greenhouse department listing: departments(Finance=[1, 2], Risk=[3])."""
+    return {"departments": [{"id": n, "name": name, "jobs": [{"id": i} for i in ids]}
+                            for n, (name, ids) in enumerate(groups.items())]}
 
 
 def page(total, *ids):
@@ -104,5 +110,5 @@ def run(data_dir, day, sources, routes, time="12:00:00", **kwargs):
     session = Session(routes)
     clock = clock_at(day, time)
     return collect.collect(
-        Config(tuple(sources), 1), data_dir, clock=clock, log=lambda _: None,
+        Config(tuple(sources)), data_dir, clock=clock, log=lambda _: None,
         client_factory=lambda: Client(session, sleep=lambda _: None, clock=clock), **kwargs)
