@@ -4,7 +4,7 @@ Reviewed 2026-12-02. This is an engineering review, not legal advice. Pages were
 
 ## Two different questions
 
-1. **Can the postings be requested?** For the 16 enabled employers, yes: the platform vendor documents an unauthenticated posting API.
+1. **Can the postings be requested?** For the 15 enabled employers, yes: the platform vendor documents an unauthenticated posting API.
 2. **May they be stored and republished in a public repository?** **Not established for any employer.** No vendor documentation or employer document read here grants that permission. A public API is not a licence.
 
 ## Policy applied
@@ -29,17 +29,23 @@ Those website terms name the employer's website, while the feeds are on the plat
 
 Two different things, not to be treated as one:
 
-- **A restriction** is a term that forbids the use. **None was found that applies to any API the collector calls**, among what was read.
-- **No explicit licence** means nothing read grants republication. This is true of **all 16** sources. It is not a prohibition, and it is not permission.
+- **A restriction** is a term that forbids the use. **None was found that applies to the Greenhouse API the collector calls**, among what was read.
+- **No explicit licence** means nothing read grants republication. This is true of all 15 sources. It is not a prohibition, and it is not permission.
 
-| Further concern | Sources |
-|---|---|
-| Employer's own terms not read, so a restriction could exist unnoticed | Coinbase, SoFi, Block, Wealthfront, Affirm, Ramp, Upstart |
-| Loosely worded social-media disclaimer | William Blair |
-| Raw files in a public repository carry full job descriptions | Plaid, Ramp, Column, Modern Treasury, Wealthfront |
-| Disabled because their website terms restrict copying (whether those reach the platform feed is uncertain) | Point72, General Atlantic, DRW, IMC Trading, AQR, Robinhood, Chime |
+### Focused review before publication (2026-12-02)
 
-The website and `history.csv` carry only titles, locations, departments, dates and links.
+| Source | Finding | Action |
+|---|---|---|
+| Wealthfront (Lever) | Its [website terms](https://www.wealthfront.com/legal/terms), which bind visitors, forbid scraping or copying by crawlers and other automated systems. Reach to the Lever feed uncertain | **Disabled** (restricted) |
+| Plaid, Ramp, Column, Modern Treasury (Ashby), Wealthfront | The feeds always return full job descriptions. Publishing unmodified responses would republish whole employer-written texts with no licence found | **Disabled**; replaced with metadata-only boards |
+| Coinbase, SoFi, Block, Affirm, Upstart, Brex | No visitor website terms could be retrieved (missing pages, empty page shells, a refusal, or only customer agreements) | Kept: no restriction is known, and only metadata is stored. **A restriction could exist unnoticed** |
+| Hudson River Trading, Flow Traders, Clear Street | No restriction found in the pages read (some linked privacy or disclaimer pages not read) | Added |
+| Jump Trading, Tower Research Capital, Akuna Capital, Galaxy, Fireblocks, ExodusPoint | Visitor terms restrict copying, and in some cases robots | Not added |
+| William Blair | Loosely worded social-media disclaimer | Kept |
+
+The raw files, `history.csv` and the website carry titles, locations, departments, dates, links and other posting metadata, with no job descriptions. The raw files of the five withdrawn sources, and data files built with them, were removed from the Git history before publication.
+
+Also disabled earlier because their website terms restrict copying: Point72, General Atlantic, DRW, IMC Trading, AQR, Robinhood, Chime.
 
 ## If a public repository is not acceptable
 
@@ -47,14 +53,14 @@ The assignment requires a public repository with Pages, and gives zero for the s
 
 | Option | Keeps | Gives up |
 |---|---|---|
-| **A. Private repository, instructor invited, Pages on a paid plan such as GitHub Pro** | Daily runs, data commits, issues, tests, history, a live site | The public repository. The site is still [publicly reachable](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), showing metadata for all 16; raw files stay private |
+| **A. Private repository, instructor invited, Pages on a paid plan such as GitHub Pro** | Daily runs, data commits, issues, tests, history, a live site | The public repository. The site is still [publicly reachable](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), showing metadata for all 15; raw files stay private |
 | **B. Private repository on GitHub Free, instructor invited** | Daily runs, data commits, issues, tests, history | The public repository and the live site (25 points under the written rule) |
 
 [GitHub Free publishes Pages only from public repositories](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). Whether a student benefit provides Pro was not confirmed.
 
 Suggested message to the instructor:
 
-> My pipeline stores unmodified responses from documented public job-board APIs, five of them with full job descriptions. I found no term that applies to those APIs and forbids this, but none that expressly licenses republication, and I could not read seven employers' own terms. May I submit a public repository and GitHub Pages site as the assignment specifies? If you would rather I did not, what would you accept instead?
+> My pipeline stores unmodified, metadata-only responses from Greenhouse's documented public job-board API. I found no term that applies to that API and forbids this, but none that expressly licenses republication, and I could not read six employers' own terms. May I submit a public repository and GitHub Pages site as the assignment specifies? If you would rather I did not, what would you accept instead?
 
 ## What actually governs the feed
 
@@ -97,35 +103,25 @@ Also noted: Ashby's documented fields do not include a posting identifier and Le
 
 Raw files keep the exact responses to these requests. Greenhouse responses still include other fields the employer publishes (for example requisition identifiers and custom metadata). Raw files for the Ashby and Lever employers (Plaid, Ramp, Column, Modern Treasury, Wealthfront) contain full descriptions.
 
-## Enabled employers (16)
+## Enabled employers (15)
 
-**No applicable restriction identified in what was read**
-
-| Employer | What was read | Caveat |
-|---|---|---|
-| Stripe | Legal index, [Services Agreement](https://stripe.com/legal/ssa), privacy page | No visitor terms listed. The agreement restricts copying the "Stripe Website", but governs business account holders. Partly truncated |
-| William Blair | [Disclosures](https://www.williamblair.com/Disclosures) | No website terms linked. A social media disclaimer bans bot copying and redistribution; its defined "Site" is social media pages, but later wording is loose. **Closest call on this list** |
-| Plaid | Part of the [legal hub](https://plaid.com/legal/) | No website terms found in the portion read; most of the page was not read verbatim |
-| Jane Street | [Disclosures and policies](https://www.janestreet.com/disclosures-and-policies/) | No website terms linked |
-| Virtu Financial | [Legal page](https://www.virtu.com/legal/) | No website terms; linked business-terms PDFs not read |
-| Cross River | Homepage footer, careers page | No terms of use linked; other legal pages not read |
-| Column | Homepage footer | Only privacy documents linked |
-| Modern Treasury | [Terms of Use](https://www.moderntreasury.com/legal/terms-of-use) | Governs the payments application, including a scraping ban on those services. About 70% read verbatim |
-| Gemini | [Legal Notice](https://www.gemini.com/legal/legal-notice) | Trademarks and disclosures only; site policy and account agreements not read |
-
-**Terms could not be read — unresolved**
-
-| Employer | State |
-|---|---|
-| Coinbase | Homepage returned 403; not retried |
-| SoFi | Homepage returned 403; not retried |
-| Block | [Legal page](https://block.xyz/legal) failed to parse |
-| Wealthfront | Footer not captured, so no terms located |
-| Affirm | [Terms page](https://www.affirm.com/terms) loaded without its text |
-| Ramp | [Terms page](https://ramp.com/legal/platform-agreement) loaded without its text |
-| Upstart | [Terms page](https://upstart.com/terms) loaded without its text |
-
-These seven rest on the platform's documentation alone. Read them before publishing.
+| Employer | ATS | Endpoint requested | Employer terms |
+|---|---|---|---|
+| Stripe | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/stripe/jobs` | no applicable restriction found in what was read |
+| Coinbase | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/coinbase/jobs` | **not read** |
+| Block | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/block/jobs` | **not read** |
+| William Blair | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/williamblair/jobs` | no applicable restriction found in what was read |
+| SoFi | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/sofi/jobs` | **not read** |
+| Affirm | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/affirm/jobs` | **not read** |
+| Jane Street | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/janestreet/jobs` | no applicable restriction found in what was read |
+| Upstart | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/upstart/jobs` | **not read** |
+| Virtu Financial | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/virtu/jobs` | no applicable restriction found in what was read |
+| Cross River | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/crossriverbank/jobs` | no applicable restriction found in what was read |
+| Gemini | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/gemini/jobs` | no applicable restriction found in what was read |
+| Hudson River Trading | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/wehrtyou/jobs` | no applicable restriction found in what was read |
+| Flow Traders | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/flowtraders/jobs` | no applicable restriction found in what was read |
+| Clear Street | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/clearstreet/jobs` | no applicable restriction found in what was read |
+| Brex | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/brex/jobs` | **not read** |
 
 ## Disabled after the second review
 

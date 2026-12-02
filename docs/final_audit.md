@@ -23,7 +23,7 @@
 
 | Requirement | State |
 |---|---|
-| At least 15 employers read through their applicant tracking system, JSON without login, no HTML | Met (16) |
+| At least 15 employers read through their applicant tracking system, JSON without login, no HTML | Met (15, all Greenhouse) |
 | Search term above 5,000 postings, stated in README | Met (no enabled source exceeds it) |
 | Raw files at `data/raw/<date>/<source>.json.gz`; failed source writes none; every result recorded | Met |
 | History from raw files alone; common columns; all postings; title rule; first-seen, last-seen, removed, reopened; sorted | Met; rebuild is byte-identical. Multi-day behavior shown on synthetic data |

@@ -142,8 +142,8 @@ params = { token = "sofi" }
 id = "plaid"
 employer = "Plaid"
 ats = "ashby"
-enabled = true
-access = "documented_api"
+enabled = false
+access = "unresolved"
 category = "fintech"
 priority = 2
 params = { token = "plaid" }
@@ -152,8 +152,8 @@ params = { token = "plaid" }
 id = "wealthfront"
 employer = "Wealthfront"
 ats = "lever"
-enabled = true
-access = "documented_api"
+enabled = false
+access = "restricted"
 category = "wealth_management"
 priority = 2
 params = { token = "wealthfront" }
@@ -186,8 +186,8 @@ params = { token = "janestreet" }
 id = "ramp"
 employer = "Ramp"
 ats = "ashby"
-enabled = true
-access = "documented_api"
+enabled = false
+access = "unresolved"
 category = "fintech"
 priority = 2
 substitute = true
@@ -232,8 +232,8 @@ params = { token = "crossriverbank" }
 id = "column"
 employer = "Column"
 ats = "ashby"
-enabled = true
-access = "documented_api"
+enabled = false
+access = "unresolved"
 category = "bank"
 priority = 2
 substitute = true
@@ -243,8 +243,8 @@ params = { token = "column" }
 id = "moderntreasury"
 employer = "Modern Treasury"
 ats = "ashby"
-enabled = true
-access = "documented_api"
+enabled = false
+access = "unresolved"
 category = "treasury_technology"
 priority = 2
 substitute = true
@@ -456,3 +456,45 @@ disabled_reason = "employer terms not found; Workday has challenged requests"
 category = "bank"
 priority = 2
 params = { tenant = "statestreet", wd = "1", site = "Global" }
+
+# Metadata-only replacements added after the publication review (docs/access_review.md).
+
+[[sources]]
+id = "hrt"
+employer = "Hudson River Trading"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "trading"
+priority = 2
+params = { token = "wehrtyou" }
+
+[[sources]]
+id = "flowtraders"
+employer = "Flow Traders"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "trading"
+priority = 2
+params = { token = "flowtraders" }
+
+[[sources]]
+id = "clearstreet"
+employer = "Clear Street"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "capital_markets"
+priority = 2
+params = { token = "clearstreet" }
+
+[[sources]]
+id = "brex"
+employer = "Brex"
+ats = "greenhouse"
+enabled = true
+access = "documented_api"
+category = "fintech"
+priority = 2
+params = { token = "brex" }
