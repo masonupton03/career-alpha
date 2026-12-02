@@ -154,8 +154,9 @@ function render({ rows, status }) {
     state.sort = $("#sort").value;
     update();
   };
+  // "input" covers every control. Also listening for "change" would redraw the
+  // chips when the search box loses focus, swallowing the click that moved it.
   form.addEventListener("input", read);
-  form.addEventListener("change", read);
   form.addEventListener("submit", (event) => event.preventDefault());
   $("#sort").addEventListener("change", read);
   $("#reset").addEventListener("click", () => { Object.assign(state, DEFAULTS); write(); update(); });
