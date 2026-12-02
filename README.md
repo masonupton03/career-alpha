@@ -4,21 +4,21 @@ A university Financial Data Analytics project: daily finance job market intellig
 
 ## Status
 
-**Phase 2: the pipeline is built and has run once locally.** The website and PWA do not exist yet. Nothing has been published, and the GitHub Actions workflows have not run.
+**The pipeline is built and has run locally on one date.** The website and PWA do not exist yet. Nothing has been published, and the GitHub Actions workflows have not run.
 
 ## Sources
 
-19 employers are enabled, all through publicly documented posting APIs.
+16 employers are enabled, all through publicly documented, unauthenticated JSON posting APIs.
 
 | ATS | Employers |
 |---|---|
-| Greenhouse | Stripe, Robinhood, Coinbase, Block, Point72, William Blair, AQR, SoFi, Affirm, Jane Street, General Atlantic, Upstart, Chime, Virtu Financial, DRW, IMC Trading |
-| Ashby | Plaid, Ramp |
+| Greenhouse | Stripe, Coinbase, Block, William Blair, SoFi, Affirm, Jane Street, Upstart, Virtu Financial, Cross River, Gemini |
+| Ashby | Plaid, Ramp, Column, Modern Treasury |
 | Lever | Wealthfront |
 
-12 more are configured but disabled until access questions are settled; see the [access review](docs/access_review.md). Adapters for Oracle Recruiting, Eightfold, Workday, Bank of America and Amazon are written and tested on synthetic data.
+19 more are configured but disabled because of access or terms questions; see the [access review](docs/access_review.md). Having a public API does not by itself give permission to republish postings, and that question is still open.
 
-No HTML scraping is used by the pipeline, and every posting a source returns is kept, whether or not it is a finance role. (`scripts/check_links.py` opens a few job pages only to test that links work.)
+No HTML scraping is used by the pipeline, and every posting a source returns is kept, whether or not it is a finance role. Greenhouse boards are requested without job descriptions; Ashby and Lever offer no way to omit them. (`scripts/check_links.py` opens a few job pages only to test that links work.)
 
 ## Search terms
 
@@ -43,13 +43,17 @@ python -m financeradar history   # rebuild history.csv from raw files alone
 python -m financeradar verify    # check outputs against raw files
 ```
 
+A run succeeds when it finishes and its results are committed, even if some sources failed; `status.json` and the daily issue show the degraded coverage. It fails if no source at all could be collected, or if collection, history reconstruction, verification or the commit fails.
+
 ## Outputs
 
 | Path | Contents |
 |---|---|
 | `data/raw/YYYY-MM-DD/<source>.json.gz` | Compressed original responses and request metadata |
 | `data/history.csv` | One row per posting, rebuilt from raw files |
-| `data/status.json` | Result of the latest run |
+| `data/status.json` | Result of the latest run, including a `coverage` summary |
+
+`days_with_success` counts distinct dates that contain raw files. It is not a count of workflow runs.
 
 Dates are UTC.
 
@@ -72,7 +76,7 @@ params = { token = "example" }
 - [Architecture and definitions](docs/architecture.md)
 - [Classification rule](docs/classification.md)
 - [Access and terms review](docs/access_review.md)
-- [First collection report](docs/collection_report.md)
+- [Collection report](docs/collection_report.md)
 - [Phase 1 source discovery](docs/source_discovery.md)
 - [Version 2 notes](docs/version2.md)
 
