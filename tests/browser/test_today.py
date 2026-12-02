@@ -25,8 +25,11 @@ def test_headline_figures_match_the_data(page, which, request):
     assert kpi(page, "role") == f"{role:,}"
     share = float(page.inner_text('[data-kpi="role"] .kpi-detail').split("%")[0])
     assert share == pytest.approx(100 * role / len(opened), abs=0.051)
-    assert kpi(page, "new") == ("—" if baseline else f"{oracle.new_on(rows, end):,}")
-    assert kpi(page, "removed") == ("—" if baseline else f"{oracle.removed_on(rows, end):,}")
+    # The four counts come from the status file, which must itself agree with the history.
+    for key, field in (("open", "open"), ("new", "new_today"), ("removed", "removed_today"), ("days", "days_with_success")):
+        assert kpi(page, key) == f"{status[field]:,}"
+    assert status["new_today"] == oracle.new_on(rows, end) and status["removed_today"] == oracle.removed_on(rows, end)
+    assert ("nothing can be new yet" in page.inner_text('[data-kpi="new"]')) == baseline
     assert kpi(page, "days") == str(status["days_with_success"])
     ok = sum(s["ok"] for s in status["sources"])
     assert kpi(page, "sources") == f"{ok}/{len(status['sources'])}"
@@ -56,10 +59,11 @@ def test_new_and_removed_lists_with_application_links(page, fake_site):
     for kind, field in (("new", "first_seen"), ("removed", "removed_date")):
         expected = [r for r in rows if r[field] == end and (kind == "removed" or r["first_run"] == "false")]
         role = [r for r in expected if r["in_role"] == "true"]
-        if role:  # finance roles are listed first by default
+        assert page.locator(f"#{kind}-list .posting").count() == len(expected)  # the whole list by default
+        if role:
+            page.click(f"#{kind}-scope >> text=Finance ({len(role)})")
             assert page.locator(f"#{kind}-list .posting").count() == len(role)
             page.click(f"#{kind}-scope >> text=All ({len(expected)})")
-        assert page.locator(f"#{kind}-list .posting").count() == len(expected)
         links = page.locator(f"#{kind}-list a.job-title")
         assert sorted(links.evaluate_all("a => a.map(x => x.href)")) == sorted(r["url"] for r in expected)
         assert set(links.evaluate_all("a => a.map(x => x.target + ' ' + x.rel)")) == {"_blank noopener noreferrer"}
@@ -69,7 +73,8 @@ def test_new_and_removed_lists_with_application_links(page, fake_site):
 def test_baseline_run_explains_itself(page, make_site):
     site = make_site(fixtures.baseline_only())
     visit(page, site.url + "index.html")
-    assert kpi(page, "new") == "—"
+    assert kpi(page, "new") == "0" and kpi(page, "removed") == "0" and kpi(page, "days") == "1"
+    assert "Days with a successful run" in page.inner_text('[data-kpi="days"]')
     assert "first collection" in page.inner_text("#new-list")
     assert "first collection" in page.inner_text("#removed-list")
 
@@ -79,7 +84,7 @@ def test_disagreement_between_status_and_history_is_reported(page, make_site):
     wrong = json.loads(status) | {"open": 1}
     visit(page, make_site((history, json.dumps(wrong))).url + "index.html")
     assert "disagree on open" in page.inner_text("#notices")
-    assert kpi(page, "open") != "1"
+    assert kpi(page, "open") == "1"  # shown as the status file records it
 
 
 def test_navigation_reaches_every_page(page, fake_site):

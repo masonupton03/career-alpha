@@ -42,12 +42,12 @@ function changeSection(kind, rows, isBaseline) {
     return;
   }
   const role = rows.filter((r) => r.in_role);
-  let onlyRole = role.length > 0;
+  let onlyRole = false; // the whole list by default, finance-related first
   const draw = () => {
     const visible = (onlyRole ? role : rows).slice().sort(byRelevance);
     replace(target, visible.length ? postingList(visible, kind) : empty("No finance-related postings", "Switch to all postings to see the others."));
     replace(scopeBox, el("div", { class: "toggle", role: "group", "aria-label": `Which ${kind} postings to list` },
-      ...[[true, `Finance (${num(role.length)})`], [false, `All (${num(rows.length)})`]].map(([value, label]) =>
+      ...[[false, `All (${num(rows.length)})`], [true, `Finance (${num(role.length)})`]].map(([value, label]) =>
         el("button", { type: "button", class: "button small", "aria-pressed": String(onlyRole === value), text: label,
           onclick: () => { onlyRole = value; draw(); } }))));
   };
@@ -74,7 +74,7 @@ function render({ rows, status }) {
     const mismatches = [["open", summary.open], ["new_today", summary.added.length], ["removed_today", summary.removed.length]]
       .filter(([key, value]) => status[key] !== value);
     if (mismatches.length) {
-      $("#notices").append(banner("warn", `status.json and history.csv disagree on ${mismatches.map(([k]) => k).join(", ")}; figures below come from history.csv.`));
+      $("#notices").append(banner("warn", `status.json and history.csv disagree on ${mismatches.map(([k]) => k).join(", ")}; the four counts are shown as status.json records them, and the lists come from history.csv.`));
     }
     if (failed.length) {
       $("#notices").append(banner("warn", `${failed.length} of ${sources.length} sources failed at the last run. Their postings are unchanged and may be out of date.`));
@@ -83,14 +83,18 @@ function render({ rows, status }) {
     replace($("#freshness"), el("span", { class: "pill warn", text: "Run status unavailable" }));
   }
 
+  // The four counts are the status file's own. History supplies them only if it cannot be read.
+  const counts = status ?? { open: summary.open, new_today: summary.added.length, removed_today: summary.removed.length };
+  const finance = (list) => `${num(list.filter((r) => r.in_role).length)} finance-related`;
+
   replace($("#kpis"),
-    kpi("open", "Open postings", num(summary.open), `at ${plural(summary.employersWithOpen, "employer")}`),
+    kpi("open", "Open postings", num(counts.open), `at ${plural(summary.employersWithOpen, "employer")}`),
     kpi("role", "Finance-related open", num(summary.openRole), `${pct(summary.roleShare)} of open postings`),
-    kpi("new", "New today", baseline ? "—" : num(summary.added.length),
-      baseline ? "measured from the second run" : `${num(summary.added.filter((r) => r.in_role).length)} finance-related`),
-    kpi("removed", "Removed today", baseline ? "—" : num(summary.removed.length),
-      baseline ? "measured from the second run" : `${num(summary.removed.filter((r) => r.in_role).length)} finance-related`),
-    kpi("days", "Collection dates", status ? num(status.days_with_success) : "—", status?.first_run_date ? `UTC dates with stored data, since ${shortDate(status.first_run_date)}` : "unavailable"),
+    kpi("new", "New today", num(counts.new_today),
+      baseline ? "first collection: nothing can be new yet" : finance(summary.added)),
+    kpi("removed", "Removed today", num(counts.removed_today),
+      baseline ? "first collection: nothing can be removed yet" : finance(summary.removed)),
+    kpi("days", "Days with a successful run", status ? num(status.days_with_success) : "—", status?.first_run_date ? `UTC dates with stored data, since ${shortDate(status.first_run_date)}` : "unavailable"),
     kpi("sources", "Sources succeeded", status ? `${sources.length - failed.length}/${sources.length}` : "—", status ? (failed.length ? "degraded coverage" : "full coverage") : "unavailable"));
 
   changeSection("new", summary.added, baseline);

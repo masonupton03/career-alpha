@@ -222,3 +222,15 @@ def test_first_run_postings_are_left_out_where_the_definitions_say(page, make_si
                      page.inner_text("#seven-value"), page.locator("#removed .data-table tbody").text_content()))
     assert seen[0][:3] == seen[1][:3]
     assert seen[0][3] != seen[1][3]   # section 2 counts every removal
+
+
+@pytest.mark.parametrize("name", ["baseline", "real"])
+def test_every_section_has_a_chart_and_empty_ones_plot_nothing(page, make_site, name):
+    visit(page, make_site(fixtures.baseline_only() if name == "baseline" else real_data()).url + "market.html")
+    for section in SECTIONS:
+        assert page.locator(f"#{section} .chart").first.is_visible(), section
+        if insufficient(page, section):
+            assert page.locator(f"#{section} .chart-empty").count() == 1
+            assert page.locator(f"#{section} .bar, #{section} .segment").count() == 0
+            assert page.locator(f"#{section} .tick:visible").count() == 0
+            assert "Insufficient historical data" in page.inner_text(f"#{section}")

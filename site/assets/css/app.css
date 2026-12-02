@@ -218,6 +218,10 @@ a.job-title:hover { color: var(--accent); }
 @keyframes stretch { from { transform: scaleX(0); } }
 .split { display: flex; gap: 2px; height: 34px; border-radius: 6px; overflow: hidden; }
 .split .segment { flex-basis: 0; min-width: 4px; }
+.chart-empty { margin-top: 14px; }
+.chart-empty .plot { height: 150px; }
+.chart-empty .tick { display: none; }
+.split-empty { align-items: center; justify-content: center; border: 1px dashed var(--border-strong); background: var(--surface); color: var(--text-2); font-size: 0.8rem; text-align: center; padding-inline: 8px; }
 .data-table { margin-top: 16px; font-size: 0.87rem; }
 .data-table summary { cursor: pointer; color: var(--accent); font-weight: 550; }
 .data-table .table-wrap { max-height: 320px; overflow: auto; margin-top: 8px; }

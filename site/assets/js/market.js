@@ -33,6 +33,13 @@ function toggle(label, options, initial, onChange) {
 
 const GAP = { baseline: "Baseline", missed: "No run", unknown: "Not known" };
 
+/** A chart's frame with nothing plotted: every position is marked as without data, never zero. */
+function emptyChart(groups, series, caption) {
+  const chart = columnChart(groups.map((g) => ({ ...g, values: null })), series, `${caption}: no values yet`);
+  chart.classList.add("chart-empty");
+  return chart;
+}
+
 function daily(id, { eyebrow, days, values, series, noun, verbNone, headline, definition, pick }) {
   const measured = values.filter((v) => v.state === "collected");
   const missing = days.filter((d) => d.state === "missed").length;
@@ -41,7 +48,9 @@ function daily(id, { eyebrow, days, values, series, noun, verbNone, headline, de
   if (!measured.length) {
     fill(id, { eyebrow, heading: `${noun} cannot be counted yet`,
       explain: `${definition} The first collection is only a starting point, so at least one later collection is needed. ${gaps}`,
-      figure: insufficient(id, days.length > 1 ? "No date after the baseline can be shown to have had a collection." : "The history holds only the baseline date. This chart fills in from the next collection date.") });
+      figure: el("div", {},
+        insufficient(id, days.length > 1 ? "No date after the baseline can be shown to have had a collection." : "The history holds only the baseline date. This chart fills in from the next collection date."),
+        emptyChart(days.map((d) => ({ label: shortDate(d.date), short: shortDate(d.date, false), gap: GAP[d.state] ?? "No data" })), series, `${eyebrow} by date`)) });
     return;
   }
   const total = measured.reduce((s, v) => s + v.all, 0);
@@ -88,11 +97,13 @@ function days(rows) {
   const excluded = rows.filter((r) => r.first_run && r.removed_date).length;
   const definition = "Days open is the removed date minus the first-seen date, for removed postings that were not already open when tracking began.";
   const left = excluded ? ` ${plural(excluded, "removed first-run posting")} ${excluded === 1 ? "is" : "are"} left out because the start date is unknown.` : "";
+  const ranges = [["0–1", 0, 1], ["2–3", 2, 3], ["4–7", 4, 7], ["8–14", 8, 14], ["15–30", 15, 30], ["31+", 31, Infinity]];
   if (!d.count) {
     return fill("days-open", { eyebrow: "Days open", heading: "How long postings stay open cannot be measured yet",
-      explain: `${definition}${left}`, figure: insufficient("days-open", "No posting that appeared after the baseline has been removed yet.") });
+      explain: `${definition}${left}`, figure: el("div", {}, insufficient("days-open", "No posting that appeared after the baseline has been removed yet."),
+        emptyChart(ranges.map(([label]) => ({ label: `${label} days`, short: label, gap: "No data" })), [["other", "Removed postings"]], "Removed postings by days open")) });
   }
-  const buckets = [["0–1", 0, 1], ["2–3", 2, 3], ["4–7", 4, 7], ["8–14", 8, 14], ["15–30", 15, 30], ["31+", 31, Infinity]]
+  const buckets = ranges
     .map(([label, low, high]) => [label, d.values.filter((v) => v >= low && v <= high).length]);
   fill("days-open", {
     eyebrow: "Days open",
@@ -113,7 +124,10 @@ function seven(rows, lastRun, firstRun) {
   if (!all.eligible) {
     const first = m.dayNumber(firstRun);
     return fill("seven-day", { eyebrow: "Removed within seven days", heading: "The seven-day removal share cannot be calculated yet", explain: definition,
-      figure: insufficient("seven-day", first === null ? "No history yet." : `No posting is eligible yet. The earliest run that can have one is ${shortDate(m.dateOf(first + 8))}.`) });
+      figure: el("div", {},
+        insufficient("seven-day", first === null ? "No history yet." : `No posting is eligible yet. The earliest run that can have one is ${shortDate(m.dateOf(first + 8))}.`),
+        el("div", { class: "chart chart-empty" }, el("div", { class: "split split-empty", role: "img", "aria-label": "Share removed within seven days: no values yet" },
+          el("span", { text: "Share removed within seven days: not yet calculable" })))) });
   }
   fill("seven-day", {
     eyebrow: "Removed within seven days",
