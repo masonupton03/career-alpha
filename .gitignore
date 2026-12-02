@@ -23,3 +23,4 @@ htmlcov/
 # Scratch output (data/ is intentionally NOT ignored: raw archives are committed)
 tmp/
 *.log
+_site/
