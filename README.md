@@ -1,16 +1,25 @@
 # FinanceRadar
 
+[![tests](https://github.com/masonupton03/finance-radar/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/masonupton03/finance-radar/actions/workflows/tests.yml)
+
+*The badge and the site address (`https://masonupton03.github.io/finance-radar/`) start working only after the repository is published and the workflow has run.*
+
 Daily finance job market intelligence: a Python pipeline that records what a watch list of employers publishes, and an installable web app that reports what changed. A university Financial Data Analytics project, focused on finance analyst and closely related roles (financial analysis, credit and credit risk, investment analysis, treasury, FP&A, asset management, commercial and investment banking).
 
 ## Status
 
-| Part | State |
+| Part | State on 2026-12-02 |
 |---|---|
-| Pipeline | Built; run locally on one date (2026-12-02) |
-| Website and PWA | Built and tested locally |
-| GitHub Actions | Written and linted; **no workflow has run** |
+| Pipeline | Built; run only on a local machine |
+| Website and PWA | Built and tested locally in Chromium |
+| **Local collection dates** | **1** (2026-12-02). This is `days_with_success` in `status.json` |
+| **Verified successful GitHub Actions run dates** | **0**. No workflow has ever run |
 | Public repository and GitHub Pages | **Not published**; waiting on a [source-permission decision](docs/access_review.md) |
-| Seven successful run days | **Not met**: `days_with_success` is 1 |
+| Assignment target of seven successful run days | **Not met** |
+
+`days_with_success` counts distinct dates that hold raw files, wherever they were collected. It is not evidence of a GitHub Actions run. Remote runs are to be recorded here only after they are checked on GitHub.
+
+The requirement-by-requirement position is in the [submission audit](docs/final_audit.md).
 
 ## The website
 
@@ -43,17 +52,37 @@ When a figure cannot be calculated the page says **Insufficient historical data*
 
 Installable, with a manifest, icons and a service worker. Everything is network-first: the saved copy is used only when the network fails or takes more than eight seconds, and the page then says it is showing a saved run. After one visit all three pages work offline. Each release gets a new cache version. Light and dark themes follow the system until changed. No third-party scripts, fonts or analytics.
 
+## Using the website
+
+1. **Today** opens on the last collection. Check the freshness chip (it turns to *Out of date* after 36 hours) and any warning about failed sources, then the new and removed lists. *Finance* and *All* switch what is listed; titles open the employer's application page in a new tab.
+2. **Browse** starts with finance-related openings. Combine the filters on the left (on a phone, tap *Filters*); remove one with its chip or use *Reset filters*. The star adds a posting to your shortlist; *Shortlist only* shows it. *Export CSV* downloads the filtered list.
+3. **Market** reads top to bottom. Hover, tap or focus a bar for its figures; *View data table* gives the same numbers as text. **Explore Historical Demo** shows the report on invented data; *Return to live data* leaves it.
+4. **Install** with the browser's install or *Add to Home Screen* command. Once a page has loaded, the app opens without a connection and says which run it is showing.
+
 ## Employer sources
 
 16 employers are enabled, all through publicly documented, unauthenticated JSON posting APIs. No HTML scraping is used by the pipeline, and every posting a source returns is kept, whether or not it is a finance role.
 
-| ATS | Employers |
-|---|---|
-| Greenhouse | Stripe, Coinbase, Block, William Blair, SoFi, Affirm, Jane Street, Upstart, Virtu Financial, Cross River, Gemini |
-| Ashby | Plaid, Ramp, Column, Modern Treasury |
-| Lever | Wealthfront |
+| Employer | ATS | Endpoint requested | Employer terms |
+|---|---|---|---|
+| Stripe | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/stripe/jobs` | no applicable restriction found in what was read |
+| Coinbase | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/coinbase/jobs` | **not read** |
+| Block | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/block/jobs` | **not read** |
+| William Blair | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/williamblair/jobs` | no applicable restriction found in what was read |
+| SoFi | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/sofi/jobs` | **not read** |
+| Plaid | Ashby | `https://api.ashbyhq.com/posting-api/job-board/plaid` | no applicable restriction found in what was read |
+| Wealthfront | Lever | `https://api.lever.co/v0/postings/wealthfront?mode=json` | **not read** |
+| Affirm | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/affirm/jobs` | **not read** |
+| Jane Street | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/janestreet/jobs` | no applicable restriction found in what was read |
+| Ramp | Ashby | `https://api.ashbyhq.com/posting-api/job-board/ramp` | **not read** |
+| Upstart | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/upstart/jobs` | **not read** |
+| Virtu Financial | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/virtu/jobs` | no applicable restriction found in what was read |
+| Cross River | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/crossriverbank/jobs` | no applicable restriction found in what was read |
+| Column | Ashby | `https://api.ashbyhq.com/posting-api/job-board/column` | no applicable restriction found in what was read |
+| Modern Treasury | Ashby | `https://api.ashbyhq.com/posting-api/job-board/moderntreasury` | no applicable restriction found in what was read |
+| Gemini | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/gemini/jobs` | no applicable restriction found in what was read |
 
-Greenhouse boards are requested without job descriptions; Ashby and Lever offer no way to omit them. 19 more sources are configured but disabled because of access or terms questions. **Having a public API does not by itself give permission to republish postings, and that question is still open**; see the [access review](docs/access_review.md). (`scripts/check_links.py` opens a few job pages only to test that links work.)
+Greenhouse boards are requested without job descriptions (a second request, `/departments`, supplies department names). Neither Ashby nor Lever documents a way to omit descriptions. 19 more sources are configured but disabled because of access or terms questions. **Having a public API does not by itself give permission to republish postings, and that question is still open**; see the [access review](docs/access_review.md). (`scripts/check_links.py` opens a few job pages only to test that links work.)
 
 ### Search terms
 
@@ -82,7 +111,33 @@ At least 15 sources must stay enabled.
 
 ## Classification rule
 
-`in_role` is decided from the posting **title** alone: lower-cased, punctuation removed, it must match at least one include group (financial analysis, FP&A, credit, investment analysis, investment banking and M&A, asset management, private banking and wealth, commercial and corporate banking, quantitative research, investor relations, treasury, corporate and structured finance, valuation, capital markets, financial risk) and no exclude group (engineering, accounting, sales, legal and compliance, recruiting, product, marketing, support and others). The full rule, its judgment calls and known misses are in [docs/classification.md](docs/classification.md).
+`in_role` marks the target role, finance analyst and closely related work. It is decided from the posting **title** alone: lower-cased, `&` read as `and`, punctuation removed, matched on whole words. A title is in role if it matches **at least one include group and no exclude group**.
+
+### Include groups
+
+| Group | Examples of matched phrases |
+|---|---|
+| Financial analysis | financial analyst, finance manager, analyst finance, strategic finance, finance and strategy |
+| FP&A | FP&A, financial planning |
+| Credit | credit analyst, credit risk, credit policy, private credit, commercial credit, commercial lending, asset quality, underwriter, underwriting |
+| Investment analysis | investment analyst, equity research, research analyst, research associate, fundamental researcher, sector analyst, private equity analyst, private capital |
+| Investment banking and M&A | investment banking, mergers and acquisitions, M&A, corporate development |
+| Portfolio and asset management | portfolio manager, portfolio analyst, asset management |
+| Private banking and wealth | private banker, private wealth, PWM, wealth management, financial planner |
+| Commercial and corporate banking | commercial banker, corporate banking, commercial relationship manager |
+| Quantitative research and analytics | quantitative analyst, quantitative researcher, quantitative strategist, quantitative analytics |
+| Investor relations | investor relations |
+| Treasury and liquidity | treasury, treasurer, liquidity management, asset liability management, financial resource management, financing specialist, prime financing |
+| Corporate, fund and structured finance | corporate finance, fund finance, project finance, structured finance, structured credit, whole loan trading |
+| Valuation | valuation |
+| Capital markets | capital markets |
+| Financial risk | financial, market, liquidity, counterparty, investment, treasury, clearing, model, quantitative or FX risk; chief risk officer |
+
+### Exclude groups
+
+Engineering and architecture; accounting; strategic partnerships and partner development; recruiting; legal, compliance and audit; administrative; teller, personal banker and branch roles; sales roles; product, project and program management, marketing and design; human resources; customer support, systems analyst, IT asset and user research.
+
+The code is [`financeradar/classify.py`](financeradar/classify.py); judgment calls and known misses are in [docs/classification.md](docs/classification.md).
 
 ## How the pipeline works
 
@@ -103,8 +158,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python -m financeradar run        # live collection
-python -m financeradar history    # rebuild data/history.csv from raw files alone
+python -m financeradar run        # live collection (contacts the employers' job APIs)
 python -m financeradar verify     # check committed outputs against raw files
 python -m financeradar issue --dry-run
 
@@ -113,6 +167,18 @@ python scripts/build_site.py --out _site     # build the deployable folder
 ```
 
 Opening the HTML files directly from disk does not work; browsers block data loading and service workers there.
+
+## Rebuilding the data
+
+`data/history.csv` is derived entirely from `data/raw/`. It reads no earlier CSV, status file, clock or network.
+
+```bash
+python -m financeradar history    # rewrite data/history.csv from data/raw/
+python -m financeradar verify     # confirm the CSV and status.json match a fresh rebuild
+git diff --exit-code data/        # unchanged raw files give a byte-identical CSV
+```
+
+`status.json` also records when the run happened, so it is written only by `run`.
 
 ## Tests
 
@@ -147,23 +213,30 @@ Browser tests skip if Playwright is missing; set `FINANCERADAR_REQUIRE_BROWSER=1
 | `scripts/check_links.py` | Samples application links |
 | `tests/` | pytest suites; `tests/browser/` drives Chromium |
 | `.github/workflows/` | `tests.yml`, `daily.yml`, `pages.yml` |
-| `docs/` | Architecture, classification, access review, reports, later ideas |
+| `tests/fixtures/` | Small synthetic ATS responses |
+| `pytest.ini`, `requirements*.txt` | Test settings; runtime, test and browser dependencies |
+| `docs/` | Audit, deployment checklist, architecture, classification, access review, reports, discovery evidence, later ideas |
 
 ## Deployment
 
 | Workflow | Runs | Does |
 |---|---|---|
 | `tests.yml` | every push, pull request, and when dispatched | pytest and data verification; browser tests |
-| `daily.yml` | 11:17 UTC daily, and manually | collect, verify, commit data, open or update the issue, dispatch tests and Pages |
+| `daily.yml` | 11:17 UTC daily, and manually, on `main` | collect, verify, commit data, open or update the issue, dispatch tests and Pages |
 | `pages.yml` | pushes touching the site or data, and when dispatched | verify, build, deploy |
 
 The Pages artifact is built from an allowlist: the files in `site/` plus `data/history.csv` and `data/status.json`. Raw snapshots, code and documents are not deployed. (In a **public repository** the raw files are still visible in Git, which is part of the open permission question.)
 
-To publish, once approved: create a public repository, push `main`, set *Settings → Pages → Source* to *GitHub Actions*, then run `daily-collection` from the Actions tab and confirm that the data commit, issue, tests and deployment succeed.
+Commits pushed by a workflow's own token do not start `push` workflows, so `daily.yml` starts `tests.yml` and `pages.yml` for each data commit with `workflow_dispatch`, which GitHub allows.
+
+To publish, once approved, follow the [deployment checklist](docs/deployment_checklist.md).
 
 ## Limitations
 
-- **One collection date.** New, removed, days-open and seven-day figures cannot be calculated yet. The earliest run that can have a seven-day figure is 2026-12-10.
+- **One local collection date, no remote runs.** New, removed, days-open and seven-day figures cannot be calculated yet. The earliest run that can have a seven-day figure is 2026-12-10.
+- **A failed or missed day delays removals.** The removal date is the first complete collection without the posting, which can overstate days open. A posting from a failed source still counts as open in the seven-day share.
+- **Reappearing postings** have their removal cleared, as the definitions require, so earlier daily removal counts can change.
+- **Two platforms' dates and identifiers lean on observed fields.** Ashby's documentation lists no posting `id`, and its `publishedAt` is the last publication time; Lever's lists no `createdAt`. Both are present in current responses.
 - **Removal is not hiring.** A posting can disappear because it was filled, withdrawn, merged or reposted. A repost under a new identifier counts as new.
 - **Not the whole market.** The watch list is employers with a documented public feed, mostly fintech and trading firms, with few traditional banks or asset managers. One employer (William Blair) supplies about a third of finance-related openings, and Stripe a third of all openings.
 - **Title-only classification** admits some borderline roles and misses finance roles with generic titles.
@@ -178,6 +251,8 @@ To publish, once approved: create a public repository, push `main`, set *Setting
 
 ## Documentation
 
+- [Submission audit](docs/final_audit.md)
+- [Deployment checklist](docs/deployment_checklist.md)
 - [Architecture and definitions](docs/architecture.md)
 - [Classification rule](docs/classification.md)
 - [Access and terms review](docs/access_review.md)

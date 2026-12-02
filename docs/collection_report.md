@@ -1,6 +1,6 @@
 # Collection report, 2026-12-02
 
-The current watch list, collected once from a local machine; run started 2026-12-02T21:01:03Z (UTC). It replaced an earlier collection of the same date, as any same-day rerun does. This is **one day** of data: nothing is new or removed, and every posting has `first_run=true`.
+**This was a local run, not a GitHub Actions run. No remote run has taken place.** The current watch list, collected once from a local machine; run started 2026-12-02T21:01:03Z (UTC). It replaced an earlier collection of the same date, as any same-day rerun does. This is **one day** of data: nothing is new or removed, and every posting has `first_run=true`.
 
 ## Totals
 

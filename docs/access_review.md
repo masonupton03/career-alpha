@@ -43,6 +43,19 @@ A focused second look, to separate terms that reach the career feed from unrelat
 
 **Conclusion:** nothing read prohibits anonymous reading of the documented feeds, and nothing read grants permission to republish. Publishing is therefore a judgment for the project owner, ideally confirmed with the instructor.
 
+## Metadata-only options for Ashby and Lever (checked again for the final audit)
+
+Both documentation pages were read in full on 2026-12-02. **Neither documents a way to list postings without descriptions.**
+
+| Platform | Documented list parameters | Result |
+|---|---|---|
+| [Lever](https://github.com/lever/postings-api) | `mode`, `skip`, `limit`, `location`, `commitment`, `team`, `department`, `level`, `group`, and `css`/`resize` for iframe mode | None selects fields. JSON mode always includes the description fields. HTML and iframe modes are pages, and using them would be scraping. The single-posting endpoint adds requests and returns descriptions too |
+| [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) | `includeCompensation` only | `descriptionHtml` and `descriptionPlain` are always returned; no other unauthenticated endpoint is documented |
+
+So Plaid, Ramp, Column, Modern Treasury and Wealthfront cannot be requested without descriptions. Removing them after collection would alter the raw responses the assignment requires, so it is not done. The remaining choices are to publish with that known, to disable the sources for future runs (one source to spare above 15, and stored snapshots stay), or to ask the instructor.
+
+Also noted: Ashby's documented fields do not include a posting identifier and Lever's do not include a creation date, although current responses carry both. Ashby marks some postings `isListed: false`, to be shown only by direct link; none of the postings in the current snapshots is marked so.
+
 ## Requesting less
 
 | Platform | Without descriptions? | What is requested |

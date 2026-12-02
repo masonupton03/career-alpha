@@ -123,4 +123,6 @@ Large change lists: the issue body is split below GitHub's 65,536-character limi
 - Issues carry the `daily-report` label and a hidden marker. Only issues with both a date title and the marker are ever updated or closed.
 - GitHub may delay or drop scheduled runs, and disables schedules in public repositories after 60 days without repository activity.
 
-No workflow has run yet. All three pass `actionlint`.
+**No workflow has run on GitHub yet**: the single collection date in `data/raw/` was collected locally. All three pass `actionlint`.
+
+`daily.yml` and `pages.yml` are limited to `refs/heads/main` by a condition on `github.ref`, which scheduled and dispatched runs both set.
