@@ -1,18 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FinanceRadar</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Today · FinanceRadar</title>
+  <meta name="description" content="Daily finance job market intelligence: new and removed postings, source health.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/theme.js"></script>
+  <script type="module" src="assets/js/today.js"></script>
 </head>
-<body>
-  <main>
-    <h1>FinanceRadar</h1>
-    <p>The website is not built yet. Current data:</p>
-    <ul>
-      <li><a href="data/status.json">status.json</a></li>
-      <li><a href="data/history.csv">history.csv</a></li>
-    </ul>
+<body data-page="today">
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="9.5" class="logo-ring"/><circle cx="16" cy="16" r="4.5" class="logo-ring"/><path d="M16 16 L24.2 8.8" class="logo-sweep"/><circle cx="21" cy="20" r="2" class="logo-blip"/></svg><span>Finance<b>Radar</b></span></a>
+      <nav class="nav" aria-label="Primary"><a href="index.html" aria-current="page">Today</a><a href="browse.html">Browse</a><a href="market.html">Market</a></nav>
+      <div class="topbar-tools">
+        <span id="offline-pill" class="pill warn" role="status" hidden>Offline</span>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="app" tabindex="-1" aria-busy="true">
+    <div id="notices" class="notices" aria-live="polite"></div>
+    <div class="page-head">
+      <div>
+        <h1>Today</h1>
+        <p class="lede">What changed on the watched job boards at the last collection.</p>
+      </div>
+      <div id="freshness" class="freshness"></div>
+    </div>
+    <div id="content" hidden>
+      <section aria-label="Headline figures"><dl id="kpis" class="kpis"></dl></section>
+      <nav class="jump-cards" aria-label="Explore">
+        <a class="jump" href="browse.html"><strong>Browse open roles</strong><span>Filter, sort and shortlist every open posting.</span></a>
+        <a class="jump" href="market.html"><strong>Read the market report</strong><span>Six measures built from the collected history.</span></a>
+      </nav>
+      <div class="columns">
+        <div class="stack">
+          <section class="card" aria-labelledby="new-h">
+            <div class="card-head"><h2 id="new-h">New postings</h2><div id="new-scope"></div></div>
+            <div id="new-list"></div>
+          </section>
+          <section class="card" aria-labelledby="removed-h">
+            <div class="card-head"><h2 id="removed-h">Removed postings</h2><div id="removed-scope"></div></div>
+            <div id="removed-list"></div>
+          </section>
+          <section class="card" aria-labelledby="recent-h">
+            <div class="card-head"><h2 id="recent-h">Most recently published finance roles</h2><a class="text-link" href="browse.html?sort=posted">All finance roles</a></div>
+            <p class="note">Ordered by the date the employer's board gives for publication, among postings open now.</p>
+            <div id="recent-list"></div>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card" aria-labelledby="coverage-h">
+            <div class="card-head"><h2 id="coverage-h">Employer coverage</h2></div>
+            <div id="coverage"></div>
+          </section>
+          <section class="card" aria-labelledby="health-h">
+            <div class="card-head"><h2 id="health-h">Source health</h2></div>
+            <div id="health"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <p class="loading" role="status">Loading job data…</p>
+    <noscript><p class="banner error">FinanceRadar needs JavaScript to read and chart the job data.</p></noscript>
   </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p>FinanceRadar is an academic project. It is not affiliated with or endorsed by any employer listed. Posting content belongs to the employers who published it.</p>
+      <p>A removed posting means it no longer appears on the employer's job board. It does not show that anyone was hired.</p>
+    </div>
+  </footer>
 </body>
 </html>
