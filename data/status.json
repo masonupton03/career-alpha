@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-05T19:21:10Z",
+  "run_time": "2026-12-06T19:21:20Z",
   "first_run_date": "2026-12-02",
-  "days_with_success": 3,
-  "open": 2333,
-  "new_today": 7,
-  "removed_today": 11,
+  "days_with_success": 4,
+  "open": 2335,
+  "new_today": 2,
+  "removed_today": 0,
   "sources": [
     {
       "name": "stripe",
       "ok": true,
-      "count": 750
+      "count": 751
     },
     {
       "name": "coinbase",
@@ -34,7 +34,7 @@
     {
       "name": "affirm",
       "ok": true,
-      "count": 225
+      "count": 226
     },
     {
       "name": "janestreet",
