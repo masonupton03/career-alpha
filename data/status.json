@@ -1,25 +1,25 @@
 {
-  "run_time": "2026-12-08T01:31:42Z",
+  "run_time": "2026-12-08T22:27:12Z",
   "first_run_date": "2026-12-02",
   "days_with_success": 5,
-  "open": 2322,
-  "new_today": 44,
-  "removed_today": 58,
+  "open": 2316,
+  "new_today": 80,
+  "removed_today": 100,
   "sources": [
     {
       "name": "stripe",
       "ok": true,
-      "count": 741
+      "count": 739
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 253
+      "count": 256
     },
     {
       "name": "block",
       "ok": true,
-      "count": 177
+      "count": 179
     },
     {
       "name": "williamblair",
@@ -29,12 +29,12 @@
     {
       "name": "sofi",
       "ok": true,
-      "count": 58
+      "count": 61
     },
     {
       "name": "affirm",
       "ok": true,
-      "count": 230
+      "count": 224
     },
     {
       "name": "janestreet",
@@ -49,7 +49,7 @@
     {
       "name": "virtu",
       "ok": true,
-      "count": 45
+      "count": 43
     },
     {
       "name": "crossriver",
@@ -59,12 +59,12 @@
     {
       "name": "gemini",
       "ok": true,
-      "count": 7
+      "count": 6
     },
     {
       "name": "hrt",
       "ok": true,
-      "count": 85
+      "count": 84
     },
     {
       "name": "flowtraders",
@@ -79,7 +79,7 @@
     {
       "name": "brex",
       "ok": true,
-      "count": 263
+      "count": 261
     }
   ]
 }
