@@ -1,30 +1,30 @@
 {
-  "run_time": "2026-12-06T19:21:20Z",
+  "run_time": "2026-12-08T01:31:42Z",
   "first_run_date": "2026-12-02",
-  "days_with_success": 4,
-  "open": 2335,
-  "new_today": 2,
-  "removed_today": 0,
+  "days_with_success": 5,
+  "open": 2322,
+  "new_today": 44,
+  "removed_today": 58,
   "sources": [
     {
       "name": "stripe",
       "ok": true,
-      "count": 751
+      "count": 741
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 259
+      "count": 253
     },
     {
       "name": "block",
       "ok": true,
-      "count": 178
+      "count": 177
     },
     {
       "name": "williamblair",
       "ok": true,
-      "count": 53
+      "count": 54
     },
     {
       "name": "sofi",
@@ -34,7 +34,7 @@
     {
       "name": "affirm",
       "ok": true,
-      "count": 226
+      "count": 230
     },
     {
       "name": "janestreet",
@@ -44,42 +44,42 @@
     {
       "name": "upstart",
       "ok": true,
-      "count": 74
+      "count": 75
     },
     {
       "name": "virtu",
       "ok": true,
-      "count": 47
+      "count": 45
     },
     {
       "name": "crossriver",
       "ok": true,
-      "count": 37
+      "count": 38
     },
     {
       "name": "gemini",
       "ok": true,
-      "count": 9
+      "count": 7
     },
     {
       "name": "hrt",
       "ok": true,
-      "count": 86
+      "count": 85
     },
     {
       "name": "flowtraders",
       "ok": true,
-      "count": 45
+      "count": 46
     },
     {
       "name": "clearstreet",
       "ok": true,
-      "count": 29
+      "count": 27
     },
     {
       "name": "brex",
       "ok": true,
-      "count": 260
+      "count": 263
     }
   ]
 }
