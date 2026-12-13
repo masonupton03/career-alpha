@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-12-12T04:17:57Z",
+  "run_time": "2026-12-13T02:59:35Z",
   "first_run_date": "2026-12-02",
-  "days_with_success": 8,
-  "open": 2315,
-  "new_today": 40,
-  "removed_today": 29,
+  "days_with_success": 9,
+  "open": 2316,
+  "new_today": 3,
+  "removed_today": 2,
   "sources": [
     {
       "name": "stripe",
       "ok": true,
-      "count": 733
+      "count": 732
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 243
+      "count": 245
     },
     {
       "name": "block",
