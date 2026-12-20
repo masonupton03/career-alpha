@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-19T15:56:23Z",
+  "run_time": "2026-12-20T16:11:53Z",
   "first_run_date": "2026-12-02",
-  "days_with_success": 15,
-  "open": 2280,
-  "new_today": 36,
-  "removed_today": 20,
+  "days_with_success": 16,
+  "open": 2279,
+  "new_today": 0,
+  "removed_today": 1,
   "sources": [
     {
       "name": "stripe",
@@ -34,7 +34,7 @@
     {
       "name": "affirm",
       "ok": true,
-      "count": 219
+      "count": 218
     },
     {
       "name": "janestreet",
