@@ -1,35 +1,35 @@
 {
-  "run_time": "2026-12-28T21:33:08Z",
+  "run_time": "2026-12-29T18:54:36Z",
   "first_run_date": "2026-12-02",
-  "days_with_success": 24,
-  "open": 2218,
-  "new_today": 9,
-  "removed_today": 16,
+  "days_with_success": 25,
+  "open": 2210,
+  "new_today": 3,
+  "removed_today": 11,
   "sources": [
     {
       "name": "stripe",
       "ok": true,
-      "count": 722
+      "count": 720
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 213
+      "count": 211
     },
     {
       "name": "block",
       "ok": true,
-      "count": 174
+      "count": 169
     },
     {
       "name": "williamblair",
       "ok": true,
-      "count": 54
+      "count": 53
     },
     {
       "name": "sofi",
       "ok": true,
-      "count": 75
+      "count": 77
     },
     {
       "name": "affirm",
