@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-31T18:51:05Z",
+  "run_time": "2027-01-01T18:54:02Z",
   "first_run_date": "2026-12-02",
-  "days_with_success": 27,
-  "open": 2211,
-  "new_today": 3,
-  "removed_today": 4,
+  "days_with_success": 28,
+  "open": 2209,
+  "new_today": 0,
+  "removed_today": 2,
   "sources": [
     {
       "name": "stripe",
@@ -19,7 +19,7 @@
     {
       "name": "block",
       "ok": true,
-      "count": 173
+      "count": 172
     },
     {
       "name": "williamblair",
@@ -69,7 +69,7 @@
     {
       "name": "flowtraders",
       "ok": true,
-      "count": 42
+      "count": 41
     },
     {
       "name": "clearstreet",
